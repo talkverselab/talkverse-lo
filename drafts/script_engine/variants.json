@@ -1,0 +1,712 @@
+{
+ "_doc": "성별판 설정. scripts: partner=true 면 B 가 연애 상대(질문 2번을 따라 성별이 바뀜). b_male = B 를 남자로 바꿀 때의 이름 치환 [기존, 새것]. i_f/i_f_ro = 여자 학습자의 1인칭(기본 ฉัน/찬, 어른 앞은 หนู/누). overrides = 규칙으로 안 되는 줄을 덮어쓴다(키 = 스크립트 id, 안쪽 키 = 턴 번호 또는 meta).",
+ "learner_f": {
+  "i_th": "ฉัน",
+  "i_ro": "찬",
+  "rename": [
+   [
+    "มินโฮ",
+    "มินจี"
+   ],
+   [
+    "민호",
+    "민지"
+   ]
+  ]
+ },
+ "partner_m_ko": [
+  [
+   "·여)",
+   "·남)"
+  ],
+  [
+   "여자친구",
+   "남자친구"
+  ],
+  [
+   "썸녀",
+   "썸남"
+  ]
+ ],
+ "scripts": {
+  "work.romance.dinner": {
+   "partner": true,
+   "b_male": [
+    [
+     "พลอย",
+     "ภูมิ"
+    ],
+    [
+     "플러이",
+     "품"
+    ]
+   ]
+  },
+  "work.thrill.exclient": {
+   "partner": true,
+   "b_male": [
+    [
+     "ฝ้าย",
+     "ฝุ่น"
+    ],
+    [
+     "파이",
+     "푼"
+    ]
+   ]
+  },
+  "trip.romance.cafe": {
+   "partner": true,
+   "b_male": [
+    [
+     "ฝน",
+     "ต้า"
+    ],
+    [
+     "폰",
+     "따"
+    ]
+   ]
+  },
+  "trip.thrill.island": {
+   "partner": true,
+   "b_male": [
+    [
+     "มายด์",
+     "กัน"
+    ],
+    [
+     "마이(",
+     "깐("
+    ]
+   ]
+  },
+  "move.win.lostfight": {
+   "partner": true,
+   "b_male": [
+    [
+     "ขิม",
+     "เคน"
+    ],
+    [
+     "킴",
+     "켄"
+    ]
+   ]
+  },
+  "home.romance.elevator": {
+   "partner": true,
+   "b_male": [
+    [
+     "เบล",
+     "เบส"
+    ],
+    [
+     "벨",
+     "벳"
+    ]
+   ]
+  },
+  "us.romance.teacher": {
+   "partner": true,
+   "b_male": [
+    [
+     "ครูแอน",
+     "ครูอาร์ต"
+    ],
+    [
+     "크루 앤",
+     "크루 앗"
+    ]
+   ]
+  },
+  "us.romance.meetmom": {
+   "partner": true,
+   "b_fixed": true,
+   "i_f": "หนู",
+   "i_f_ro": "누",
+   "b_male": [
+    [
+     "แพรว",
+     "ภีม"
+    ],
+    [
+     "프래우",
+     "핌"
+    ]
+   ]
+  },
+  "move.thrill.midnightbike": {
+   "partner": true
+  },
+  "trip.romance.fanmeet": {
+   "partner": true,
+   "b_male": [
+    [
+     "แพร",
+     "พีท"
+    ],
+    [
+     "프래",
+     "핏"
+    ]
+   ]
+  },
+  "phone.romance.exseries": {
+   "partner": true,
+   "b_male": [
+    [
+     "จีน่า",
+     "จีโน่"
+    ],
+    [
+     "찌나",
+     "찌노"
+    ]
+   ]
+  },
+  "night.romance.rooftop": {
+   "partner": true,
+   "b_male": [
+    [
+     "จูน",
+     "เจ"
+    ],
+    [
+     "쭌",
+     "쩨"
+    ]
+   ]
+  },
+  "night.thrill.afterhours": {
+   "partner": true
+  },
+  "night.thrill.exbar": {
+   "partner": true,
+   "b_male": [
+    [
+     "เมย์",
+     "เมฆ"
+    ],
+    [
+     "메?",
+     "멕?"
+    ],
+    [
+     "메(",
+     "멕("
+    ]
+   ]
+  },
+  "phone.romance.readnoreply": {
+   "partner": true,
+   "b_male": [
+    [
+     "น้ำ 남",
+     "นนท์ 논"
+    ]
+   ]
+  },
+  "phone.romance.eaten": {
+   "partner": true,
+   "b_male": [
+    [
+     "ใบเตย",
+     "เต้ย"
+    ],
+    [
+     "바이떠이",
+     "떠이"
+    ]
+   ]
+  },
+  "phone.romance.ex": {
+   "partner": true,
+   "b_male": [
+    [
+     "มุก",
+     "หมอก"
+    ],
+    [
+     "묵(",
+     "먹("
+    ]
+   ]
+  },
+  "phone.win.story": {
+   "partner": true,
+   "b_male": [
+    [
+     "แนน",
+     "นัท"
+    ],
+    [
+     "낸(",
+     "낫("
+    ]
+   ]
+  },
+  "phone.win.moneyask": {
+   "partner": true,
+   "b_male": [
+    [
+     "เจน",
+     "เจต"
+    ],
+    [
+     "쩬",
+     "쩻"
+    ]
+   ]
+  },
+  "phone.thrill.2am": {
+   "partner": true,
+   "b_male": [
+    [
+     "ออม",
+     "อาร์ม"
+    ],
+    [
+     "엄(",
+     "암("
+    ]
+   ]
+  },
+  "move.win.tuktuk": {
+   "i_f": "หนู",
+   "i_f_ro": "누",
+   "b_gender": "m"
+  },
+  "eat.status.somtam": {
+   "i_f": "หนู",
+   "i_f_ro": "누"
+  },
+  "home.win.deposit": {
+   "i_f": "หนู",
+   "i_f_ro": "누"
+  },
+  "home.status.soi": {
+   "i_f": "หนู",
+   "i_f_ro": "누",
+   "b_gender": "m"
+  },
+  "night.win.exit": {
+   "i_f": "หนู",
+   "i_f_ro": "누",
+   "b_gender": "m"
+  },
+  "work.win.golf": {
+   "i_f": "หนู",
+   "i_f_ro": "누",
+   "b_gender": "m"
+  },
+  "work.win.price": {
+   "b_gender": "m"
+  },
+  "work.status.toast": {
+   "b_gender": "m"
+  },
+  "work.thrill.lastnight": {
+   "b_gender": "m"
+  },
+  "trip.win.tout": {
+   "b_gender": "m"
+  },
+  "trip.win.closedtoday": {
+   "b_gender": "m"
+  },
+  "home.win.noise": {
+   "b_gender": "m"
+  },
+  "us.status.nosub": {
+   "b_gender": "m"
+  },
+  "night.win.bill": {
+   "b_gender": "m"
+  },
+  "night.status.liver": {
+   "b_gender": "m"
+  },
+  "phone.win.pushy": {
+   "b_gender": "opp"
+  },
+  "eat.romance.order": {
+   "partner": true,
+   "b_male": [
+    [
+     "น้ำ",
+     "บอส"
+    ],
+    [
+     "남",
+     "벗"
+    ]
+   ]
+  },
+  "eat.win.bill": {
+   "b_gender": "f"
+  },
+  "eat.status.spicy": {
+   "b_gender": "f"
+  },
+  "eat.thrill.late": {
+   "partner": true,
+   "b_male": [
+    [
+     "ฝน",
+     "ต้น"
+    ],
+    [
+     "폰",
+     "똔"
+    ]
+   ]
+  },
+  "move.romance.motosai": {
+   "partner": true,
+   "b_male": [
+    [
+     "เมย์",
+     "มาร์ค"
+    ],
+    [
+     "메이",
+     "막"
+    ]
+   ]
+  },
+  "move.win.meter": {
+   "b_gender": "m"
+  },
+  "move.status.direction": {
+   "partner": true,
+   "b_male": [
+    [
+     "พลอย",
+     "ภูมิ"
+    ],
+    [
+     "플러이",
+     "품"
+    ]
+   ]
+  },
+  "move.thrill.lastbts": {
+   "partner": true,
+   "b_male": [
+    [
+     "น้ำ",
+     "บอส"
+    ],
+    [
+     "남",
+     "벗"
+    ]
+   ]
+  },
+  "home.romance.neighbor": {
+   "partner": true,
+   "b_male": [
+    [
+     "แพร",
+     "พีท"
+    ],
+    [
+     "프래",
+     "핏"
+    ]
+   ]
+  },
+  "home.win.landlord": {
+   "b_gender": "f"
+  },
+  "home.status.pharmacy": {
+   "b_gender": "f"
+  },
+  "home.thrill.sevenbeer": {
+   "partner": true,
+   "b_male": [
+    [
+     "มิ้นท์",
+     "มิว"
+    ],
+    [
+     "밍",
+     "미우"
+    ]
+   ]
+  },
+  "work.romance.intro": {
+   "partner": true,
+   "b_male": [
+    [
+     "พลอย",
+     "ภูมิ"
+    ],
+    [
+     "플러이",
+     "품"
+    ]
+   ]
+  },
+  "work.win.schedule": {
+   "b_gender": "m"
+  },
+  "work.status.thai": {
+   "b_gender": "f"
+  },
+  "work.thrill.afterwork": {
+   "partner": true,
+   "b_male": [
+    [
+     "มิ้นท์",
+     "มิว"
+    ],
+    [
+     "밍",
+     "미우"
+    ]
+   ]
+  },
+  "trip.romance.hotel": {
+   "partner": true,
+   "b_male": [
+    [
+     "เมย์",
+     "มาร์ค"
+    ],
+    [
+     "메이",
+     "막"
+    ]
+   ]
+  },
+  "trip.win.market": {
+   "b_gender": "f"
+  },
+  "trip.status.tour": {
+   "b_gender": "f"
+  },
+  "trip.thrill.lastboat": {
+   "partner": true,
+   "b_male": [
+    [
+     "บัว",
+     "ปอ"
+    ],
+    [
+     "부어",
+     "뻐"
+    ]
+   ]
+  },
+  "night.romance.bar": {
+   "partner": true,
+   "b_male": [
+    [
+     "น้ำ",
+     "บอส"
+    ],
+    [
+     "남",
+     "벗"
+    ]
+   ]
+  },
+  "night.win.extraglass": {
+   "b_gender": "f"
+  },
+  "night.status.toast": {
+   "b_gender": "m"
+  },
+  "night.thrill.after": {
+   "partner": true,
+   "b_male": [
+    [
+     "ฝน",
+     "ต้น"
+    ],
+    [
+     "폰",
+     "똔"
+    ]
+   ]
+  },
+  "phone.romance.firstline": {
+   "partner": true,
+   "b_male": [
+    [
+     "แพร",
+     "พีท"
+    ],
+    [
+     "프래",
+     "핏"
+    ]
+   ]
+  },
+  "phone.win.unread": {
+   "partner": true,
+   "b_male": [
+    [
+     "น้ำ",
+     "บอส"
+    ],
+    [
+     "남",
+     "벗"
+    ]
+   ]
+  },
+  "phone.status.voice": {
+   "partner": true,
+   "b_male": [
+    [
+     "เมย์",
+     "มาร์ค"
+    ],
+    [
+     "메이",
+     "막"
+    ]
+   ]
+  },
+  "phone.thrill.latecall": {
+   "partner": true,
+   "b_male": [
+    [
+     "ฝน",
+     "ต้น"
+    ],
+    [
+     "폰",
+     "똔"
+    ]
+   ]
+  },
+  "us.romance.date": {
+   "partner": true,
+   "b_male": [
+    [
+     "พลอย",
+     "ภูมิ"
+    ],
+    [
+     "플러이",
+     "품"
+    ]
+   ]
+  },
+  "us.win.late": {
+   "partner": true,
+   "b_male": [
+    [
+     "น้ำ",
+     "บอส"
+    ],
+    [
+     "남",
+     "벗"
+    ]
+   ]
+  },
+  "us.status.family": {
+   "b_gender": "f"
+  },
+  "us.thrill.home": {
+   "partner": true,
+   "b_male": [
+    [
+     "แพร",
+     "พีท"
+    ],
+    [
+     "프래",
+     "핏"
+    ]
+   ]
+  },
+  "eat.romance.cooking": {
+   "partner": true,
+   "b_male": [
+    [
+     "ปราง",
+     "โอม"
+    ],
+    [
+     "쁘랑",
+     "옴"
+    ]
+   ]
+  },
+  "eat.win.delivery": {
+   "b_gender": "f"
+  },
+  "eat.thrill.bugs": {
+   "b_gender": "m"
+  },
+  "move.romance.grab": {
+   "partner": true,
+   "b_male": [
+    [
+     "จูน",
+     "เจมส์"
+    ],
+    [
+     "쭌",
+     "젬"
+    ]
+   ]
+  },
+  "move.status.bts": {
+   "b_gender": "f",
+   "i_f": "หนู",
+   "i_f_ro": "누"
+  },
+  "home.thrill.pool": {
+   "partner": true,
+   "b_male": [
+    [
+     "ขิม",
+     "ไบรท์"
+    ],
+    [
+     "킴",
+     "브라이"
+    ]
+   ]
+  },
+  "trip.status.temple": {
+   "b_gender": "m",
+   "i_f": "หนู",
+   "i_f_ro": "누"
+  },
+  "us.win.phone": {
+   "partner": true,
+   "b_male": [
+    [
+     "แนน",
+     "นนท์"
+    ],
+    [
+     "낸",
+     "논"
+    ]
+   ]
+  },
+  "us.thrill.roadtrip": {
+   "partner": true,
+   "b_male": [
+    [
+     "จูน",
+     "เจมส์"
+    ],
+    [
+     "쭌",
+     "젬"
+    ]
+   ]
+  }
+ },
+ "overrides": {}
+}
