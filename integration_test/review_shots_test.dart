@@ -76,7 +76,7 @@ void main() {
       final en = lang == 'en';
       if (en) {
         await UiLang.set('en');
-        await wait(t, 3000);
+        await wait(t, 9000); // 뜻풀이 묶음을 서버에서 받을 시간
       }
       final p = en ? '5' : '0';
       await tab(t, '홈', '${p}2_home_$lang');
