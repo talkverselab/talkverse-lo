@@ -70,3 +70,10 @@ _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근
 - **테스트**: 변환 전부터 실패 4개(curriculum_stage·curriculum_width·opi 권한·tone_drill 기록 키) + 새로 1개(tone_drill 자료 — 성조 연습이 태국어 회화 문장을 가리킴. 성조 연습을 숨기거나 라오어로 바꿀 때 함께).
 - **절벽 낱말 한국어 뜻**: `data/cliff/lo_top1500_ko.tsv`(순위·라오어·품사·뜻·비고, plain 상위 1,500 — 하위 에이전트가 닮, 검수 전). 비고: 조각 157 · 고유 25 · 외래 27 · 불확실 15. 20개 언어로 옮기기 전에 조각·불확실을 거르고 검수 모델에 한 번 보일 것. 지침 `data/cliff/GLOSS_KO_BRIEF.md`.
 - **아직 태국어인 것**: 글자와 발음 · L0 문장 · 낱말 · 문법/언어감각 · 성조 · 말하기 시험 · `assets/data/dialogues/L1~L3.json`(옛 스토리) · 화면 문구의 「태국어」. 새 빌드는 이 메뉴들을 숨긴 뒤에.
+
+## 12-08 저녁 — 태국어 내용 메뉴 뺌 · 빌드 2
+- `lib/core/lao_scope.dart` 의 스위치(kLoStory·kLoBasics·kLoGrammar·kLoWords·kLoSpeaking·kLoExtras, 지금 전부 false)로 홈 구역·퀵메뉴·학습 탭을 가림. 남은 것 = 커리큘럼 카드 + 회화 + 진행·프로필. 옛 스토리 `assets/data/dialogues/L1~L3.json` 은 비움. 커리큘럼 기본값 `assets/curriculum_lo.json`(to_app.py 가 씀, 3단계 = R1·R2·R3).
+- 테스트: 남은 실패 5개 = 처음부터 실패 4 + 성조 연습 자료 1. data_assets 의 옛 스토리 검사는 skip.
+- **빌드 2(0.1.0+2, fb3de21)**: APK 는 PC `D:\OneDrive\app project\lo\lo-0.1.0-2.apk`·`lo-latest.apk`, M6 `~/apk_keep/lo-build2.apk`. **Zealot 에는 못 올림** — zealot-postgres 가 「No space left on device」(colima VM 디스크)로 재시작 중. 살아나면 `~/bin/zealot-upload ~/apk_keep/lo-build2.apk "라오어유니버스" -c "…"` → BUILD_DONE.tsv.
+- 실제 화면은 아직 켜 보지 않음 — 진행·프로필·회화·커리큘럼 화면 안의 「태국어」 문구와 태국 글자 장식은 화면을 찍어 확인할 것.
+- ⚠ `build/` 는 디스크 정리 때 통째로 지워진다(12-08 번역 중간 파일이 날아감) — 작업 파일을 build/ 아래 두지 말 것. 번역 작업 폴더는 `data/i18n/work_lo/`(gitignore).
