@@ -10,7 +10,9 @@ _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근
 
 ## 앱 운영 사실
 - 이름: Dart 패키지 `lao_universe` · applicationId·번들 ID `com.talkverse.lo` · 폰 이름 「라오어유니버스」 · 로그인 client_id `lo`(통합 모드 `talkverse`) · 딥링크 `talkverse.lo://auth` · 저장 접두 `lo_` · 이용권 언어 `lo`, 상품 `lang_lo_*`(**스토어 미등록**).
-- Zealot 앱 이름 **「라오어유니버스」**.
+- Zealot 앱 이름 **「라오어유니버스」**. **빌드 1(0.1.0+1, 커밋 8ac72f9) https://apps.talkverse.uk/hAfK1/1019 (2026-12-08)** — 태국어 내용 그대로. PC 백업 `D:\OneDrive\app project\lo\lo-latest.apk`, `~/talkverse/BUILD_DONE.tsv` 에 적음, 올린 뒤 flutter clean. 실제 기기에서 켜 보지는 않음.
+- 빌드: `flutter build apk --release --build-number=<이전+1>` → `~/bin/zealot-upload build/app/outputs/flutter-apk/app-release.apk "라오어유니버스" -c "<한 줄>"` → PC 백업(scp) → flutter clean. iOS 는 `bash tools/ios_release.sh`(다른 세션 xcodebuild 가 없을 때만).
+- uk 에 리뷰 요청 보냄(12-08, 빌드 1 · 서버 lo 자리·client_id 등록·ICON_SPEC·통합 앱 포함 여부).
 - 서명: 키 파일 없음 → M6 debug 키 폴백(`~/.android/debug.keystore`, Doppler `ANDROID_DEBUG_KEYSTORE_B64`). 다른 키로 빌드하면 덮어 설치 안 됨. 서명 키는 새로 만들지 않는다.
 - 아이콘: 공용 생성기 `~/talkverse/branding/make_icon.py ລ --font "/System/Library/Fonts/Supplemental/Lao Sangam MN.ttf" --index 0`(라오어 이름 ລາວ 의 첫 글자). uk 의 ICON_SPEC 표에 lo 줄 추가를 uk 에 알릴 것.
 - 로그인: 서버에 client_id `lo`·`talkverse.lo` 가 등록돼야 됨(uk 확인 필요).
@@ -24,6 +26,7 @@ _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근
 - `test/`·`integration_test/` 는 태국어 자료 기준(패키지 이름만 바꿈).
 
 ## 12-08 사용자에게 받은 일
+0. 「IOS가 우선이야」「ID만들어 주면 App Store Connect 에 바로 추가할게」 → 단독 iOS 빌드·TestFlight 업로드를 먼저. 번들 ID 는 export 때 포털에 자동 등록 → 사용자가 앱 레코드 생성 → 업로드.
 1. 「전체 빌드해」 → 안드로이드 빌드 1 → Zealot. iOS 는 단독 빌드 대신 통합 앱(uk)으로 가는 것이 지금 규칙이고, 단독으로 올리려면 App Store Connect 에 `com.talkverse.lo` 앱 레코드가 먼저 있어야 한다(사용자).
 2. 「uk앱에 리뷰도 요청하고」 → 빌드 뒤 uk 에 리뷰 요청.
 3. 「안드로이드 아이콘 앱도 미리 만들어놔」 → 아이콘 생성(위).
