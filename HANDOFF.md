@@ -14,7 +14,7 @@ _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근
 - 서명: 키 파일 없음 → M6 debug 키 폴백(`~/.android/debug.keystore`, Doppler `ANDROID_DEBUG_KEYSTORE_B64`). 다른 키로 빌드하면 덮어 설치 안 됨. 서명 키는 새로 만들지 않는다.
 - 아이콘: 공용 생성기 `~/talkverse/branding/make_icon.py ລ --font "/System/Library/Fonts/Supplemental/Lao Sangam MN.ttf" --index 0`(라오어 이름 ລາວ 의 첫 글자). uk 의 ICON_SPEC 표에 lo 줄 추가를 uk 에 알릴 것.
 - 로그인: 서버에 client_id `lo`·`talkverse.lo` 가 등록돼야 됨(uk 확인 필요).
-- GitHub Actions: 태국어에서 옮긴 `.github/workflows/`(release·ios-testflight)는 서명 secret 없이는 실패 → 저장소 설정에서 꺼 둠.
+- GitHub Actions: 태국어의 `.github/workflows/`(release·ios-testflight)는 서명 secret 없이는 실패해 첫 푸시 전에 뺐다(필요하면 `git -C ~/talkverse/th show f70ca16:.github/workflows/release.yml` 로 되살리고 secret 등록).
 
 ## 아직 태국어 그대로인 것 (복제 직후)
 - **화면 내용 전부**: 회화(R0~R4 250편)·낱말·글자표·성조연습·L0 문장·언어감각·문법·말하기 시험·외래어, 글꼴(`thai_font.dart`), 사전(`thai_dict_service`), 기기 음성·음성 인식 `th-TH`, 화면 문구 속 「태국어」.
