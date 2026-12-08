@@ -1,3 +1,4 @@
+import '../core/lao_scope.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -51,7 +52,7 @@ class _MainScreenState extends State<MainScreen> {
 
   static final List<Widget> _screens = [
     HomeScreen(),
-    LearnScreen(),
+    if (kLoStory) LearnScreen(),
     ProgressScreen(),
     ProfileScreen(),
   ];
@@ -61,10 +62,11 @@ class _MainScreenState extends State<MainScreen> {
         icon: Icon(Icons.home_outlined),
         selectedIcon: Icon(Icons.home),
         label: tr('홈')),
-    NavigationDestination(
-        icon: Icon(Icons.menu_book_outlined),
-        selectedIcon: Icon(Icons.menu_book),
-        label: tr('학습')),
+    if (kLoStory)
+      NavigationDestination(
+          icon: Icon(Icons.menu_book_outlined),
+          selectedIcon: Icon(Icons.menu_book),
+          label: tr('학습')),
     NavigationDestination(
         icon: Icon(Icons.bar_chart_outlined),
         selectedIcon: Icon(Icons.bar_chart),
@@ -220,7 +222,7 @@ class HomeScreen extends StatelessWidget {
                           const Row(
                             children: [
                               Text(
-                                'สวัสดี!',
+                                'ສະບາຍດີ!',
                                 style: TextStyle(
                                   fontSize: 28,
                                   fontWeight: FontWeight.w700,
@@ -237,7 +239,7 @@ class HomeScreen extends StatelessWidget {
                           ValueListenableBuilder<String>(
                             valueListenable: LearnerPrefs.name,
                             builder: (_, n, _) => Text(
-                              n.isEmpty ? tr('오늘도 태국어 한 걸음') : trf('{0}님, 오늘도 태국어 한 걸음', [n]),
+                              n.isEmpty ? tr('오늘도 라오어 한 걸음') : trf('{0}님, 오늘도 라오어 한 걸음', [n]),
                               style: const TextStyle(
                                 fontSize: 13,
                                 color: AppColors.khramLight,
@@ -277,13 +279,15 @@ class HomeScreen extends StatelessWidget {
                 // 토크버스 커리큘럼(전 언어 공통, 2026-11-22 사용자 지시) — 오늘 분량 카드
                 const CurriculumHomeCard(),
                 const SizedBox(height: 12),
-                const _TodayMission(),
-                const SizedBox(height: 12),
-                const _TodayTasks(),
+                if (kLoStory) ...[
+                  const _TodayMission(),
+                  const SizedBox(height: 12),
+                  const _TodayTasks(),
+                ],
                 const SizedBox(height: 22),
                 Row(
                   children: [
-                    GoldEmblem(text: 'เร็ว', size: 22),
+                    GoldEmblem(text: 'ໄວ', size: 22),
                     SizedBox(width: 8),
                     Text(
                       tr('퀵메뉴'),
@@ -301,7 +305,7 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 22),
                 Row(
                   children: [
-                    GoldEmblem(text: 'เมนู', size: 22),
+                    GoldEmblem(text: 'ເມນູ', size: 22),
                     SizedBox(width: 8),
                     Text(
                       tr('메인 메뉴'),
@@ -321,7 +325,7 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 12),
                 Center(
                   child: Text(
-                    tr('태국어유니버스 · 2026'),
+                    tr('라오어유니버스 · 2026'),
                     style: TextStyle(
                       color: AppColors.khramLight,
                       fontSize: 11,
@@ -455,14 +459,14 @@ class _QuickMenuRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = <(String, String, bool, WidgetBuilder)>[
-      ('🎯', tr('내 코스'), true, (_) => const CourseScreen()),
-      ('⚡', tr('바로 문장'), false, (_) => const QuickPhrasesScreen()),
-      ('📖', tr('단어장'), false, (_) => const VocabHubScreen()),
+      if (kLoExtras) ('🎯', tr('내 코스'), true, (_) => const CourseScreen()),
+      if (kLoBasics) ('⚡', tr('바로 문장'), false, (_) => const QuickPhrasesScreen()),
+      if (kLoWords) ('📖', tr('단어장'), false, (_) => const VocabHubScreen()),
       ('💬', tr('회화'), false, (_) => const ConversationScreen()),
-      ('🎙️', tr('문장 말하기'), false, (_) => const SpeakingPracticeScreen()),
-      ('⌨️', tr('키보드연습'), false, (_) => const KeyboardPracticeScreen()),
-      ('🔍', tr('청크 검색'), false, (_) => const ChunkSearchScreen()),
-      ('🎴', tr('복습'), false, (_) => const FlashcardScreen()),
+      if (kLoSpeaking) ('🎙️', tr('문장 말하기'), false, (_) => const SpeakingPracticeScreen()),
+      if (kLoExtras) ('⌨️', tr('키보드연습'), false, (_) => const KeyboardPracticeScreen()),
+      if (kLoExtras) ('🔍', tr('청크 검색'), false, (_) => const ChunkSearchScreen()),
+      if (kLoStory) ('🎴', tr('복습'), false, (_) => const FlashcardScreen()),
     ];
     return SizedBox(
       height: 42,
@@ -506,34 +510,34 @@ class _MenuGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     // 구역 순서: 기초 → 문법 → 회화 → 단어 → 복습 → 부록(맨 아래, 옛 「참고」) — 사용자 지시 2026-11-07, 모든 언어앱 공통.
     final sections = <(String, List<_MenuItem>)>[
-      (tr('기초'), [
+      if (kLoBasics) (tr('기초'), [
         _MenuItem(label: tr('L0 자주 쓰는 문장'), sub: tr('하루 12문장 · 새 단어 · 플래시카드'), emblem: 'พูด', color: AppColors.badges[6], builder: (_) => const L0CourseScreen()),
         _MenuItem(label: tr('문자와 발음'), sub: tr('자음·모음·성조 · 입모양·IPA'), emblem: 'เสียง', color: AppColors.badges[0], builder: (_) => const ThaiSoundChartScreen()),
         _MenuItem(label: tr('문자 44'), sub: tr('자음 · 3분류 · 모음'), emblem: 'ก', color: AppColors.badges[2], builder: (_) => const AlphabetScreen()),
         _MenuItem(label: tr('성조 5'), sub: 'วรรณยุกต์', emblem: 'เสียง', color: AppColors.badges[3], builder: (_) => const TonesScreen()),
         _MenuItem(label: tr('성조연습'), sub: tr('성조 조합 25 · 낱말 → 문장'), emblem: 'ฝึก', color: AppColors.badges[4], builder: (_) => const ToneDrillHubScreen()),
       ]),
-      (tr('문법'), [
+      if (kLoGrammar) (tr('문법'), [
         _MenuItem(label: tr('문법'), sub: tr('초급 코스 16과 · เป็น · ได้ · ขึ้น/ลง'), emblem: 'ได้', color: AppColors.badges[4], builder: (_) => const GrammarHubScreen()),
         _MenuItem(label: tr('언어감각 익히기'), sub: tr('10급 · 대화 통째로 외우기 → 참고'), emblem: 'จำ', color: AppColors.badges[6], builder: (_) => const SenseCourseScreen()),
       ]),
       (tr('회화'), [
-        _MenuItem(label: tr('회화'), sub: 'Dialogue', emblem: 'คุย', color: AppColors.badges[0], builder: (_) => const ConversationScreen()),
-        _MenuItem(label: tr('문장 말하기'), sub: tr('한글 보고 태국어로 · 7초/4초/2초'), emblem: 'พูด', color: AppColors.badges[1], builder: (_) => const SpeakingPracticeScreen()),
-        _MenuItem(label: 'OPI · OPIc', sub: tr('말하기 시험 실전연습 · 내 답안 만들기'), emblem: 'สอบ', color: AppColors.badges[3], builder: (_) => const OpiScreen()),
+        _MenuItem(label: tr('회화'), sub: 'Dialogue', emblem: 'ລົມ', color: AppColors.badges[0], builder: (_) => const ConversationScreen()),
+        if (kLoSpeaking) _MenuItem(label: tr('문장 말하기'), sub: tr('한글 보고 태국어로 · 7초/4초/2초'), emblem: 'พูด', color: AppColors.badges[1], builder: (_) => const SpeakingPracticeScreen()),
+        if (kLoSpeaking) _MenuItem(label: 'OPI · OPIc', sub: tr('말하기 시험 실전연습 · 내 답안 만들기'), emblem: 'สอบ', color: AppColors.badges[3], builder: (_) => const OpiScreen()),
         // AI 회화 작성(맞춤 회화) — 작성기가 켜질 때까지 숨김(일본어앱과 같게, 켜는 것은 사용자 결정 2026-11-22)
         if (kCustomScriptLive)
           _MenuItem(label: tr('맞춤 회화 만들기'), sub: tr('주제·상황·레벨 → 나만의 1편 · 첫 편 무료'), emblem: '✨', color: AppColors.badges[7], builder: (_) => const CustomScriptScreen()),
       ]),
-      (tr('단어'), [
+      if (kLoWords) (tr('단어'), [
         _MenuItem(label: tr('절벽 단어'), sub: tr('L0~L4 · 20어 단원'), emblem: 'คำ', color: AppColors.badges[8], builder: (_) => const WordFreqScreen()),
         _MenuItem(label: tr('단어장'), sub: tr('주제별 · 중요 단어'), emblem: 'ศัพท์', color: AppColors.badges[5], builder: (_) => const VocabHubScreen()),
       ]),
-      (tr('복습'), [
+      if (kLoStory) (tr('복습'), [
         _MenuItem(label: tr('복습'), sub: 'Flashcard', emblem: 'ทวน', color: AppColors.badges[11], builder: (_) => const FlashcardScreen()),
       ]),
       // 부록 — 정규과정 밖의 자료 모음(사용자 2026-12-03: 추가 교육 단어·루트·영어 유래·키보드연습·문자 퀴즈를 한곳에)
-      (tr('부록'), [
+      if (kLoExtras) (tr('부록'), [
         _MenuItem(label: tr('추가 교육 단어'), sub: tr('교육부 기초 단어 · 참고용'), emblem: 'เสริม', color: AppColors.badges[5], builder: (_) => const ExtraEduWordsScreen()),
         _MenuItem(label: tr('루트 단어'), sub: 'น้ำ → น้ำแข็ง', emblem: 'ราก', color: AppColors.badges[8], builder: (_) => const ThaiRootsScreen()),
         _MenuItem(label: tr('영어 유래 단어'), sub: tr('음차 규칙 8줄기 · 200'), emblem: 'ทับ', color: AppColors.badges[7], builder: (_) => const LoanwordScreen()),

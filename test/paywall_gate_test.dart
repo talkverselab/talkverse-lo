@@ -16,9 +16,9 @@ void main() {
         'freeSteps': 2,
         'freeSenseLevels': 5,
         'stages': [
-          {'n': 1, 'dialogueIds': ['r0_friends_a1'], 'free': true},
-          {'n': 2, 'dialogueIds': ['r0_friends_a2'], 'free': false},
-          {'n': 3, 'dialogueIds': ['r0_friends_a3']},
+          {'n': 1, 'dialogueIds': ['l1_sh_01'], 'free': true},
+          {'n': 2, 'dialogueIds': ['l2_sh_01'], 'free': false},
+          {'n': 3, 'dialogueIds': ['l3_tr_01']},
         ],
         'prep': [],
       }),

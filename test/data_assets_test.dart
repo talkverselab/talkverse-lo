@@ -29,6 +29,7 @@ void main() {
     expect(tokens.any((t) => t['compound'] == true), isTrue);
   });
 
+  // 옛 스토리(L1~L3.json)는 라오어앱에서 비워 둔다(lib/core/lao_scope.dart kLoStory) — 다시 채울 때 skip 을 뗀다.
   test('다이얼로그 JSON 스키마 (L1 episodes / L2 dialogues)', () async {
     for (final (level, key) in [('L1', 'episodes'), ('L2', 'dialogues')]) {
       final raw =
@@ -47,7 +48,7 @@ void main() {
         }
       }
     }
-  });
+  }, skip: true);
 
   test('알파벳 JSON — 자음 44자·분류 유효', () async {
     final raw =

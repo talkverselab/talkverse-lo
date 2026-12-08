@@ -65,6 +65,13 @@ def main():
             os.makedirs(os.path.dirname(p), exist_ok=True)
             json.dump(j, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
             total += 1; per[(REGION[lv], dom)] = per.get((REGION[lv], dom), 0) + 1
+    # 커리큘럼 기본값 — 단계 = 회화 단계(R1·R2·R3), 편 순서 = 확정본 순서. 서버 판(rev 가 더 높으면)이 이긴다.
+    desc = {'l1': '인사·가게·길 묻기 — 짧은 대화 8턴', 'l2': '약속·부탁·사정 말하기 — 12턴', 'l3': '여행·생활·연애·친구·일 — 긴 대화 14턴'}
+    plan = {'lang': 'lo', 'rev': 1, 'prep': 0, 'freeSteps': 2, 'freeSenseLevels': 5,
+            'stages': [{'n': k, 'title': f'{k}단계', 'desc': desc[lv], 'pick': [3, 5, 10], 'pass': 80, 'daily': {'light': 1, 'normal': 2, 'focus': 3}, 'free': k == 1,
+                        'dialogueIds': [e['id'] for e in n.episodes(f'{R}/data/newconv/review/{lv}.txt')]}
+                       for k, lv in enumerate(('l1', 'l2', 'l3'), 1)]}
+    json.dump(plan, open(f'{R}/assets/curriculum_lo.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # pubspec 의 회화 폴더 줄을 지금 있는 폴더로
     pp = f'{R}/pubspec.yaml'
     lines = open(pp, encoding='utf-8').read().split('\n')
