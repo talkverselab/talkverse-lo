@@ -43,7 +43,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
   }
 
   Future<void> _load() async {
-    final j = json.decode(await tvBundle.loadString('assets/data/wordsets/th_cliff_words.json')) as Map<String, dynamic>;
+    final j = json.decode(await tvBundle.loadString('assets/data/wordsets/lo_cliff_words.json')) as Map<String, dynamic>;
     WordEntry read(Map<String, dynamic> m, int rank, String region) =>
         WordEntry(rank: rank, word: m['w'] as String, reading: (m['rd'] as String?) ?? '', ko: (m['ko'] as String?) ?? '', region: region);
     final words = [

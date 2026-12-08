@@ -33,7 +33,7 @@ class CliffService {
 
   Future<void> _load() async {
     try {
-      final j = json.decode(await tvBundle.loadString('assets/data/wordsets/th_cliff_words.json')) as Map<String, dynamic>;
+      final j = json.decode(await tvBundle.loadString('assets/data/wordsets/lo_cliff_words.json')) as Map<String, dynamic>;
       for (final m in (j['words'] as List).cast<Map<String, dynamic>>()) {
         _rank[m['w'] as String] = m['r'] as int;
       }

@@ -77,3 +77,8 @@ _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근
 - **빌드 2(0.1.0+2, fb3de21)**: APK 는 PC `D:\OneDrive\app project\lo\lo-0.1.0-2.apk`·`lo-latest.apk`, M6 `~/apk_keep/lo-build2.apk`. **Zealot 에는 못 올림** — zealot-postgres 가 「No space left on device」(colima VM 디스크)로 재시작 중. 살아나면 `~/bin/zealot-upload ~/apk_keep/lo-build2.apk "라오어유니버스" -c "…"` → BUILD_DONE.tsv.
 - 실제 화면은 아직 켜 보지 않음 — 진행·프로필·회화·커리큘럼 화면 안의 「태국어」 문구와 태국 글자 장식은 화면을 찍어 확인할 것.
 - ⚠ `build/` 는 디스크 정리 때 통째로 지워진다(12-08 번역 중간 파일이 날아감) — 작업 파일을 build/ 아래 두지 말 것. 번역 작업 폴더는 `data/i18n/work_lo/`(gitignore).
+
+## 12-08 밤 — 낱말 자료를 앱 형식으로
+- `tools/cliff/to_app.py` → `assets/data/wordsets/lo_cliff_words.json`(1,328낱말 — 조각 157·불확실 15 뺌, 구간 끝 306·408·716·1268·1500, 독음 rd 빈 값, conv 빈 목록). 절벽 단어 화면과 구간 조회(`cliff_service`)가 이 파일을 읽는다.
+- **낱말 메뉴는 아직 꺼 둠**(`kLoWords = false`) — 한국어 뜻이 검수 전이다. 검수 뒤 tsv 를 고치고 to_app.py 를 다시 돌린 다음 스위치를 켠다. 단어장(VocabHub)·`th_top1000.csv`·`th_obec_basic.json`·`th_loanwords.json` 은 여전히 태국어 — 단어장은 따로 확인하고 열 것.
+- 뜻풀이 번역 6/20(en·ja·zh-Hant·es·de·fr 서버 올림). 독일어: 이웃 너이 호칭이 01 조각만 du, 나머지는 Sie(안 고침).
