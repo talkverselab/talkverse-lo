@@ -88,3 +88,11 @@ _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근
 - 에이전트가 보고한 것 중 내가 고친 줄: zh-Hant 신년회(春酒), fil 사 종이 등, hi 수수료 2만 낍, mn 「식당에서는 계산하다」. 안 고친 것: de 이웃 너이 호칭이 한 조각만 du · it/pt 학습자 대사 일부 남성형 · km 혼례 낱말 풀이(검증 못 함).
 - 회화 대사를 고치면 `newconv_extract.py` → `newconv_work.py split` 로 바뀐 줄만 다시 번역해야 한다(원문 키가 바뀜).
 - 남은 일: 낱말 뜻 한국어 검수 → 메뉴 열기 → 20개 언어 · 빌드 2 화면 확인(남은 태국어 문구) · 한글 독음 · 글자 메뉴 자료(자음 27·모음·성조 6).
+
+## 12-08 밤 — 빌드 3 · 라오 문자 · 화면 찍기 줄
+- **빌드 3(0.1.0+3, 37817b8) Zealot https://apps.talkverse.uk/hAfK1/1134**, PC 백업 `lo-0.1.0-3.apk`, BUILD_DONE 적음.
+- 남은 태국어 걷어냄: 진행·회화·프로필·결제·로그인·동기화·업데이트 화면의 태국 글자 장식 → 라오 글자, 「태국어」 → 「라오어」(번역은 옛 키 번역에서 낱말만 바꿔 만듦). 프로필의 글꼴·독음 표시·앱 소개·무대/레벨, 회화 화면의 옛 스토리·어말조사·청크 검색 구역은 `lao_scope.dart` 스위치로 뺌(kLoReading·kLoFonts 추가).
+- 기기 음성: `tts_service.dart` `kTtsLang = 'lo-LA'`. 라오어 음성이 없으면 읽지 않고(읽을 시간만큼 머묾) 재생 막대에 `NoVoiceNote` 한 줄. iOS 에는 라오어 음성이 없을 가능성이 높다 — 녹음이 붙기 전에는 무음.
+- 라오 문자: `tools/alphabet/build_lo.py` → `assets/data/alphabet/lo_alphabet.json`(자음 27 = 중 8·고 6·저 13, 모음 25). 화면은 태국어 문자 화면을 고쳐 씀(3분류 설명 탭은 태국어 규칙이라 뺌). 한국어 화면이 아니면 한글 소리 대신 소리 기호. 낱말 뜻 번역 `content_tr/<코드>/alphabet.json`. **자료는 검수 전**(특히 모음 본보기 낱말). 성조 6·발음 그림은 아직 없음.
+- 화면 찍기: `~/talkverse/READY/shots/wait_turn.sh lo` 로 줄에 섬(앞에 22개). 차례가 오면 20초 기다렸다 시뮬레이터 켜고 `python3 tools/pane_shots.py <UDID> ~/talkverse/READY/shots/lo integration_test/review_shots_test.dart` → 시뮬레이터 끄기 → `wait_turn.sh lo done`.
+- 프로필의 개인정보처리방침 글자(`talkverse.uk/talkverse/th/privacy`)는 lo 쪽 페이지가 생기면 바꿈. 업적(진행 탭)에 태국어 갈래가 남았는지는 찍힌 화면으로 확인.
