@@ -12,3 +12,4 @@ const bool kLoSpeaking = false; // 문장 말하기 · OPI
 const bool kLoExtras = false; // 청크 검색 · 키보드연습 · 부록 · 내 코스
 const bool kLoReading = false; // 한글 독음 표시 설정(독음 자료가 아직 없음)
 const bool kLoFonts = false; // 글꼴 고르기(묶인 글꼴이 태국 글자용)
+const bool kLoLetters = true; // 라오 문자(자음 27 · 모음) — assets/data/alphabet/lo_alphabet.json

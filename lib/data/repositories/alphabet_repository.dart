@@ -9,7 +9,7 @@ class AlphabetRepository {
   static final AlphabetRepository instance = AlphabetRepository._();
   AlphabetRepository._();
 
-  static const _assetPath = 'assets/data/alphabet/th_alphabet.json';
+  static const _assetPath = 'assets/data/alphabet/lo_alphabet.json';
 
   AlphabetData? _cache;
   Future<AlphabetData>? _inflight;

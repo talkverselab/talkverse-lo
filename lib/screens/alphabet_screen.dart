@@ -1,3 +1,4 @@
+import '../core/ui_lang.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -7,7 +8,6 @@ import '../data/repositories/alphabet_repository.dart';
 import '../services/tts_service.dart';
 import '../services/vocab_service.dart';
 import '../widgets/vocab_sheet.dart';
-import 'consonant_class_screen.dart';
 import '../core/l10n.dart';
 import '../core/platform.dart';
 
@@ -30,12 +30,12 @@ class _AlphabetScreenState extends State<AlphabetScreen> {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 3,
+      length: 2,
       child: Scaffold(
         backgroundColor: AppColors.creamDeep,
         appBar: AppBar(
           title: Text(
-            tr('문자 44 · อักษรไทย'),
+            tr('라오 문자'),
             style: TextStyle(fontWeight: FontWeight.w800),
           ),
           bottom: TabBar(
@@ -44,8 +44,7 @@ class _AlphabetScreenState extends State<AlphabetScreen> {
             unselectedLabelColor: Colors.black45,
             labelStyle: TextStyle(fontWeight: FontWeight.w700),
             tabs: [
-              Tab(text: tr('자음 44')),
-              Tab(text: tr('3분류')),
+              Tab(text: tr('자음 27')),
               Tab(text: tr('모음')),
             ],
           ),
@@ -63,7 +62,6 @@ class _AlphabetScreenState extends State<AlphabetScreen> {
             return TabBarView(
               children: [
                 _ConsonantTab(data: data),
-                ConsonantClassBody(data: data),
                 _VowelTab(vowels: data.vowels),
               ],
             );
@@ -88,28 +86,28 @@ class _ConsonantTab extends StatelessWidget {
         const _ClassExplainerCard(),
         const SizedBox(height: 16),
         _ClassSection(
-          title: tr('중자음 · อักษรกลาง'),
-          ko: tr('9자'),
+          title: tr('중자음'),
+          ko: trf('{0}자', [data.mid.length]),
           color: AppColors.classMid,
           consonants: data.mid,
         ),
         const SizedBox(height: 20),
         _ClassSection(
-          title: tr('고자음 · อักษรสูง'),
-          ko: tr('11자'),
+          title: tr('고자음'),
+          ko: trf('{0}자', [data.high.length]),
           color: AppColors.classHigh,
           consonants: data.high,
         ),
         const SizedBox(height: 20),
         _ClassSection(
-          title: tr('저자음 · อักษรต่ำ'),
-          ko: tr('24자'),
+          title: tr('저자음'),
+          ko: trf('{0}자', [data.low.length]),
           color: AppColors.classLow,
           consonants: data.low,
         ),
         const SizedBox(height: 16),
         Text(
-          tr('※ ฃ·ฅ 두 글자는 현재 쓰이지 않는 폐자(廢字)지만 전통적으로 44자에 포함합니다.'),
+          tr('※ ຣ 는 외래어와 이름에 주로 쓰는 글자입니다.'),
           style: Theme.of(
             context,
           ).textTheme.bodySmall?.copyWith(color: Colors.black45),
@@ -129,7 +127,6 @@ class _ClassExplainerCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
-        onTap: () => DefaultTabController.of(context).animateTo(1),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
@@ -150,13 +147,12 @@ class _ClassExplainerCard extends StatelessWidget {
                     ),
                     SizedBox(height: 3),
                     Text(
-                      tr('자음 분류가 음절의 성조를 결정합니다. 자세히 보기 →'),
+                      tr('자음 분류가 음절의 성조를 결정합니다.'),
                       style: TextStyle(color: Colors.white70, fontSize: 12.5),
                     ),
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right, color: Colors.white54),
             ],
           ),
         ),
@@ -258,7 +254,7 @@ class _ConsonantCard extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                c.roman,
+                UiLang.isKo ? c.roman : c.initial.replaceAll(RegExp(r'^[^(]*\(|\)$'), ''),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(fontSize: 10.5, color: Colors.black54),
@@ -333,7 +329,7 @@ void _showConsonantDetail(BuildContext context, ThaiConsonant c, Color color) {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${c.roman} · ${c.meaning}',
+                        UiLang.isKo ? '${c.roman} · ${c.meaning}' : tr(c.meaning),
                         style: const TextStyle(color: Colors.black54),
                       ),
                       const SizedBox(height: 8),
@@ -344,9 +340,9 @@ void _showConsonantDetail(BuildContext context, ThaiConsonant c, Color color) {
               ],
             ),
             const SizedBox(height: 20),
-            _DetailRow(tr('초성(앞소리)'), c.initial),
-            _DetailRow(tr('종성(받침)'), c.finalSound == '-' ? tr('받침 없음') : c.finalSound),
-            _DetailRow(tr('한국어 근사'), c.ko),
+            _DetailRow(tr('초성(앞소리)'), UiLang.isKo ? c.initial : _ipaOnly(c.initial)),
+            _DetailRow(tr('종성(받침)'), c.finalSound == '-' ? tr('받침 없음') : (UiLang.isKo ? c.finalSound : _ipaOnly(c.finalSound))),
+            if (UiLang.isKo) _DetailRow(tr('한국어 근사'), c.ko),
             const SizedBox(height: 12),
             _ExampleWords(char: c.char, color: color),
             const SizedBox(height: 12),
@@ -376,7 +372,7 @@ class _ExampleWords extends StatelessWidget {
   final Color color;
   const _ExampleWords({required this.char, required this.color});
 
-  static const _leadingVowels = 'เแโใไ';
+  static const _leadingVowels = 'ເແໂໃໄ';
 
   static String _firstConsonant(String w) {
     var i = 0;
@@ -482,10 +478,10 @@ class _ClassBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = c.isMid
-        ? tr('중자음 · กลาง')
+        ? tr('중자음')
         : c.isHigh
-        ? tr('고자음 · สูง')
-        : tr('저자음 · ต่ำ');
+        ? tr('고자음')
+        : tr('저자음');
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
@@ -517,9 +513,9 @@ class _VowelTab extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.fromLTRB(16, 14, 16, 28 + bottomInset(context)),
       children: [
-        _VowelGroup(title: tr('단모음 · สระเสียงสั้น'), vowels: shortV),
+        _VowelGroup(title: tr('단모음'), vowels: shortV),
         const SizedBox(height: 20),
-        _VowelGroup(title: tr('장모음 · สระเสียงยาว'), vowels: longV),
+        _VowelGroup(title: tr('장모음'), vowels: longV),
         const SizedBox(height: 14),
         Text(
           tr('※ – 자리에 자음이 들어갑니다. 모음 길이(단·장)는 성조 결정에도 영향을 줍니다.'),
@@ -596,7 +592,7 @@ class _VowelCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              trf('독음 {0}', [v.ko]),
+              UiLang.isKo ? trf('독음 {0}', [v.ko]) : tr(v.exampleKo),
               style: const TextStyle(fontSize: 11.5, color: Colors.black54),
             ),
           ],
@@ -630,9 +626,9 @@ void _showVowelDetail(BuildContext context, ThaiVowel v) {
             ),
           ),
           const SizedBox(height: 12),
-          _DetailRow(tr('독음'), v.ko),
+          if (UiLang.isKo) _DetailRow(tr('독음'), v.ko),
           _DetailRow(tr('길이'), v.isLong ? tr('장모음 (길게)') : tr('단모음 (짧게)')),
-          _DetailRow(tr('예시'), '${v.example}  ·  ${v.exampleKo}'),
+          _DetailRow(tr('예시'), '${v.example}  ·  ${tr(v.exampleKo)}'),
         ],
       ),
     ),
@@ -668,4 +664,10 @@ class _DetailRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 「ㄲ (k)」 → 「k」 — 한국어 화면이 아니면 한글 소리 표기를 떼고 기호만.
+String _ipaOnly(String v) {
+  final m = RegExp(r'\(([^)]*)\)').firstMatch(v);
+  return m == null ? '—' : m.group(1)!;
 }

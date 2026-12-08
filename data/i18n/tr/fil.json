@@ -968,6 +968,12 @@
 "로그인은 선택입니다. 계정 하나로 라오어유니버스와 Talkverse 언어 앱·한자유니버스, talkverse.uk 를 함께 씁니다.": "Opsyonal ang pag-log in. Sa isang account, magagamit mo ang Lao Universe, mga Talkverse language app·Hanja Universe, at talkverse.uk.",
 "이 말을 라오어로 해 보세요": "Subukang sabihin ito sa Lao",
 "천천히 꾸준히": "Dahan-dahan pero tuloy-tuloy",
-"이 기기에는 라오어 음성이 없어 소리가 나지 않아요. 글로 읽어 주세요.": "Walang boses na Lao sa device na ito kaya walang tunog. Pakibasa na lang ang teksto."
+"이 기기에는 라오어 음성이 없어 소리가 나지 않아요. 글로 읽어 주세요.": "Walang boses na Lao sa device na ito kaya walang tunog. Pakibasa na lang ang teksto.",
+"{0}자": "{0} titik",
+"※ ຣ 는 외래어와 이름에 주로 쓰는 글자입니다.": "※ Ang ຣ ay titik na kadalasang ginagamit sa mga salitang hiram at pangalan.",
+"라오 문자": "Titik Lao",
+"자음 27": "27 katinig",
+"자음 27 · 3분류 · 모음": "27 katinig · 3 klase · patinig",
+"자음 분류가 음절의 성조를 결정합니다.": "Ang klase ng katinig ang tumutukoy sa tono ng pantig."
 }
 }

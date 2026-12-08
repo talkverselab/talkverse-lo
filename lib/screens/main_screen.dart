@@ -510,6 +510,9 @@ class _MenuGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     // 구역 순서: 기초 → 문법 → 회화 → 단어 → 복습 → 부록(맨 아래, 옛 「참고」) — 사용자 지시 2026-11-07, 모든 언어앱 공통.
     final sections = <(String, List<_MenuItem>)>[
+      if (!kLoBasics && kLoLetters) (tr('기초'), [
+        _MenuItem(label: tr('라오 문자'), sub: tr('자음 27 · 3분류 · 모음'), emblem: 'ກ', color: AppColors.badges[2], builder: (_) => const AlphabetScreen()),
+      ]),
       if (kLoBasics) (tr('기초'), [
         _MenuItem(label: tr('L0 자주 쓰는 문장'), sub: tr('하루 12문장 · 새 단어 · 플래시카드'), emblem: 'พูด', color: AppColors.badges[6], builder: (_) => const L0CourseScreen()),
         _MenuItem(label: tr('문자와 발음'), sub: tr('자음·모음·성조 · 입모양·IPA'), emblem: 'เสียง', color: AppColors.badges[0], builder: (_) => const ThaiSoundChartScreen()),

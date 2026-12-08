@@ -1,0 +1,539 @@
+{
+ "meta": {
+  "title": "라오 문자",
+  "region": "Laos",
+  "consonantCount": 27,
+  "note": "tools/alphabet/build_lo.py",
+  "classCount": {
+   "mid": 8,
+   "high": 6,
+   "low": 13
+  }
+ },
+ "consonants": [
+  {
+   "char": "ກ",
+   "acrophonic": "ກ ໄກ່",
+   "roman": "꺼 까이",
+   "meaning": "닭",
+   "initial": "ㄲ (k)",
+   "final": "ㄱ (k)",
+   "cls": "mid",
+   "ko": "꺼",
+   "audio": ""
+  },
+  {
+   "char": "ຂ",
+   "acrophonic": "ຂ ໄຂ່",
+   "roman": "커 카이",
+   "meaning": "달걀",
+   "initial": "ㅋ (kʰ)",
+   "final": "-",
+   "cls": "high",
+   "ko": "커",
+   "audio": ""
+  },
+  {
+   "char": "ຄ",
+   "acrophonic": "ຄ ຄວາຍ",
+   "roman": "커 쿠아이",
+   "meaning": "물소",
+   "initial": "ㅋ (kʰ)",
+   "final": "-",
+   "cls": "low",
+   "ko": "커",
+   "audio": ""
+  },
+  {
+   "char": "ງ",
+   "acrophonic": "ງ ງົວ",
+   "roman": "응어 응우아",
+   "meaning": "소",
+   "initial": "응 (ŋ)",
+   "final": "ㅇ (ŋ)",
+   "cls": "low",
+   "ko": "응어",
+   "audio": ""
+  },
+  {
+   "char": "ຈ",
+   "acrophonic": "ຈ ຈອກ",
+   "roman": "쩌 쩍",
+   "meaning": "컵",
+   "initial": "ㅉ (tɕ)",
+   "final": "-",
+   "cls": "mid",
+   "ko": "쩌",
+   "audio": ""
+  },
+  {
+   "char": "ສ",
+   "acrophonic": "ສ ເສືອ",
+   "roman": "써 쓰아",
+   "meaning": "호랑이",
+   "initial": "ㅆ (s)",
+   "final": "-",
+   "cls": "high",
+   "ko": "써",
+   "audio": ""
+  },
+  {
+   "char": "ຊ",
+   "acrophonic": "ຊ ຊ້າງ",
+   "roman": "써 쌍",
+   "meaning": "코끼리",
+   "initial": "ㅆ (s)",
+   "final": "-",
+   "cls": "low",
+   "ko": "써",
+   "audio": ""
+  },
+  {
+   "char": "ຍ",
+   "acrophonic": "ຍ ຍຸງ",
+   "roman": "녀 늉",
+   "meaning": "모기",
+   "initial": "ㄴ+y (ɲ)",
+   "final": "이 (j)",
+   "cls": "low",
+   "ko": "녀",
+   "audio": ""
+  },
+  {
+   "char": "ດ",
+   "acrophonic": "ດ ເດັກ",
+   "roman": "더 덱",
+   "meaning": "아이",
+   "initial": "ㄷ (d)",
+   "final": "ㅅ받침 (t)",
+   "cls": "mid",
+   "ko": "더",
+   "audio": ""
+  },
+  {
+   "char": "ຕ",
+   "acrophonic": "ຕ ຕາ",
+   "roman": "떠 따",
+   "meaning": "눈(얼굴)",
+   "initial": "ㄸ (t)",
+   "final": "-",
+   "cls": "mid",
+   "ko": "떠",
+   "audio": ""
+  },
+  {
+   "char": "ຖ",
+   "acrophonic": "ຖ ຖົງ",
+   "roman": "터 통",
+   "meaning": "자루(주머니)",
+   "initial": "ㅌ (tʰ)",
+   "final": "-",
+   "cls": "high",
+   "ko": "터",
+   "audio": ""
+  },
+  {
+   "char": "ທ",
+   "acrophonic": "ທ ທຸງ",
+   "roman": "터 퉁",
+   "meaning": "깃발",
+   "initial": "ㅌ (tʰ)",
+   "final": "-",
+   "cls": "low",
+   "ko": "터",
+   "audio": ""
+  },
+  {
+   "char": "ນ",
+   "acrophonic": "ນ ນົກ",
+   "roman": "너 녹",
+   "meaning": "새(동물)",
+   "initial": "ㄴ (n)",
+   "final": "ㄴ (n)",
+   "cls": "low",
+   "ko": "너",
+   "audio": ""
+  },
+  {
+   "char": "ບ",
+   "acrophonic": "ບ ແບ້",
+   "roman": "버 배",
+   "meaning": "염소",
+   "initial": "ㅂ (b)",
+   "final": "ㅂ (p)",
+   "cls": "mid",
+   "ko": "버",
+   "audio": ""
+  },
+  {
+   "char": "ປ",
+   "acrophonic": "ປ ປາ",
+   "roman": "뻐 빠",
+   "meaning": "물고기",
+   "initial": "ㅃ (p)",
+   "final": "-",
+   "cls": "mid",
+   "ko": "뻐",
+   "audio": ""
+  },
+  {
+   "char": "ຜ",
+   "acrophonic": "ຜ ເຜິ້ງ",
+   "roman": "퍼 픙",
+   "meaning": "꿀벌",
+   "initial": "ㅍ (pʰ)",
+   "final": "-",
+   "cls": "high",
+   "ko": "퍼",
+   "audio": ""
+  },
+  {
+   "char": "ຝ",
+   "acrophonic": "ຝ ຝົນ",
+   "roman": "f 퍼 폰",
+   "meaning": "비(날씨)",
+   "initial": "f (f)",
+   "final": "-",
+   "cls": "high",
+   "ko": "퍼(f)",
+   "audio": ""
+  },
+  {
+   "char": "ພ",
+   "acrophonic": "ພ ພູ",
+   "roman": "퍼 푸",
+   "meaning": "산",
+   "initial": "ㅍ (pʰ)",
+   "final": "-",
+   "cls": "low",
+   "ko": "퍼",
+   "audio": ""
+  },
+  {
+   "char": "ຟ",
+   "acrophonic": "ຟ ໄຟ",
+   "roman": "f 퍼 파이",
+   "meaning": "불",
+   "initial": "f (f)",
+   "final": "-",
+   "cls": "low",
+   "ko": "퍼(f)",
+   "audio": ""
+  },
+  {
+   "char": "ມ",
+   "acrophonic": "ມ ແມວ",
+   "roman": "머 매우",
+   "meaning": "고양이",
+   "initial": "ㅁ (m)",
+   "final": "ㅁ (m)",
+   "cls": "low",
+   "ko": "머",
+   "audio": ""
+  },
+  {
+   "char": "ຢ",
+   "acrophonic": "ຢ ຢາ",
+   "roman": "여 야",
+   "meaning": "약",
+   "initial": "y (j)",
+   "final": "-",
+   "cls": "mid",
+   "ko": "여",
+   "audio": ""
+  },
+  {
+   "char": "ຣ",
+   "acrophonic": "ຣ ຣົຖ",
+   "roman": "러 롯",
+   "meaning": "자동차",
+   "initial": "ㄹ (r/l)",
+   "final": "-",
+   "cls": "low",
+   "ko": "러",
+   "audio": ""
+  },
+  {
+   "char": "ລ",
+   "acrophonic": "ລ ລີງ",
+   "roman": "러 링",
+   "meaning": "원숭이",
+   "initial": "ㄹ (l)",
+   "final": "-",
+   "cls": "low",
+   "ko": "러",
+   "audio": ""
+  },
+  {
+   "char": "ວ",
+   "acrophonic": "ວ ວີ",
+   "roman": "워 위",
+   "meaning": "부채(바람)",
+   "initial": "w (w)",
+   "final": "우 (w)",
+   "cls": "low",
+   "ko": "워",
+   "audio": ""
+  },
+  {
+   "char": "ຫ",
+   "acrophonic": "ຫ ຫ່ານ",
+   "roman": "허 한",
+   "meaning": "거위",
+   "initial": "ㅎ (h)",
+   "final": "-",
+   "cls": "high",
+   "ko": "허",
+   "audio": ""
+  },
+  {
+   "char": "ອ",
+   "acrophonic": "ອ ໂອ",
+   "roman": "어 오",
+   "meaning": "그릇",
+   "initial": "(소리 없음)",
+   "final": "-",
+   "cls": "mid",
+   "ko": "어",
+   "audio": ""
+  },
+  {
+   "char": "ຮ",
+   "acrophonic": "ຮ ເຮືອນ",
+   "roman": "허 흐안",
+   "meaning": "집",
+   "initial": "ㅎ (h)",
+   "final": "-",
+   "cls": "low",
+   "ko": "허",
+   "audio": ""
+  }
+ ],
+ "vowels": [
+  {
+   "form": "–ະ",
+   "roman": "아",
+   "ko": "아",
+   "length": "short",
+   "example": "ຈະ",
+   "exampleKo": "~할 것이다",
+   "audio": ""
+  },
+  {
+   "form": "–າ",
+   "roman": "아–",
+   "ko": "아–",
+   "length": "long",
+   "example": "ຕາ",
+   "exampleKo": "눈(얼굴)",
+   "audio": ""
+  },
+  {
+   "form": "–ິ",
+   "roman": "이",
+   "ko": "이",
+   "length": "short",
+   "example": "ຕິ",
+   "exampleKo": "꾸짖다",
+   "audio": ""
+  },
+  {
+   "form": "–ີ",
+   "roman": "이–",
+   "ko": "이–",
+   "length": "long",
+   "example": "ດີ",
+   "exampleKo": "좋다",
+   "audio": ""
+  },
+  {
+   "form": "–ຶ",
+   "roman": "으",
+   "ko": "으",
+   "length": "short",
+   "example": "ຂຶ້ນ",
+   "exampleKo": "오르다",
+   "audio": ""
+  },
+  {
+   "form": "–ື",
+   "roman": "으–",
+   "ko": "으–",
+   "length": "long",
+   "example": "ມື",
+   "exampleKo": "손",
+   "audio": ""
+  },
+  {
+   "form": "–ຸ",
+   "roman": "우",
+   "ko": "우",
+   "length": "short",
+   "example": "ຍຸງ",
+   "exampleKo": "모기",
+   "audio": ""
+  },
+  {
+   "form": "–ູ",
+   "roman": "우–",
+   "ko": "우–",
+   "length": "long",
+   "example": "ຫູ",
+   "exampleKo": "귀",
+   "audio": ""
+  },
+  {
+   "form": "ເ–ະ",
+   "roman": "에",
+   "ko": "에",
+   "length": "short",
+   "example": "ເຕະ",
+   "exampleKo": "발로 차다",
+   "audio": ""
+  },
+  {
+   "form": "ເ–",
+   "roman": "에–",
+   "ko": "에–",
+   "length": "long",
+   "example": "ເວລາ",
+   "exampleKo": "시간",
+   "audio": ""
+  },
+  {
+   "form": "ແ–ະ",
+   "roman": "애",
+   "ko": "애",
+   "length": "short",
+   "example": "ແກະ",
+   "exampleKo": "양(동물)",
+   "audio": ""
+  },
+  {
+   "form": "ແ–",
+   "roman": "애–",
+   "ko": "애–",
+   "length": "long",
+   "example": "ແມ່",
+   "exampleKo": "어머니",
+   "audio": ""
+  },
+  {
+   "form": "ໂ–ະ",
+   "roman": "오",
+   "ko": "오",
+   "length": "short",
+   "example": "ໂຕະ",
+   "exampleKo": "책상",
+   "audio": ""
+  },
+  {
+   "form": "ໂ–",
+   "roman": "오–",
+   "ko": "오–",
+   "length": "long",
+   "example": "ໂມງ",
+   "exampleKo": "시(시각)",
+   "audio": ""
+  },
+  {
+   "form": "ເ–າະ",
+   "roman": "어",
+   "ko": "어",
+   "length": "short",
+   "example": "ເກາະ",
+   "exampleKo": "섬",
+   "audio": ""
+  },
+  {
+   "form": "–ໍ",
+   "roman": "어–",
+   "ko": "어–",
+   "length": "long",
+   "example": "ພໍ່",
+   "exampleKo": "아버지",
+   "audio": ""
+  },
+  {
+   "form": "ເ–ິ",
+   "roman": "으어(짧게)",
+   "ko": "으어(짧게)",
+   "length": "short",
+   "example": "ເງິນ",
+   "exampleKo": "돈",
+   "audio": ""
+  },
+  {
+   "form": "ເ–ີ",
+   "roman": "으어–",
+   "ko": "으어–",
+   "length": "long",
+   "example": "ເປີດ",
+   "exampleKo": "열다",
+   "audio": ""
+  },
+  {
+   "form": "ເ–ຍ",
+   "roman": "이아",
+   "ko": "이아",
+   "length": "long",
+   "example": "ເມຍ",
+   "exampleKo": "아내",
+   "audio": ""
+  },
+  {
+   "form": "ເ–ືອ",
+   "roman": "으아",
+   "ko": "으아",
+   "length": "long",
+   "example": "ເຮືອ",
+   "exampleKo": "배(탈것)",
+   "audio": ""
+  },
+  {
+   "form": "–ົວ",
+   "roman": "우아",
+   "ko": "우아",
+   "length": "long",
+   "example": "ງົວ",
+   "exampleKo": "소",
+   "audio": ""
+  },
+  {
+   "form": "ໄ–",
+   "roman": "아이",
+   "ko": "아이",
+   "length": "short",
+   "example": "ໄປ",
+   "exampleKo": "가다",
+   "audio": ""
+  },
+  {
+   "form": "ໃ–",
+   "roman": "아이",
+   "ko": "아이",
+   "length": "short",
+   "example": "ໃຈ",
+   "exampleKo": "마음",
+   "audio": ""
+  },
+  {
+   "form": "ເ–ົາ",
+   "roman": "아오",
+   "ko": "아오",
+   "length": "short",
+   "example": "ເຂົາ",
+   "exampleKo": "그들",
+   "audio": ""
+  },
+  {
+   "form": "–ຳ",
+   "roman": "암",
+   "ko": "암",
+   "length": "short",
+   "example": "ນ້ຳ",
+   "exampleKo": "물",
+   "audio": ""
+  }
+ ]
+}

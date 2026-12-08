@@ -968,6 +968,12 @@
 "로그인은 선택입니다. 계정 하나로 라오어유니버스와 Talkverse 언어 앱·한자유니버스, talkverse.uk 를 함께 씁니다.": "L'accesso è facoltativo. Con un solo account usi Universo Lao, le app di lingua Talkverse, Universo dei Caratteri Cinesi e talkverse.uk.",
 "이 말을 라오어로 해 보세요": "Prova a dirlo in lao",
 "천천히 꾸준히": "piano piano, con costanza",
-"이 기기에는 라오어 음성이 없어 소리가 나지 않아요. 글로 읽어 주세요.": "Questo dispositivo non ha la voce lao, quindi non c'è audio. Leggi il testo."
+"이 기기에는 라오어 음성이 없어 소리가 나지 않아요. 글로 읽어 주세요.": "Questo dispositivo non ha la voce lao, quindi non c'è audio. Leggi il testo.",
+"{0}자": "{0} lettere",
+"※ ຣ 는 외래어와 이름에 주로 쓰는 글자입니다.": "※ ຣ è una lettera usata soprattutto nei prestiti e nei nomi.",
+"라오 문자": "Scrittura lao",
+"자음 27": "27 consonanti",
+"자음 27 · 3분류 · 모음": "27 consonanti · 3 classi · vocali",
+"자음 분류가 음절의 성조를 결정합니다.": "La classe della consonante determina il tono della sillaba."
 }
 }
