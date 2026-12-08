@@ -95,7 +95,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
               child: SingleChildScrollView(
                 padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + bottomInset(context)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text(tr('태국어유니버스'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.kluayMai)),
+                  Text(tr('라오어유니버스'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.kluayMai)),
                   Text(tr('이용권 선택'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.khram)),
                   const SizedBox(height: 10),
                   // 혜택 = PAYWALL_SPEC §2 유료 목록 그대로
@@ -119,7 +119,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       ]),
                     ),
                   const SizedBox(height: 10),
-                  Text(tr('태국어'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.khramLight)),
+                  Text(tr('라오어'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.khramLight)),
                   const SizedBox(height: 6),
                   for (final p in Purchase.plans.where((x) => !x.bundle && !x.exam)) _planTile(p, busy),
                   if (Purchase.plans.any((x) => x.exam)) ...[

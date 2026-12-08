@@ -73,7 +73,7 @@ class _AccountScreenState extends State<AccountScreen> {
           builder: (_, _, _) => _card([
             Text(tr('이용권'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.kluayMai)),
             const SizedBox(height: 6),
-            Text(Entitlement.premium ? tr('태국어 이용 중') : tr('이용권이 없어요'),
+            Text(Entitlement.premium ? tr('라오어 이용 중') : tr('이용권이 없어요'),
                 style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.khram)),
             const SizedBox(height: 10),
             Row(children: [

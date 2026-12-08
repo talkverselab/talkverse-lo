@@ -120,7 +120,7 @@ class _MainScreenState extends State<MainScreen> {
                       NavigationRailDestination(icon: t.icon, selectedIcon: t.selectedIcon, label: Text(t.label)),
                   ],
                   // 맨 아래 「앱 소개」 — 절벽구간 설명(사용자 지시 2026-11-07)
-                  trailing: Expanded(
+                  trailing: !kLoWords ? null : Expanded(
                     child: Align(
                       alignment: Alignment.bottomCenter,
                       child: Padding(

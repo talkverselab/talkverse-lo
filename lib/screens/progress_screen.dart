@@ -113,12 +113,6 @@ class _ProgressScreenState extends State<ProgressScreen> {
                     color: AppColors.khram,
                     fontWeight: FontWeight.w800,
                     fontSize: 16)),
-            SizedBox(height: 2),
-            Text('ความคืบหน้า',
-                style: TextStyle(
-                    color: AppColors.khramLight,
-                    fontSize: 10,
-                    letterSpacing: 2)),
           ],
         ),
         centerTitle: true,
@@ -151,25 +145,25 @@ class _ProgressScreenState extends State<ProgressScreen> {
                         child: _StatBox(
                             label: tr('완료 에피소드'),
                             value: '$_doneEpisodes',
-                            emblem: 'จบ')),
+                            emblem: 'ຈົບ')),
                     const SizedBox(width: 8),
                     Expanded(
                         child: _StatBox(
                             label: tr('학습한 문장'),
                             value: '$_learnedTotal',
-                            emblem: 'คำ')),
+                            emblem: 'ຄຳ')),
                     const SizedBox(width: 8),
                     Expanded(
                         child: _StatBox(
                             label: tr('연속 학습'),
                             value: trf('{0}일', [_streakDays]),
-                            emblem: 'วัน')),
+                            emblem: 'ວັນ')),
                   ],
                 ),
                 const SizedBox(height: 18),
                 Row(
                   children: [
-                    GoldEmblem(text: 'สัปดาห์', size: 22),
+                    GoldEmblem(text: 'ອາທິດ', size: 22),
                     SizedBox(width: 8),
                     Text(
                       tr('이번 주 학습'),
@@ -189,7 +183,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 const SizedBox(height: 14),
                 Row(
                   children: [
-                    GoldEmblem(text: 'บท', size: 22),
+                    GoldEmblem(text: 'ບົດ', size: 22),
                     SizedBox(width: 8),
                     Text(
                       tr('레벨별 회화 진행'),
@@ -239,7 +233,7 @@ class _OverallCard extends StatelessWidget {
       child: Stack(
         children: [
           const Positioned(
-              top: -4, right: -4, child: GoldEmblem(text: 'สู้ๆ', size: 50)),
+              top: -4, right: -4, child: GoldEmblem(text: 'ສູ້ໆ', size: 50)),
           Padding(
             padding: const EdgeInsets.only(right: 60),
             child: Column(

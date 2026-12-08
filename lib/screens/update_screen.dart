@@ -109,7 +109,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
       if (r == InstallResult.needPermission) {
         setState(
           () => _error =
-              tr('「출처를 알 수 없는 앱 설치」를 허용해 주세요. 방금 연 설정에서 태국어유니버스를 켠 뒤 아래 「설치」를 다시 누르면 됩니다.'),
+              tr('「출처를 알 수 없는 앱 설치」를 허용해 주세요. 방금 연 설정에서 라오어유니버스를 켠 뒤 아래 「설치」를 다시 누르면 됩니다.'),
         );
       } else if (r == InstallResult.missing) {
         setState(() {

@@ -1,3 +1,4 @@
+import '../core/lao_scope.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -92,6 +93,7 @@ class KoReadingToggleAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!kLoReading) return const SizedBox.shrink(); // 독음 자료가 아직 없다
     final base = IconTheme.of(context).color ??
         Theme.of(context).colorScheme.onSurface;
     return ValueListenableBuilder<ReadingStyle>(

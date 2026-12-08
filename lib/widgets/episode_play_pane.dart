@@ -1,3 +1,5 @@
+import '../services/tts_service.dart';
+import '../core/lao_scope.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart' hide Text;
@@ -470,8 +472,8 @@ class _ControlBar extends StatelessWidget {
     final subs = Row(mainAxisSize: MainAxisSize.min, children: [
       Text(tr('자막'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.khram)),
       const SizedBox(width: 4),
-      chip('ไทย', true, null, fixed: true),
-      chip(tr('독음'), showRd, onRd),
+      chip('ລາວ', true, null, fixed: true),
+      if (kLoReading) chip(tr('독음'), showRd, onRd),
       chip(tr('한국어'), showKo, onKo),
     ]);
     final speed = Row(mainAxisSize: MainAxisSize.min, children: [
@@ -485,6 +487,7 @@ class _ControlBar extends StatelessWidget {
           ? Row(children: [
               playBtn,
               const SizedBox(width: 10),
+              const NoVoiceNote(),
               Expanded(child: slider),
               Text('${index + 1}/$total', style: const TextStyle(fontSize: 11, color: AppColors.thongDeep)),
               const SizedBox(width: 12),
@@ -493,6 +496,7 @@ class _ControlBar extends StatelessWidget {
               subs,
             ])
           : Column(mainAxisSize: MainAxisSize.min, children: [
+              const NoVoiceNote(),
               Row(children: [playBtn, const SizedBox(width: 6), Expanded(child: slider), Text('${index + 1}/$total', style: const TextStyle(fontSize: 11, color: AppColors.thongDeep))]),
               SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [speed, const SizedBox(width: 8), subs])),
             ]),
@@ -619,5 +623,25 @@ class _SceneCard extends StatelessWidget {
         ]),
       );
     });
+  }
+}
+
+
+/// 이 기기에 라오어 음성이 없을 때의 한 줄 안내 — 소리 없이 넘어가는 것을 고장으로 보지 않게.
+class NoVoiceNote extends StatelessWidget {
+  const NoVoiceNote({super.key});
+  @override
+  Widget build(BuildContext context) {
+    TtsService.instance.probe();
+    return ValueListenableBuilder<bool>(
+      valueListenable: TtsService.instance.voiceReady,
+      builder: (context, ok, _) => ok
+          ? const SizedBox.shrink()
+          : Padding(
+              padding: const EdgeInsets.only(bottom: 4, right: 8),
+              child: Text(tr('이 기기에는 라오어 음성이 없어 소리가 나지 않아요. 글로 읽어 주세요.'),
+                  style: const TextStyle(fontSize: 11.5, color: AppColors.thongDeep)),
+            ),
+    );
   }
 }

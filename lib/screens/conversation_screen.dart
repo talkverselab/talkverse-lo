@@ -1,3 +1,4 @@
+import '../core/lao_scope.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -50,12 +51,6 @@ class _ConversationScreenState extends State<ConversationScreen> {
                     color: AppColors.khram,
                     fontSize: 16,
                     fontWeight: FontWeight.w800)),
-            SizedBox(height: 2),
-            Text('บทสนทนา',
-                style: TextStyle(
-                    color: AppColors.khramLight,
-                    fontSize: 10,
-                    letterSpacing: 2)),
           ],
         ),
         backgroundColor: AppColors.cream,
@@ -74,9 +69,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(child: _newDialogues()),
-        SliverToBoxAdapter(child: _storyHub()),
-        SliverToBoxAdapter(child: _contentHub()),
-        SliverToBoxAdapter(child: _corpusHub()),
+        if (kLoStory) SliverToBoxAdapter(child: _storyHub()),
+        if (kLoGrammar) SliverToBoxAdapter(child: _contentHub()),
+        if (kLoExtras) SliverToBoxAdapter(child: _corpusHub()),
         const SliverToBoxAdapter(child: SizedBox(height: 80)),
       ],
     );
@@ -197,7 +192,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
         children: [
           Row(
             children: [
-              GoldEmblem(text: 'เรียน', size: 22),
+              GoldEmblem(text: 'ຮຽນ', size: 22),
               SizedBox(width: 8),
               Text(
                 tr('우리 콘텐츠 (자체 제작)'),

@@ -146,7 +146,7 @@ class Achieve {
       AchBadge('streak3', '✨', '3일 연속', '3일 이어서 공부하기', streak >= 3),
       AchBadge('streak7', '🔥', '7일 연속', '7일 이어서 공부하기', streak >= 7),
       AchBadge('streak30', '🌟', '30일 연속', '30일 이어서 공부하기', streak >= 30),
-      AchBadge('all', '👑', '태국어 유니버스', '모든 갈래를 100% 채우기', areas.isNotEmpty && areas.every((a) => a.complete)),
+      AchBadge('all', '👑', '라오어 유니버스', '모든 갈래를 100% 채우기', areas.isNotEmpty && areas.every((a) => a.complete)),
     ];
     return AchSnapshot(areas, badges, streak, studyDays);
   }

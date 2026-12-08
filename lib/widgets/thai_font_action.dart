@@ -1,3 +1,4 @@
+import '../core/lao_scope.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -11,7 +12,7 @@ class ThaiFontAction extends StatelessWidget {
   const ThaiFontAction({super.key});
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<String>(
+  Widget build(BuildContext context) => !kLoFonts ? const SizedBox.shrink() : ValueListenableBuilder<String>(
         valueListenable: ThaiFontPrefs.id,
         builder: (context, _, _) {
           final f = ThaiFontPrefs.current;

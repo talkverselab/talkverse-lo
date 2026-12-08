@@ -99,7 +99,7 @@ class ThaiUniverseApp extends StatelessWidget {
         valueListenable: ThaiFontPrefs.id,
         builder: (context, _, _) => MaterialApp(
           key: ValueKey(lang),
-          title: tr('태국어유니버스'),
+          title: tr('라오어유니버스'),
           debugShowCheckedModeBanner: false,
           navigatorKey: DevNotes.instance.navigatorKey,
           navigatorObservers: [DevNotes.instance.observer],

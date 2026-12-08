@@ -1,3 +1,4 @@
+import '../core/lao_scope.dart';
 import 'ui_lang_select_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' hide Text;
@@ -73,7 +74,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             child: Row(
               children: [
-                GoldEmblem(text: 'เรียน', size: 60),
+                GoldEmblem(text: 'ຮຽນ', size: 60),
                 SizedBox(width: 14),
                 Expanded(
                   child: Column(
@@ -135,7 +136,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   await openPane(context, (_) => const AccountScreen());
                   if (mounted) setState(() {});
                 }),
-            _SettingItem(
+            if (kLoExtras) _SettingItem(
                 icon: Icons.flag_outlined,
                 title: tr('무대 · 레벨'),
                 subtitle: CourseService.instance.hasAnswers
@@ -147,7 +148,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   await openPane(context, (_) => const CourseDomainScreen());
                   if (mounted) setState(() {});
                 }),
-            _SettingItem(
+            if (kLoReading) _SettingItem(
                 icon: Icons.translate,
                 title: tr('독음 표시'),
                 subtitle: KoReadingPrefs.show.value ? tr('켜짐') : tr('꺼짐 · 태국 글자만 보기'),
@@ -155,7 +156,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   await KoReadingPrefs.switchShown(context);
                   if (mounted) setState(() {});
                 }),
-            _SettingItem(
+            if (kLoFonts) _SettingItem(
                 icon: Icons.font_download_outlined,
                 title: tr('태국어 글꼴'),
                 subtitle: tr(ThaiFontPrefs.current.label),
@@ -179,7 +180,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               )),
           const SizedBox(height: 8),
           _SettingsGroup(items: [
-            _SettingItem(
+            if (kLoWords) _SettingItem(
                 icon: Icons.landscape_outlined,
                 title: tr('앱 소개'),
                 subtitle: tr('절벽구간 — 이 앱이 단어를 나누는 기준'),
@@ -211,7 +212,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _SettingItem(
                 icon: Icons.copyright,
                 title: tr('저작권'),
-                subtitle: tr('태국어유니버스 · 2026')),
+                subtitle: tr('라오어유니버스 · 2026')),
           ]),
           const SizedBox(height: 20),
           const SilkDivider(),
@@ -220,7 +221,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           const SizedBox(height: 6),
           Center(
             child: Text(
-              tr('ค่อยๆ ไป · 천천히 꾸준히'),
+              tr('천천히 꾸준히'),
               style: TextStyle(
                 color: AppColors.khramLight,
                 fontSize: 11,
@@ -320,9 +321,6 @@ Future<void> _editLearner(BuildContext context) async {
             selected: {female},
             onSelectionChanged: (s) => set(() => female = s.first),
           ),
-          const SizedBox(height: 8),
-          Text(tr('성별에 따라 태국어 1인칭·어미(ผม/ฉัน · ครับ/ค่ะ)가 달라져요'),
-              style: const TextStyle(fontSize: 12, color: AppColors.khramLight)),
         ]),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('취소'))),

@@ -732,7 +732,7 @@ class _CurriculumHomeCardState extends State<CurriculumHomeCard> {
       onTap: () => openPane(context, (_) => const CurriculumScreen()),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const GoldEmblem(text: 'เรียน', size: 40, color: AppColors.kluayMaiDeep),
+          const GoldEmblem(text: 'ຮຽນ', size: 40, color: AppColors.kluayMaiDeep),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
