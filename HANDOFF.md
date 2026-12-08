@@ -46,3 +46,5 @@ _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근
 - 서버(client_id lo·딥링크·art/lo·script/lo·curriculum/lo): 운영 배포라 사용자가 uk 창에서 「배포해」 해야 함. NOTICES·홈페이지·현황에는 lo 들어감(26개). 통합 앱은 라오어 내용 + uk 판정 뒤.
 - M4 Gemini 크롬: 포트 **9271**, 프로필 `~/chrome-gemini-lo`(12-08 켬, 구글 로그인은 사용자가 직접). 터널 `ssh -fN -L 9271:127.0.0.1:9271 macmini4`. 작업이 끝나면 직접 끈다.
 - iOS: App Store Connect 앱 레코드 사용자 생성(12-08). 단독 빌드 2612081446 업로드.
+- **iOS TestFlight 업로드 끝(12-08 14:58, 빌드 2612081446, 0.1.0)** — 태국어 내용 그대로라 내부 시험용. IPA 백업 PC `D:\OneDrive\app project\lao_universe\ios\`. 내부 테스트 그룹 추가는 사용자.
+- GitHub `talkverselab/talkverse-lo`(공개) — 12-08 맥제어 세션이 만들고 첫 푸시. 그때 `.gitignore` 가 3줄로 줄어 Flutter 규칙을 되살림.
