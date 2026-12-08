@@ -44,3 +44,5 @@ _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근
 - **그 전까지 태국어 내용이 보이는 메뉴는 숨긴다 — 빌드에 태국어가 한 줄도 안 보이게.**
 - 읽을 것: `~/talkverse/READY/_uk_common.md`(12가지), NOTICES 맨 위(첫 실행 흐름·내려받기 문구·시뮬레이터 .queue). `~/talkverse/READY/lo.md`(uk 가 만들어 둠, 판정 보류) 9칸을 채울 것.
 - 서버(client_id lo·딥링크·art/lo·script/lo·curriculum/lo): 운영 배포라 사용자가 uk 창에서 「배포해」 해야 함. NOTICES·홈페이지·현황에는 lo 들어감(26개). 통합 앱은 라오어 내용 + uk 판정 뒤.
+- M4 Gemini 크롬: 포트 **9271**, 프로필 `~/chrome-gemini-lo`(12-08 켬, 구글 로그인은 사용자가 직접). 터널 `ssh -fN -L 9271:127.0.0.1:9271 macmini4`. 작업이 끝나면 직접 끈다.
+- iOS: App Store Connect 앱 레코드 사용자 생성(12-08). 단독 빌드 2612081446 업로드.
