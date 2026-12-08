@@ -48,3 +48,12 @@ _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근
 - iOS: App Store Connect 앱 레코드 사용자 생성(12-08). 단독 빌드 2612081446 업로드.
 - **iOS TestFlight 업로드 끝(12-08 14:58, 빌드 2612081446, 0.1.0)** — 태국어 내용 그대로라 내부 시험용. IPA 백업 PC `D:\OneDrive\app project\lao_universe\ios\`. 내부 테스트 그룹 추가는 사용자.
 - GitHub `talkverselab/talkverse-lo`(공개) — 12-08 맥제어 세션이 만들고 첫 푸시. 그때 `.gitignore` 가 3줄로 줄어 Flutter 규칙을 되살림.
+
+## 절벽·회화 진행 (2026-12-08)
+- **절벽 v1 산출(확정 전 — 사용자에게 물어 둠)**: `~/venvs/lo/bin/python tools/cliff/cliff_lo.py ~/corpus/lo/raw ~/corpus/lo/out` → `data/cliff/`(top2500 plain·balanced, summary). 낱말 쪼개기 = 사전식(laonlp, `~/venvs/lo`). 말뭉치 `~/corpus/lo/raw`: 웹 문장 약 25.8만 줄(416만 낱말) + 구어(강연 자막) 785줄(4.6만 낱말)뿐. 웹 문장 큰 파일 하나는 서버가 느려 일부(약 6만 줄)만 받음 — 이어받기 `curl -C -`.
+  - plain(기준 후보): 누적 55/60/70/80% = 306 · 408 · 716 · 1,268위, 상위 1,500 = 82.7%. balanced(구어 90배 가중): 186 · 259 · 491 · 930, 상위 1,500 = 86.8%.
+  - 한계: 웹 문장이 뉴스·행정·상품 글이라 ຫວຽດນາມ·ຜະລິດ·ແຂວງ 같은 낱말이 위에 오고, 사전에 없는 말이 조각(ສະ·ປະ·ກະ·ສຳ)으로 흩어져 순위에 들어온다 → 가르칠 목록은 순위표를 읽어 조각·고유명사·행정 낱말을 빼고, 회화에 나오는 일상 낱말을 더한다(uz 방식).
+- **L1 회화 10편 확정**: 밑글 `data/newconv/draft/l1.txt` → Gemini 검수(프롬프트 `tools/newconv_prompt.py <draft> <첫> <끝>`, 보내기 `GEMINI_RAW=1 GEMINI_AUTO=1 GEMINI_CDP_PORT=9271 /usr/bin/python3 tools/gemini_send.py <프롬프트> <저장>`, 답 `data/newconv/gemini/raw/`) → `data/newconv/review/l1.txt`(줄 끝 출처: gemini 16줄 · draft 64줄).
+  - Gemini 가 준 말씨 기준(다음 편부터 밑글에 바로 반영): 아침 인사도 ສະບາຍດີ(ຕອນເຊົ້າ 붙이지 않음) · 친구끼리는 주어 생략 · 만나다 = ເຈີ(ພົບ 은 글말) · 부탁은 ຊ່ວຍ…ແດ່ · 모르는 사람에게는 끝에 ເດີ້ · 같이 = 동사 뒤 ກັນ · 「좋은 생각」= ດີເລີຍ · 친구끼리 되묻기 ຫວາ · 짚어 주는 끝말 ເດ(성조 부호 없이) · 「걸으며 먹다」= ຍ່າງໄປກິນໄປ.
+  - 안 받은 제안: l1_sh_05 줄 1 ຈັກກີບ(ເທົ່າໃດ 유지 — 통째 표현으로 가르침), l1_sh_04 줄 4 ພະຈັນ(그대로도 된다고 함).
+- 아직 안 한 것: L1 남은 30편(목표 40) · 한글 독음(rd) 규칙 · 앱 자료 변환(`to_app` — uz `tools/newconv/to_app.py` 참고) · 회화 커버율 세기 · written_by 목록 · 진행률 아티팩트.
