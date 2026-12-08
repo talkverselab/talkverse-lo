@@ -166,7 +166,7 @@ class UiLang {
       final f = await _contentFile(c);
       final tag0 = p.getString(tagKey);
       final r = await http.get(
-        Uri.parse('https://auth.talkverse.uk/art/script/th/i18n_content/$c.json'),
+        Uri.parse('https://auth.talkverse.uk/art/script/lo/i18n_content/$c.json'),
         headers: {if (f.existsSync() && tag0 != null) 'If-None-Match': tag0},
       ).timeout(const Duration(seconds: 40));
       if (r.statusCode != 200) return;

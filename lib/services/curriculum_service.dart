@@ -360,7 +360,7 @@ class CurriculumService {
   String get today => ymd(now());
 
   static const planAsset = 'assets/curriculum_th.json';
-  static const planUrl = 'https://talkverse.uk/api/curriculum/th';
+  static const planUrl = 'https://talkverse.uk/api/curriculum/lo';
   static const _kPlan = 'curriculum_plan';
 
   /// 테스트에서 서버 확인을 끄거나 바꿔 끼울 때.

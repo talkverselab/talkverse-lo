@@ -95,7 +95,7 @@ class CustomScriptService {
   CustomScriptService._();
   static final CustomScriptService instance = CustomScriptService._();
 
-  static const baseUrl = 'https://talkverse.uk/api/script/th';
+  static const baseUrl = 'https://talkverse.uk/api/script/lo';
   static const _prefItems = 'custom_scripts_v1';
   static const _prefDevice = 'device_id';
   static const levels = ['R0', 'R1', 'R2', 'R3'];

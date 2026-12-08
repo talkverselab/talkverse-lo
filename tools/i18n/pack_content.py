@@ -24,7 +24,26 @@ def ph_key(x):
     return '|' + x.rsplit('|', 1)[1] if '|' in x else x
 
 
+def notes():
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import glob
+    import newconv_prompt as n
+    part = {}
+    for lv in ('l1', 'l2', 'l3'):
+        for e in n.episodes(str(ROOT / f'data/newconv/review/{lv}.txt')):
+            for c in e['chunks']: part[f'{c[0]} = {c[1]} · {c[2]}'] = (c[0], c[1], c[2])
+    out = {}
+    for p in glob.glob(str(ROOT / 'assets/data/dialogues/R[0-4]/*/*.json')):
+        for t in json.loads(Path(p).read_text(encoding='utf-8'))['turns']:
+            if t.get('note'): out[t['note']] = [part[x] for x in t['note'].split('\n')]
+    return out
+
+
+NOTES = {}
+
+
 def main():
+    NOTES.update(notes())
     ui = set(json.loads((ROOT / 'data/i18n/ui_src.json').read_text(encoding='utf-8'))['s'])
     out_dir = ROOT / 'build/i18n_content'
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -41,6 +60,10 @@ def main():
                     t.append([ko.replace('{name}', '{0}'), tr.replace('{name}', '{0}')])
                 else:
                     s[ko] = tr
+        # 통째 표현 메모(회화 턴 note = 「라오어 = 뜻 · 언제 쓰는지」, 한 턴에 여럿이면 줄바꿈) — 뜻·쓰임 번역을 같은 꼴로 다시 짠다
+        for note, parts in NOTES.items():
+            got = [(lo, s.get(ko), s.get(use)) for lo, ko, use in parts]
+            if all(a and b for _, a, b in got): s[note] = '\n'.join(f'{lo} = {a} · {b}' for lo, a, b in got)
         f = out_dir / f'{d.name}.json'
         f.write_text(json.dumps({'s': s, 't': t}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
         print(f'{d.name}: 문장 {len(s)} · 이름 틀 {len(t)} · 빈 값 {empty} · 한글 남아 뺌 {han} · 자리표 달라 뺌 {ph} · {f.stat().st_size // 1024}KB')

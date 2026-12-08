@@ -41,11 +41,11 @@ class ContentSync {
   ContentSync._();
   static final ContentSync instance = ContentSync._();
 
-  static const wordsManifestUrl = 'https://auth.talkverse.uk/art/th/manifest';
-  static const sceneManifestUrl = 'https://auth.talkverse.uk/art/th/scene/manifest';
+  static const wordsManifestUrl = 'https://auth.talkverse.uk/art/lo/manifest';
+  static const sceneManifestUrl = 'https://auth.talkverse.uk/art/lo/scene/manifest';
   /// 회화 음성: `GET …/art/th/audio/manifest` → items[{episode,turn,voice(m·f),key,ms,text,reading,rd,ko}], 파일 = base+key(mp4).
   /// 아직 없거나 실패해도 그림 동기화는 그대로 간다.
-  static const audioManifestUrl = 'https://auth.talkverse.uk/art/th/audio/manifest';
+  static const audioManifestUrl = 'https://auth.talkverse.uk/art/lo/audio/manifest';
   static const _prefAudio = 'art_audio_manifest_v1';
   static const _prefVersion = 'art_version_v1';
   static const _prefScene = 'art_scene_manifest_v1';

@@ -8,7 +8,7 @@
   python3 tools/script_publish.py --publish   # 턴 번호 잠금 검사 → 바뀐 파일을 R2 에 → index.json → 기준표 rev+1 (기준표는 커밋할 것)
   python3 tools/script_publish.py --init      # 처음 한 번: 지금 상태를 rev 1 기준표로 찍고 index.json 만 올림
 
-서버: R2 `talkverse-art` 의 `script/th/<경로>` · 앱이 읽는 주소 `https://auth.talkverse.uk/art/script/th/<경로>`.
+서버: R2 `talkverse-art` 의 `script/lo/<경로>` · 앱이 읽는 주소 `https://auth.talkverse.uk/art/script/lo/<경로>`.
 앱은 서버 rev 가 앱 안 rev 보다 클 때만 받는다 — 올린 뒤에 만든 빌드는 같은 rev 를 싣고 나가므로 다시 받지 않는다.
 편을 지우면 index 에서 빠져 앱에서 숨는다. 턴 번호·편 id 는 다시 매기지 말 것(tools/turn_lock.py).
 """
@@ -25,8 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'assets/data'
 BASE = DATA / 'script_rev.json'
 BUCKET = 'talkverse-art'
-PREFIX = 'script/lo'  # 라오어 자리. 앱 자료가 아직 태국어라 라오어 자료를 넣기 전에는 올리지 않는다(아래 LAO_READY).
-LAO_READY = False
+PREFIX = 'script/lo'  # 라오어 자리. 회화는 라오어, 문법·L0 문장·말하기 시험은 아직 태국어앱 것(바뀌면 그때 올라간다).
+LAO_READY = True  # 12-08 라오어 회화 150편이 들어감(사용자 서버 수정 허용)
 # 문법 파트도 원고처럼 — 언어감각(2026-11-19) + 문법 코스·어말조사(사용자 지시 2026-11-23 「DB 업데이트하면서 업뎃되게」)
 GRAMMAR = ('sense_course', 'lessons', 'sfp')
 AI_NAME = re.compile(r'claude|grok|gemini|chatgpt|openai', re.I)

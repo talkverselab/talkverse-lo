@@ -11,7 +11,7 @@ import '../core/prefs.dart';
 /// 단어 그림·회화 장면 컷(talkverse.uk 공용 그림 저장소) — 일본어앱 art_service.dart 이식(2026-11-02).
 ///
 /// talkverse.uk 세션이 Cloudflare 에 올린 공개 API(인증 없음):
-/// - 목록 `GET https://auth.talkverse.uk/art/th/manifest?level=R1` (level 생략 = 전체, `food` = 태국 음식 50)
+/// - 목록 `GET https://auth.talkverse.uk/art/lo/manifest?level=R1` (level 생략 = 전체, `food` = 태국 음식 50)
 ///   → `{lang, level, count, base, items:[{id, rank, level, word, reading, ko, en, pos, key_1024, key_512}]}`
 /// - 그림 = `base + key` (512·1024 webp, 1년 캐시). 태국 전용 그림이 있으면 그것, 없으면 일본어 그림을 공유(일본색 그림은 제외).
 /// 매니페스트는 Prefs 에 하루 캐시하고, 없으면 그림 없이 타일이 그대로 나온다(실패해도 화면은 멀쩡해야 한다).
@@ -19,10 +19,10 @@ class ArtService {
   ArtService._();
   static final ArtService instance = ArtService._();
 
-  static const manifestUrl = 'https://auth.talkverse.uk/art/th/manifest';
+  static const manifestUrl = 'https://auth.talkverse.uk/art/lo/manifest';
   /// 회화 장면 컷: `GET …/art/th/scene/manifest?episode=<편id>` → items[{episode,cut,key_1168,key_584,w,h}], 그림 = base+key.
   /// 컷 번호 N = A·B 대화 한 쌍(턴 2개)당 1장(N 은 1부터). 그림에는 말풍선·글자가 없고 앱이 얹는다. (회화 작성 시작 뒤 채움)
-  static const sceneManifestUrl = 'https://auth.talkverse.uk/art/th/scene/manifest';
+  static const sceneManifestUrl = 'https://auth.talkverse.uk/art/lo/scene/manifest';
   final Map<String, Map<int, String>> _scene = {}; // 편id → {컷번호 → URL(584폭)}
   final Map<String, Future<void>> _sceneLoading = {};
   static const _prefKey = 'art_manifest_th_v1';
