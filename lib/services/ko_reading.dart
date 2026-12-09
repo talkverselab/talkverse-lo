@@ -168,7 +168,7 @@ class KoReadingText extends StatelessWidget {
           return Text(reading, textAlign: textAlign, style: style);
         }
         if (s == ReadingStyle.koTone && !wantRoman) {
-          return Text(LearnerPrefs.fill(tr(tone.ko), ko: true), textAlign: textAlign, style: style);
+          return Text(LearnerPrefs.fill(showText(tone.ko), ko: true), textAlign: textAlign, style: style);
         }
         return RomanText(tone.ro, textAlign: textAlign, style: style);
       },

@@ -46,6 +46,14 @@ String showText(String s) {
   return s;
 }
 
+/// 회화 메모 「ລາວ = 뜻 · 쓰는 때」 — 라오어는 두고 뒤쪽 조각만 화면 언어로.
+String showNote(String n) {
+  if (UiLang.isKo || !n.contains(' = ')) return showText(n);
+  final i = n.indexOf(' = ');
+  final parts = n.substring(i + 3).split(' · ').map(showText).where((x) => x.isNotEmpty);
+  return '${n.substring(0, i)} = ${parts.join(' · ')}';
+}
+
 /// UI 문구 — 고른 언어의 번역 묶음 → 옛 사전 → 없으면 한국어 그대로.
 String tr(String ko) => _find(ko);
 
