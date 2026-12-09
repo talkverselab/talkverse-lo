@@ -84,7 +84,8 @@ class _MainScreenState extends State<MainScreen> {
     // 폰(한 화면): 하단 탭 + 내용 전체 화면
     if (!isWide(context)) {
       return Scaffold(
-        body: _screens[_index],
+        // 같은 위젯 객체라 화면 언어가 바뀌어도 다시 그려지지 않는다 → 언어를 key 로
+        body: KeyedSubtree(key: ValueKey(UiLang.code), child: _screens[_index]),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _index,
           onDestinationSelected: (i) => setState(() => _index = i),
@@ -147,7 +148,7 @@ class _MainScreenState extends State<MainScreen> {
                   ),
                 ),
                 const VerticalDivider(width: 1, color: AppColors.thong),
-                SizedBox(width: left, child: IndexedStack(index: _index, children: _screens)),
+                SizedBox(width: left, child: IndexedStack(key: ValueKey(UiLang.code), index: _index, children: _screens)),
                 const VerticalDivider(width: 1, color: AppColors.thong),
                 Expanded(
                   child: ClipRect(

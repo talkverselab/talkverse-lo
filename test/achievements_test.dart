@@ -9,13 +9,13 @@ void main() {
     expect(Achieve.streakOf({'2026-12-01'}, now), 0);
   });
 
-  test('갈래·배지 — 전체 %는 갈래 평균, 배지는 스무 개', () {
+  test('갈래·배지 — 전체 %는 갈래 평균, 라오어앱은 언어감각·L0 갈래와 배지를 뺀다', () {
     final s = Achieve.build(l0Done: 11, l0Days: 11, l0Known: 60, dlg: {'L1': (10, 100), 'L2': (0, 50), 'L3': (0, 0)},
         dlgDone: 10, dlgAll: 150, senseDone: 0, senseAll: 20, streak: 3, studyDays: 5);
-    expect([for (final a in s.areas) a.key], ['sense', 'l0', 'dlg_L1', 'dlg_L2']); // 편이 없는 단계는 뺀다
-    expect(s.overall, 28); // (0 + 100 + 10 + 0) / 4
-    expect(s.badges.length, 20);
+    expect([for (final a in s.areas) a.key], ['dlg_L1', 'dlg_L2']); // 편이 없는 단계는 뺀다
+    expect(s.overall, 5); // (10 + 0) / 2
+    expect(s.badges.length, 12);
     final got = {for (final b in s.badges) if (b.earned) b.id};
-    expect(got, {'l0d1', 'l0half', 'l0', 'l0k50', 'dlg1', 'dlg10', 'streak3'});
+    expect(got, {'dlg1', 'dlg10', 'streak3'});
   });
 }

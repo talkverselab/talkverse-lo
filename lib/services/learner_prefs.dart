@@ -1,3 +1,5 @@
+import '../core/l10n.dart';
+import '../core/ui_lang.dart';
 import 'package:flutter/foundation.dart';
 import '../core/prefs.dart';
 
@@ -33,9 +35,30 @@ class LearnerPrefs {
   static String voiceGender(String speaker) => speaker == 'A' ? gender.value : (speaker == 'C' ? 'male' : 'female');
 
   /// 본문의 `{name}` 치환. 이름이 없으면 자리표시 「○○」.
+  /// [ko] = 뜻풀이 줄(화면 언어로 옮긴 뒤 부른다) — 이름이 없으면 한국어 화면은 「나」(조사 맞춤), 다른 언어는 「학습자」 번역.
   static String fill(String text, {bool ko = false}) {
     if (!text.contains('{')) return text;
-    final n = name.value.isNotEmpty ? name.value : '○○';
+    final has = name.value.trim().isNotEmpty;
+    String n = has ? name.value.trim() : '○○';
+    if (ko && UiLang.code == 'ko') {
+      text = text.replaceAllMapped(RegExp(r'\{name\}(이에요|이야|이|가|은|는|을|를|과|와|의)?'), (m) => _withParticle(has ? n : null, m[1] ?? ''));
+    } else if (ko && !has) {
+      n = tr('학습자');
+    }
     return text.replaceAll('{name}', n).replaceAll(RegExp(r'\{(country|city|lang)\}'), '○○');
+  }
+
+  /// 한국어 조사 맞춤 — 이름이 없으면(null) 「나」 꼴(내가·나는·나를·나와·내).
+  static String _withParticle(String? n, String p) {
+    if (n == null) {
+      const me = {'이': '내가', '가': '내가', '은': '나는', '는': '나는', '을': '나를', '를': '나를', '과': '나와', '와': '나와', '의': '내', '이에요': '나예요', '이야': '나야'};
+      return me[p] ?? '나$p';
+    }
+    if (p.isEmpty) return n;
+    final c = n.codeUnitAt(n.length - 1);
+    final bat = c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 != 0;
+    const pair = {'이': ['이', '가'], '가': ['이', '가'], '은': ['은', '는'], '는': ['은', '는'], '을': ['을', '를'], '를': ['을', '를'], '과': ['과', '와'], '와': ['과', '와'], '이에요': ['이에요', '예요'], '이야': ['이야', '야']};
+    final q = pair[p];
+    return n + (q == null ? p : (bat ? q[0] : q[1]));
   }
 }

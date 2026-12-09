@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:lao_universe/core/theme.dart';
 import 'package:lao_universe/core/l10n.dart';
 import 'package:lao_universe/data/db/app_database.dart';
 import 'package:lao_universe/data/db/seed_loader.dart';
@@ -92,7 +93,8 @@ void main() {
       await open(t, '${q}1_cards_${free1.id}_$lang', DialogueCardScreen(dialogue: free1));
       await open(t, '${q}2_curriculum_$lang', const CurriculumScreen());
       await open(t, '${q}2b_letters_$lang', const AlphabetScreen());
-      await open(t, '${q}3_paywall_$lang', const PaywallScreen());
+      // 앱에서는 아래에서 올라오는 창(Material 안) — 같은 바탕에 올려 찍는다
+      await open(t, '${q}3_paywall_$lang', const Scaffold(backgroundColor: AppColors.cream, body: SafeArea(child: PaywallScreen())));
       await open(t, '${q}4_locked_episode_${locked.id}_$lang', DialogueScreen(dialogue: locked));
       if (!en) {
         await open(t, '15_ui_lang_select_ko', const UiLangSelectScreen());

@@ -79,7 +79,7 @@ class _DialogueCardScreenState extends State<DialogueCardScreen> {
         elevation: 0,
         actions: const [KoReadingToggleAction()],
         title: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text('${d.emoji} ${d.title}', style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 15)),
+          Text('${d.emoji} ${tr(d.title)}', style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 15)),
           const SizedBox(height: 2),
           Text('${_pos + 1} / ${_order.length}', style: const TextStyle(color: AppColors.thongDeep, fontSize: 10, letterSpacing: 2)),
         ]),
@@ -167,8 +167,8 @@ class _CardText extends StatelessWidget {
                 const SizedBox(height: 12),
                 const Divider(height: 2, color: AppColors.thong),
                 const SizedBox(height: 10),
-                Text(LearnerPrefs.fill(t.ko, ko: true), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.khram, height: 1.4)),
-                if (t.note.isNotEmpty) ...[const SizedBox(height: 10), Text('💡 ${t.note}', style: const TextStyle(fontSize: 12, color: AppColors.kluayMaiDeep, height: 1.4))],
+                Text(LearnerPrefs.fill(tr(t.ko), ko: true), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.khram, height: 1.4)),
+                if (t.note.isNotEmpty) ...[const SizedBox(height: 10), Text('💡 ${tr(t.note)}', style: const TextStyle(fontSize: 12, color: AppColors.kluayMaiDeep, height: 1.4))],
                 if (t.lemmas.isNotEmpty) ...[const SizedBox(height: 12), LemmaChips(turn: t)],
               ]),
             )
@@ -177,7 +177,7 @@ class _CardText extends StatelessWidget {
                 Text(name, style: thStyle(fontSize: 13)),
                 const SizedBox(height: 10),
                 // 앞면에 한국어 뜻 — 무엇을 말할지 알고 라오어로(사용자 지시 2026-11-04 "한국말로 보여줘야지")
-                Text(LearnerPrefs.fill(t.ko, ko: true), textAlign: TextAlign.center, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: AppColors.khram, height: 1.4)),
+                Text(LearnerPrefs.fill(tr(t.ko), ko: true), textAlign: TextAlign.center, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: AppColors.khram, height: 1.4)),
                 const SizedBox(height: 12),
                 Text(tr('이 말을 라오어로 해 보세요'), style: const TextStyle(fontSize: 12, color: AppColors.thongDeep)),
                 const SizedBox(height: 4),
