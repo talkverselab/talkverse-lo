@@ -96,3 +96,8 @@ _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근
 - 라오 문자: `tools/alphabet/build_lo.py` → `assets/data/alphabet/lo_alphabet.json`(자음 27 = 중 8·고 6·저 13, 모음 25). 화면은 태국어 문자 화면을 고쳐 씀(3분류 설명 탭은 태국어 규칙이라 뺌). 한국어 화면이 아니면 한글 소리 대신 소리 기호. 낱말 뜻 번역 `content_tr/<코드>/alphabet.json`. **자료는 검수 전**(특히 모음 본보기 낱말). 성조 6·발음 그림은 아직 없음.
 - 화면 찍기: `~/talkverse/READY/shots/wait_turn.sh lo` 로 줄에 섬(앞에 22개). 차례가 오면 20초 기다렸다 시뮬레이터 켜고 `python3 tools/pane_shots.py <UDID> ~/talkverse/READY/shots/lo integration_test/review_shots_test.dart` → 시뮬레이터 끄기 → `wait_turn.sh lo done`.
 - 프로필의 개인정보처리방침 글자(`talkverse.uk/talkverse/th/privacy`)는 lo 쪽 페이지가 생기면 바꿈. 업적(진행 탭)에 태국어 갈래가 남았는지는 찍힌 화면으로 확인.
+
+## 12-09~10 — 화면 찍기 1차 결과와 고친 것
+- 찍기: `~/talkverse/READY/shots/lo/`(한국어·영어 32장). 시뮬레이터 iPhone Duo 는 화면이 둘이라 `SHOT_DISPLAY=1` 을 줘야 찍힌다(tools/pane_shots.py).
+- 고친 것(`9aeafe1`·`ff9da42`): 이용권 혜택 문구를 라오어 범위로 · 장면 설명의 `{name}` 자리 채움(이름 없으면 한국어 「나/내가」, 다른 언어 「Learner」 번역) · 회화 제목·💡메모·뜻 줄을 화면 언어로(이모지 앞붙이·이름 채우기 전에 tr) · 언어를 바꿔도 홈이 한국어로 남던 것(같은 위젯 객체 → 언어 key) · 진행 탭 언어감각·L0 갈래·배지 뺌(kLoStory), 한국어 밖 단위 없이 숫자만 · 「R1」→「L1」 · 커리큘럼 단계 설명 20개 언어(content_tr/*/curriculum.json, 서버 올림).
+- 남은 것: 다시 찍어 확인 → 빌드 4. 라오어 화면 문구 17개·미얀마·크메르·몽골·카자흐·우즈베크 문구는 원어민 확인 필요.
