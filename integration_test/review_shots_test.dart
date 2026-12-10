@@ -7,6 +7,7 @@ import 'package:lao_universe/core/theme.dart';
 import 'package:lao_universe/core/l10n.dart';
 import 'package:lao_universe/data/db/app_database.dart';
 import 'package:lao_universe/data/db/seed_loader.dart';
+import 'package:lao_universe/data/entitlement.dart';
 import 'package:lao_universe/embed.dart';
 import 'package:lao_universe/screens/account_screen.dart';
 import 'package:lao_universe/screens/alphabet_screen.dart';
@@ -19,6 +20,7 @@ import 'package:lao_universe/screens/paywall_screen.dart';
 import 'package:lao_universe/screens/ui_lang_select_screen.dart';
 import 'package:lao_universe/services/dialogue_service.dart';
 import 'package:lao_universe/services/ko_reading.dart';
+import 'package:lao_universe/services/update_service.dart';
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -59,6 +61,8 @@ void main() {
     await SeedLoader(appDb).seedIfNeeded();
     await KoReadingPrefs.load();
     await AppLangPrefs.load();
+    Entitlement.configure(); // 앱처럼 상품 줄이 그려지게(kk 본보기) — 기다리지 않음
+    await UpdateService.instance.loadCurrent(); // 프로필 버전·빌드 번호
     await t.pumpWidget(const ThaiUniverseApp());
     await wait(t, 3000);
     if (!UiLang.chosen) {
@@ -93,6 +97,16 @@ void main() {
       await open(t, '${q}1_cards_${free1.id}_$lang', DialogueCardScreen(dialogue: free1));
       await open(t, '${q}2_curriculum_$lang', const CurriculumScreen());
       await open(t, '${q}2b_letters_$lang', const AlphabetScreen());
+      // 글자 하나를 눌러 발음 설명 창
+      nav(t).push(MaterialPageRoute<void>(builder: (_) => const AlphabetScreen()));
+      await wait(t, 2500);
+      final g = find.text('ກ');
+      if (g.evaluate().isNotEmpty) {
+        await t.tap(g.first);
+        await shot(t, '${q}2c_letter_detail_$lang');
+      }
+      nav(t).popUntil((r) => r.isFirst);
+      await wait(t, 800);
       // 앱에서는 아래에서 올라오는 창(Material 안) — 같은 바탕에 올려 찍는다
       await open(t, '${q}3_paywall_$lang', const Scaffold(backgroundColor: AppColors.cream, body: SafeArea(child: PaywallScreen())));
       await open(t, '${q}4_locked_episode_${locked.id}_$lang', DialogueScreen(dialogue: locked));
@@ -100,6 +114,8 @@ void main() {
         await open(t, '15_ui_lang_select_ko', const UiLangSelectScreen());
         await open(t, '16_login_ko', const LoginScreen());
         await open(t, '17_account_ko', const AccountScreen());
+      } else {
+        await open(t, '66_login_en', const LoginScreen());
       }
     }
     await UiLang.set('ko');
