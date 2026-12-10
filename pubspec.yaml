@@ -1,7 +1,7 @@
 name: lao_universe
 description: "라오어유니버스 — 한국 화자 라오어 학습 앱"
 publish_to: 'none'
-version: 0.1.0+5
+version: 0.1.0+6
 
 environment:
   sdk: ^3.11.5

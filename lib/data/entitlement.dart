@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/backend.dart';
+import '../core/lao_scope.dart';
 import '../screens/paywall_screen.dart';
 import '../services/curriculum_service.dart';
 import '../services/dialogue_service.dart';
@@ -27,9 +28,9 @@ class Entitlement {
         Plan('lang_lo_3m', 3, 9000, listKrw: 12900),
         Plan('lang_lo_1y', 12, 19900, listKrw: 28500),
         Plan('lang_lo_life', 0, 65000, listKrw: 92900),
-        Plan('lang_lo_exam_1m', 1, 5900, exam: true),
-        Plan('lang_lo_exam_3m', 3, 13500, exam: true),
-        Plan('lang_lo_exam_1y', 12, 29900, exam: true),
+        if (kLoSpeaking) Plan('lang_lo_exam_1m', 1, 5900, exam: true),
+        if (kLoSpeaking) Plan('lang_lo_exam_3m', 3, 13500, exam: true),
+        if (kLoSpeaking) Plan('lang_lo_exam_1y', 12, 29900, exam: true),
         Plan('all_1y', 12, 79000, listKrw: 112900, bundle: true),
         Plan('all_life', 0, 329000, listKrw: 469000, bundle: true),
       ]);

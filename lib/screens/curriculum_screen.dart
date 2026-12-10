@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart' hide Text;
+import '../core/lao_scope.dart';
 import '../core/tr_text.dart';
 
 import '../data/entitlement.dart';
@@ -167,7 +168,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
     return [
       Text(tr('단계를 골라요'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.khram)),
       const SizedBox(height: 4),
-      Text(tr('처음이면 1단계부터 권해요. 문법 레벨과는 따로예요.'), style: const TextStyle(fontSize: 12.5, color: AppColors.khramLight)),
+      Text(kLoGrammar ? tr('처음이면 1단계부터 권해요. 문법 레벨과는 따로예요.') : tr('처음이면 1단계부터 권해요.'), style: const TextStyle(fontSize: 12.5, color: AppColors.khramLight)),
       const SizedBox(height: 12),
       for (final s in stages)
         for (final lv in [s.key])
