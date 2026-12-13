@@ -3,6 +3,7 @@ import 'episode_screen.dart' show EpisodeCatalog;
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
+import '../core/lao_scope.dart';
 import '../core/theme.dart';
 import '../main.dart';
 import '../widgets/thai_decor.dart';
@@ -133,6 +134,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
               padding: const EdgeInsets.all(16),
               children: [
                 const AchievementSection(),
+                // 옛 이야기(L1~L3 턴) 기준 통계 — 라오어앱에는 그 내용이 없어 늘 0/0 이라 가린다(외부 리뷰 12-13). 회화 진도는 위 AchievementSection.
+                if (kLoStory) ...[
                 _OverallCard(
                   percent: _turnsTotal == 0 ? 0 : _learnedTotal / _turnsTotal,
                   learned: _learnedTotal,
@@ -206,6 +209,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                         _ => AppColors.thongDeep,
                       },
                     )),
+                ],
               ],
             ),
     );

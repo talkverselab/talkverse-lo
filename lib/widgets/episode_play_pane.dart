@@ -23,7 +23,7 @@ import 'lemma_text.dart';
 
 /// 태국어 본문 글꼴(설정의 태국어 폰트 적용) — 다른 위젯도 같은 헬퍼를 쓴다.
 TextStyle thStyle({double fontSize = 16, FontWeight fontWeight = FontWeight.w800, Color color = AppColors.khram, double height = 1.35}) =>
-    TextStyle(fontSize: fontSize, fontWeight: fontWeight, color: color, height: height, fontFamily: ThaiFontPrefs.family, fontFamilyFallback: AppTheme.fontFallback);
+    TextStyle(fontSize: fontSize, fontWeight: fontWeight, color: color, height: height < 1.55 ? 1.55 : height, fontFamily: ThaiFontPrefs.family, fontFamilyFallback: AppTheme.fontFallback); // 라오 글자는 위아래 부호가 높아 줄 높이 1.55 이상(외부 리뷰 12-13)
 
 const List<BoxShadow> kCutShadow = [BoxShadow(color: Color(0x1A5A3E28), blurRadius: 8, offset: Offset(0, 3), spreadRadius: -1)];
 

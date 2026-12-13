@@ -72,6 +72,8 @@ class AppColors {
 
 class AppTheme {
   static const fontFallback = <String>[
+    'NotoSansLao', // 앱에 든 라오 글꼴(태국 글꼴에 없는 라오 글자는 여기서) — 단독 앱
+    'packages/lao_universe/NotoSansLao', // 통합 앱(패키지 접두)
     'Noto Sans Thai', // Android
     'Thonburi', // iOS 태국어
     'Leelawadee UI', // Windows

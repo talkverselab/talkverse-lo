@@ -1,0 +1,3 @@
+/* 외부 리뷰 12-13 — 권한 창 문구: 기본(Info.plist)은 영어, 한국어 기기는 이 파일 */
+"NSMicrophoneUsageDescription" = "문장 말하기 연습에서 발음을 녹음해 판정합니다.";
+"NSSpeechRecognitionUsageDescription" = "말한 라오어를 인식해 빠진 단어를 알려 줍니다.";

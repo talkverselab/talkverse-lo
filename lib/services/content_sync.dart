@@ -50,7 +50,7 @@ class ContentSync {
   static const _prefVersion = 'art_version_v1';
   static const _prefScene = 'art_scene_manifest_v1';
   static const _concurrency = 6;
-  static const _ua = 'talkverse-th/0.2';
+  static const _ua = 'talkverse-lo/0.2';
 
   final ValueNotifier<SyncProgress> progress = ValueNotifier(const SyncProgress('idle', 0, 0, false));
   Directory? _dir;

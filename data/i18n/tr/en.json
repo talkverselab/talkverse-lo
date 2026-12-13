@@ -961,7 +961,6 @@
   "오늘도 라오어 한 걸음": "One more step in Lao today",
   "{0}님, 오늘도 라오어 한 걸음": "{0}, one more step in Lao today",
   "라오어유니버스 · 2026": "Lao Universe · 2026",
-  "「출처를 알 수 없는 앱 설치」를 허용해 주세요. 방금 연 설정에서 라오어유니버스를 켠 뒤 아래 「설치」를 다시 누르면 됩니다.": "Please allow “Install unknown apps”. Turn on Lao Universe in the settings screen that just opened, then tap “Install” below again.",
   "라오어": "Lao",
   "라오어 이용 중": "Lao active",
   "라오어유니버스": "Lao Universe",
@@ -978,6 +977,17 @@
   "L1 회화 절반, L2·L3 회화 네다섯 편씩, 라오 문자는 무료": "Free: half of L1 conversations, 4–5 conversations each from L2 and L3, and Lao script",
   "매월 자동 갱신 · 언제든 해지": "Renews automatically every month · Cancel anytime",
   "매년 자동 갱신 · 언제든 해지": "Renews automatically every year · Cancel anytime",
-  "처음이면 1단계부터 권해요.": "If you're new, we recommend starting from Stage 1."
+  "처음이면 1단계부터 권해요.": "If you're new, we recommend starting from Stage 1.",
+  "구독 해지: 설정 → 내 이름(Apple ID) → 구독 → Talkverse → 구독 취소": "Cancel subscription: Settings → your name (Apple ID) → Subscriptions → Talkverse → Cancel Subscription",
+  "환불은 구입한 스토어(App Store · Google Play)의 정책에 따릅니다.": "Refunds follow the policy of the store you bought from (App Store · Google Play).",
+  "계속 풀기": "Keep going",
+  "그만두기": "Quit",
+  "풀던 문제를 그만둘까요? 지금까지 푼 것은 결과에 들어가지 않아요.": "Stop this quiz? Answers so far won't be counted.",
+  "구독은 계정을 지워도 해지되지 않아요. 스토어의 구독 설정에서 따로 해지해 주세요.": "Deleting your account does not cancel subscriptions. Please cancel them separately in your store's subscription settings.",
+  "그림 내려받기": "Download pictures",
+  "지금 받기": "Download now",
+  "그만 받고 앱 열기": "Stop and open the app",
+  "와이파이에서 받기를 권해요. 「나중에」를 고르면 받지 않고 앱을 엽니다.": "We recommend downloading on Wi‑Fi. Choose \"Later\" to open the app without downloading.",
+  "회화 2·3단계 전 편": "All stage 2 and 3 conversations"
  }
 }

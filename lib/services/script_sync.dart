@@ -32,7 +32,7 @@ class ScriptSync {
 
   static const root = 'https://auth.talkverse.uk/art/script/lo';
   static const _kBaseline = 'assets/data/script_rev.json';
-  static const startupWait = Duration(seconds: 15);
+  static const startupWait = Duration(seconds: 6); // 외부 리뷰 12-13 — 느린 망에서 시작 화면이 오래 멈추지 않게(묶인 원고로 먼저 열고 뒤에서 받음)
 
   Directory? _testDir;
   Map<String, dynamic>? _testBaseline;
@@ -94,7 +94,7 @@ class ScriptSync {
     await init();
     if (_over.containsKey(rel) && _dir != null) {
       try {
-        return await File('${_dir!.path}/files/$rel').readAsString();
+        return await (await _file(rel, _over[rel]!)).readAsString();
       } catch (_) {}
     }
     return utf8.decode((await rootBundle.load(assetPath('assets/data/$rel'))).buffer.asUint8List());
@@ -136,7 +136,7 @@ class ScriptSync {
       final need = <MapEntry<String, String>>[];
       for (final e in files.entries) {
         if (_base[e.key] == e.value) continue; // 앱 안 것과 같다
-        if (_over[e.key] == e.value && await File('${_dir!.path}/files/${e.key}').exists()) {
+        if (_over[e.key] == e.value && await (await _file(e.key, e.value)).exists()) {
           over[e.key] = e.value; // 이미 받은 판
         } else {
           need.add(e);
@@ -146,7 +146,7 @@ class ScriptSync {
         final text = await (_fetch ?? _get)('$root/${e.key}?v=${e.value}');
         if (text == null || !sha1.convert(utf8.encode(text)).toString().startsWith(e.value)) return false;
         json.decode(text);
-        final f = File('${_dir!.path}/files/${e.key}');
+        final f = File(_hashed(e.key, e.value)); // 판마다 다른 파일 — 목록(state.json)을 쓰기 전까지 옛 판은 그대로 남는다
         await f.parent.create(recursive: true);
         final tmp = File('${f.path}.tmp');
         await tmp.writeAsString(text, flush: true);
@@ -162,11 +162,16 @@ class ScriptSync {
         }
       }
       final removed = {for (final p in _base.keys) if (!files.containsKey(p)) p};
-      await File('${_dir!.path}/state.json').writeAsString(json.encode({'rev': r, 'files': over, 'removed': removed.toList()}), flush: true);
-      for (final p in _over.keys.where((p) => !over.containsKey(p))) {
-        try {
-          await File('${_dir!.path}/files/$p').delete();
-        } catch (_) {}
+      final st = File('${_dir!.path}/state.json.tmp');
+      await st.writeAsString(json.encode({'rev': r, 'files': over, 'removed': removed.toList()}), flush: true);
+      await st.rename('${_dir!.path}/state.json'); // 목록은 한 번에 바꾼다
+      // 목록을 바꾼 뒤에 옛 판을 지운다(도중에 끊겨도 새 파일과 옛 목록이 섞이지 않게 — 외부 리뷰 12-13)
+      for (final e in _over.entries.where((e) => over[e.key] != e.value)) {
+        for (final path in [_hashed(e.key, e.value), '${_dir!.path}/files/${e.key}']) {
+          try {
+            await File(path).delete();
+          } catch (_) {}
+        }
       }
       rev = r;
       _over = over;
@@ -179,11 +184,19 @@ class ScriptSync {
     }
   }
 
+  String _hashed(String rel, String hash) => '${_dir!.path}/files/$rel@$hash';
+
+  /// 받은 파일 — 판(해시)이 붙은 새 꼴, 없으면 예전 꼴(해시 없는 이름).
+  Future<File> _file(String rel, String hash) async {
+    final f = File(_hashed(rel, hash));
+    return await f.exists() ? f : File('${_dir!.path}/files/$rel');
+  }
+
   Future<String?> _get(String url) async {
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
     try {
       final req = await client.getUrl(Uri.parse(url));
-      req.headers.set(HttpHeaders.userAgentHeader, 'talkverse-th/0.1');
+      req.headers.set(HttpHeaders.userAgentHeader, 'talkverse-lo/0.1');
       final res = await req.close().timeout(const Duration(seconds: 12));
       if (res.statusCode != 200) return null;
       return await res.transform(utf8.decoder).join();

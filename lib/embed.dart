@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'core/embed_env.dart';
 import 'core/l10n.dart';
+import 'core/platform.dart';
 import 'core/thai_font.dart';
 import 'core/theme.dart';
 import 'data/db/app_database.dart';
@@ -62,7 +63,11 @@ Future<void> embedInit({bool standalone = false}) async {
     await ScriptSync.instance.refresh().timeout(ScriptSync.startupWait);
   } catch (_) {}
   // 그림(장면 컷·단어 그림)·회화 음성 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작
-  _syncFirst = await ContentSync.instance.init(large: _isTablet(), female: LearnerPrefs.isFemale);
+  try {
+    _syncFirst = await ContentSync.instance.init(large: _isTablet(), female: LearnerPrefs.isFemale).timeout(const Duration(seconds: 8)); // 목록을 못 받으면 내려받기 화면 없이 연다
+  } catch (_) {
+    _syncFirst = false;
+  }
   // 콘텐츠만 바뀐 수정은 APK 없이 받는다 — 받으면 화면들이 revision 을 듣고 다시 읽는다.
   ContentStore.instance.refresh();
   DevNotes.instance.flushQueue();
@@ -111,10 +116,10 @@ class ThaiUniverseApp extends StatelessWidget {
             final mq = MediaQuery.of(context);
             return MediaQuery(
               data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2)),
-              child: DevNoteOverlay(child: child ?? const SizedBox.shrink()),
+              child: Builder(builder: (c) => avoidDisplayFeatures(c, DevNoteOverlay(child: child ?? const SizedBox.shrink()), bg: AppColors.cream)), // 듀오 옆 상태 표시줄·경첩 비키기(core/platform.dart)
             );
           },
-          home: _FirstLang(child: syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen()),
+          home: _FirstLang(child: syncFirst && !SyncScreen.passed ? const SyncScreen(next: MainScreen()) : const MainScreen()), // 언어를 바꿔 다시 그릴 때 내려받기 화면을 또 띄우지 않음(th 와 같게)
         ),
       ),
     );

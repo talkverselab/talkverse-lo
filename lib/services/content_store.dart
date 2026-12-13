@@ -32,8 +32,22 @@ class ContentStore {
 
   Future<Map<String, dynamic>> _readManifest(String raw) async => json.decode(raw) as Map<String, dynamic>;
 
-  /// 앱 시작 때 한 번. 번들보다 오래된 캐시는 지운다.
+  /// 라오어앱은 GitHub 로 콘텐츠를 받지 않는다(외부 리뷰 12-13 — 주소가 태국어앱 저장소였음, 회화 원고는 ScriptSync 서버 하나로).
+  static const remoteEnabled = false;
+
+  /// 앱 시작 때 한 번. 번들보다 오래된 캐시는 지운다. 원격을 끈 동안은 예전에 받은 것(태국어앱 파일일 수 있음)을 모두 지운다.
   Future<void> init() async {
+    if (!remoteEnabled) {
+      try {
+        final b = await _readManifest(await tvBundle.loadString(_manifest));
+        bundledVersion = activeVersion = (b['version'] as num?)?.toInt() ?? 0;
+        final root = await _root();
+        if (await root.exists()) await root.delete(recursive: true);
+      } catch (e) {
+        debugPrint('ContentStore.init: $e');
+      }
+      return;
+    }
     try {
       final b = await _readManifest(await tvBundle.loadString(_manifest));
       bundledVersion = (b['version'] as num?)?.toInt() ?? 0;
@@ -78,6 +92,7 @@ class ContentStore {
 
   /// 원격 manifest 와 비교해 바뀐 파일만 받는다. 받은 게 있으면 true.
   Future<bool> refresh() async {
+    if (!remoteEnabled) return false;
     try {
       final remote = await _readManifest(await _get('$_remote$_manifest?t=${DateTime.now().millisecondsSinceEpoch ~/ 60000}'));
       final rv = (remote['version'] as num?)?.toInt() ?? 0;

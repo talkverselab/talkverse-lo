@@ -95,17 +95,19 @@ class _PaywallScreenState extends State<PaywallScreen> {
           builder: (c, _, _) {
             final sel = _sel == null ? null : Purchase.plan(_sel!);
             final selPrice = sel == null ? null : Purchase.price(sel.id);
+            final anyPrice = Purchase.plans.any((x) => Purchase.price(x.id) != null);
             return SafeArea(
               top: false,
-              child: SingleChildScrollView(
+              child: Stack(children: [
+              SingleChildScrollView(
                 padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + bottomInset(context)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text(tr('라오어유니버스'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.kluayMai)),
+                  Padding(padding: const EdgeInsets.only(right: 40), child: Text(tr('라오어유니버스'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.kluayMai))),
                   Text(tr('이용권 선택'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.khram)),
                   const SizedBox(height: 10),
                   // 혜택 = PAYWALL_SPEC §2 유료 목록 그대로
                   _row(Icons.check_circle, tr('토크버스 커리큘럼 2단계 이상')),
-                  _row(Icons.check_circle, tr('회화 2단계 이상(L2~) 전 편')),
+                  _row(Icons.check_circle, tr('회화 2·3단계 전 편')),
                   if (kCustomScriptLive) _row(Icons.check_circle, tr('맞춤 회화 만들기')),
                   _row(Icons.check_circle, isIOS ? tr('로그인하면 아이폰·아이패드 어디서나') : tr('로그인하면 휴대폰·태블릿 어디서나')),
                   _row(Icons.check_circle_outline, tr('L1 회화 절반, L2·L3 회화 네다섯 편씩, 라오 문자는 무료'), muted: true),
@@ -151,7 +153,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                         style: const TextStyle(fontSize: 12, color: AppColors.khram, height: 1.45, fontWeight: FontWeight.w600),
                       ),
                     ),
-                  FilledButton(
+                  if (anyPrice) FilledButton(
                     style: FilledButton.styleFrom(backgroundColor: AppColors.kluayMai, foregroundColor: Colors.white, minimumSize: const Size.fromHeight(54), textStyle: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w900), shape: const StadiumBorder()),
                     onPressed: busy || sel == null || selPrice == null ? null : () => Purchase.buy(sel.id),
                     child: busy
@@ -165,7 +167,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   const SizedBox(height: 8),
                   Text(
                     isIOS
-                        ? tr('구독 해지: 아이폰 설정 → 내 이름(Apple ID) → 구독 → Talkverse → 구독 취소')
+                        ? tr('구독 해지: 설정 → 내 이름(Apple ID) → 구독 → Talkverse → 구독 취소')
                         : tr('구독 해지: Google Play → 프로필 → 결제 및 정기 결제 → 정기 결제 → Talkverse → 해지'),
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 11.5, color: AppColors.khramLight, height: 1.4),
@@ -199,6 +201,13 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   const LegalLinks(),
                 ]),
               ),
+              // 오른쪽 위 닫기 — 스크롤과 상관없이 항상 보인다(외부 리뷰 12-13)
+              Positioned(
+                top: 0,
+                right: 4,
+                child: IconButton(tooltip: tr('닫기'), icon: const Icon(Icons.close, color: AppColors.khram), onPressed: () => Navigator.maybePop(c)),
+              ),
+              ]),
             );
           },
         );

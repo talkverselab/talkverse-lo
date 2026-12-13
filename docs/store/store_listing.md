@@ -1,36 +1,32 @@
-# 스토어 설명·심사 메모·스크린샷 — 태국어유니버스 (2026-11-09, 애플 지침 4.3 대비)
+# 스토어 설명·심사 메모·스크린샷 — 라오어유니버스 (2026-12-13 다시 씀, 애플 지침 4.3 대비)
 
-> 기준 `~/talkverse/STORE_DIFFERENTIATION.md`(사용자 "엄청 중요해"). **지금은 한자앱만 심사** — 이 앱은 완성 뒤 차례가 오면 낸다(준비 중 화면·빈 메뉴·임시 그림이 남아 있으면 내지 않는다).
-> 숫자는 2026-11-09 저장소 실측. 회화가 250편으로 늘고 음성이 다 붙으면 숫자를 고친다.
+> 외부 리뷰(12-13): 태국어앱 설명을 그대로 두었던 것을 지금 열린 라오어 기능에 맞춰 다시 씀. 기준 `~/talkverse/STORE_DIFFERENTIATION.md`.
+> **아직 내지 않는다** — 회화 음성·장면 그림·낱말 메뉴가 들어오고 나서 숫자를 고쳐 낸다.
 
 ## 1. 스토어 설명(한국어)
 
-**첫 줄(가장 큰 벽과 해법)**
-> 태국어는 글자 모양이 아니라 **자음 등급(중·고·저) × 성조 부호 × 모음 길이**가 소리를 정한다 — 이 앱은 자음을 등급 색으로 보여 주고, 탭하면 5성조 음높이 곡선과 한국어로 비슷한/다른 소리를 바로 알려 준다.
+**첫 줄**
+> 라오어는 글자 모양보다 **자음 등급(중·고·저) × 성조 부호 × 모음 길이**가 소리를 정한다 — 이 앱은 자음 27자를 등급별로 묶어 보여 주고, 라오 사람들이 실제로 나누는 대화 150편으로 익힌다.
 
-**태국어 전용 학습 도구**
-1. **문자와 발음** — 자음 44(중 9·고 11·저 24 색 구분, 같은 소리 짝 묶음)·모음 25(단·장·복합)·성조 5. 글자를 누르면 1초 뒤 소리, IPA, 조음 위치, 태국어·한국어 모음 위치 비교, 한국 화자가 틀리기 쉬운 점(ด·บ 유성음, ฟ, แ/เ, ɔ).
-2. **성별 공손 종결사 자동 판** — 학습자 성별을 고르면 회화의 1인칭·종결사(ผม/ฉัน · ครับ/ค่ะ·คะ)가 그 판으로 바뀌고, 음성도 남·여 학습자판이 따로 있다.
-3. **절벽구간 어휘** — 태국 드라마 대사로 잰 빈도 절벽 R1 109 · R2 149 · R3 295 · R4 642어(대사의 80%), R5 2,000위까지 20어 단원 타일. 루트 단어 181개 → 파생어 가족, 영어 유래 단어 음차 규칙.
-4. **한글 독음·성조 표기·로마자** — 모든 문장에 한글 독음(성조 기호 선택), 기본은 숨김(독음 없이 익히기).
-5. **회화** — 태국어 원어민 상황으로 새로 쓴 회화 301편(L1~L4), 문장 끝 어조사(นะ·สิ·เหรอ·ล่ะ…)에 감정 이모지, 낱말을 누르면 단어창.
+**라오어 전용 학습 도구**
+1. **라오 문자** — 자음 27(중 8 · 고 6 · 저 13)·모음(짧은/긴 소리 짝, 겹모음). 글자를 누르면 본보기 낱말·앞소리·받침 소리.
+2. **회화** — 비엔티안·루앙프라방의 생활 장면으로 새로 쓴 회화 150편(L1 40 · L2 30 · L3 80), 문장마다 뜻과 쓰는 때 메모.
+3. **토크버스 커리큘럼** — 1~3단계, 짧은 대화에서 긴 대화로.
 
-**실측 숫자**: 회화 173편 · 1,650턴 · 절벽 단어 1,878 + 회화 단어 507 · 단어장 1,586 · 문법 초급 16과 · 루트 181 · 자음 44 · 모음 25 · 성조 5.
+**실측 숫자**: 회화 150편 · 자음 27 · 화면 언어 21가지.
 
 **공통(짧게)**: Talkverse 계정(선택)으로 기기 간 이용권 공유 · 오프라인 학습 · 구독(1개월·3개월·1년) 또는 평생 이용권.
 
 ## 2. 심사 메모(App Review Notes) — 필수 문단
 
 ```
-This app is one of a family of language-specific apps by Universal Talking Lab (Talkverse). Each app is built from scratch for one target language for Korean speakers and is NOT a re-skin: the Thai app has its own script & pronunciation module (44 consonants colour-coded by tone class mid/high/low, 25 vowels short/long/complex, 5 tones with pitch curves, IPA and Korean comparison), its own grammar tools (gendered polite particles ผม/ฉัน · ครับ/ค่ะ switched by learner gender, sentence-final particle emotions, tone rules by consonant class), 173 original conversation episodes (1,650 turns) with recorded male/female-learner audio written for this language, and a vocabulary list measured from a Thai TV-drama dialogue corpus (cliff zones R1 109 · R2 149 · R3 295 · R4 642 words = 80% of dialogue). Content, curriculum and UI flows differ between apps; we keep them separate because learners search for and buy one language at a time.
+This app is one of a family of language-specific apps by Universal Talking Lab (Talkverse). Each app is built for one target language and is NOT a re-skin: the Lao app has its own Lao script module (27 consonants grouped by tone class mid/high/low, short/long vowel pairs and diphthongs) and 150 original conversation episodes set in Vientiane and Luang Prabang, written for Lao with per-line notes. Content, curriculum and UI flows differ between apps; we keep them separate because learners search for and buy one language at a time.
 ```
-(로그인·데모 계정·인앱 구입·계정 삭제 문단은 `review_notes.md` — 인앱 구입은 새 상품 ID `lang_th_1m`·`_3m`·`_1y`(자동 갱신 구독)·`lang_th_life`, 프로+OPI `lang_th_exam_1m`·`_3m`·`_1y`, `all_1y`·`all_life`.)
+(로그인·데모 계정·인앱 구입·계정 삭제 문단은 `review_notes.md` — 상품 ID `lang_lo_1m`·`_3m`·`_1y`·`lang_lo_life`, `all_1y`·`all_life`.)
 
-## 3. 스크린샷 순서(첫 두 장은 태국어 고유 화면)
+## 3. 스크린샷 순서(첫 두 장은 라오어 고유 화면)
 
-1. **문자와 발음** — 자음 44 격자(등급 색) + ก 발음 시트(IPA·한국어 비교) 나란히(아이패드 두 화면).
-2. **성조** — ขา 발음 시트(상성 음높이 곡선) 또는 「소리별」 묶음(ข·ค 짝).
-3. **회화** — 장면 컷 + 성별판 대사(ครับ/ค่ะ) + 어조사 이모지.
-4. **절벽 단어** — R1 단원 타일.
-5. **루트 단어** — น้ำ 가족.
-6. 공통(홈·프로필)은 쓰지 않거나 맨 뒤.
+1. **라오 문자** — 자음 27 격자(등급별) + ກ 설명 창.
+2. **회화** — L3 여행 편(뜻·메모 줄).
+3. **커리큘럼** — 1~3단계.
+4. 공통(홈·프로필)은 쓰지 않거나 맨 뒤.

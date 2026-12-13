@@ -81,21 +81,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        tr('학습자'),
+                        LearnerPrefs.name.value.isEmpty ? tr('학습자') : LearnerPrefs.name.value, // 프로필에 넣은 이름(외부 리뷰 12-13 — 박아 둔 글자였음)
                         style: TextStyle(
                           color: AppColors.cream,
                           fontSize: 20,
                           fontWeight: FontWeight.w900,
-                          letterSpacing: 2,
-                        ),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        tr('Day 1 · 입문'),
-                        style: TextStyle(
-                          color: AppColors.thongBright,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
                           letterSpacing: 2,
                         ),
                       ),
@@ -207,7 +197,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _SettingItem(
                 icon: Icons.privacy_tip_outlined,
                 title: tr('개인정보처리방침'),
-                subtitle: 'talkverse.uk/talkverse/th/privacy',
+                subtitle: 'talkverse.uk/privacy',
                 onTap: () => Legal.open(Legal.privacy)),
             _SettingItem(
                 icon: Icons.copyright,

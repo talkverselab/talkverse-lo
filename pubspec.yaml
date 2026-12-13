@@ -1,7 +1,7 @@
 name: lao_universe
 description: "라오어유니버스 — 한국 화자 라오어 학습 앱"
 publish_to: 'none'
-version: 0.1.0+6
+version: 0.1.0+7
 
 environment:
   sdk: ^3.11.5
@@ -60,6 +60,14 @@ flutter:
 
   fonts:
     # 태국어 글꼴 선택(lib/core/thai_font.dart) — Grok 추천 3종(2026-11-02), 모두 OFL(assets/fonts/OFL_*.txt)
+    # 라오 글자(외부 리뷰 12-13 — 태국 글꼴뿐이라 라오 글자가 기기 아무 글꼴로 그려지던 것). OFL(assets/fonts/OFL_NotoSansLao.txt)
+    - family: NotoSansLao
+      fonts:
+        - asset: assets/fonts/NotoSansLao-Regular.ttf
+        - asset: assets/fonts/NotoSansLao-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/NotoSansLao-Bold.ttf
+          weight: 700
     - family: Sarabun
       fonts:
         - asset: assets/fonts/Sarabun-Regular.ttf

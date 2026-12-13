@@ -34,26 +34,31 @@ class LearnerPrefs {
   /// 화자 코드 → 목소리 성별. A = 학습자(프로필), C = 남성 조연, 그 밖(B·D) = 여성.
   static String voiceGender(String speaker) => speaker == 'A' ? gender.value : (speaker == 'C' ? 'male' : 'female');
 
-  /// 본문의 `{name}` 치환. 이름이 없으면 자리표시 「○○」.
-  /// [ko] = 뜻풀이 줄(화면 언어로 옮긴 뒤 부른다) — 이름이 없으면 한국어 화면은 「나」(조사 맞춤), 다른 언어는 「학습자」 번역.
+  /// 본문의 `{name}` 치환(외부 리뷰 12-13 — 라오어 줄에 「○○」가 남던 것, km 과 같게).
+  /// 이름이 없으면 기본 이름(사용자 2026-12-02 전 언어 공통 알렉스·스텔라): 라오어 줄은 ອາເລັກ/ສະເຕລລາ, 한국어 화면의 한국어 글은 알렉스/스텔라(조사를 끝소리에 맞춤),
+  /// 다른 화면 언어에서는 Alex/Stella. [ko] = 뜻풀이 줄(화면 언어로 옮긴 뒤 부른다).
   static String fill(String text, {bool ko = false}) {
     if (!text.contains('{')) return text;
-    final has = name.value.trim().isNotEmpty;
-    String n = has ? name.value.trim() : '○○';
-    if (ko && UiLang.code == 'ko') {
-      text = text.replaceAllMapped(RegExp(r'\{name\}(이에요|이야|이|가|은|는|을|를|과|와|의)?'), (m) => _withParticle(has ? n : null, m[1] ?? ''));
-    } else if (ko && !has) {
-      n = tr('학습자');
+    final f = isFemale;
+    final String n;
+    if (name.value.trim().isNotEmpty) {
+      n = name.value.trim();
+    } else if (!ko) {
+      n = f ? 'ສະເຕລລາ' : 'ອາເລັກ';
+    } else if (UiLang.code == 'ko') {
+      n = f ? '스텔라' : '알렉스';
+    } else {
+      n = f ? 'Stella' : 'Alex';
     }
-    return text.replaceAll('{name}', n).replaceAll(RegExp(r'\{(country|city|lang)\}'), '○○');
+    if (ko && UiLang.code == 'ko') {
+      text = text.replaceAllMapped(RegExp(r'\{name\}(이에요|이야|이|가|은|는|을|를|과|와|의)?'), (m) => _withParticle(n, m[1] ?? ''));
+    }
+    return text.replaceAll('{name}', n).replaceAllMapped(RegExp(r'\{(country|city|lang)\}'),
+        (m) => ko ? const {'country': '한국', 'city': '서울', 'lang': '한국어'}[m[1]]! : const {'country': 'ເກົາຫຼີ', 'city': 'ໂຊລ', 'lang': 'ພາສາເກົາຫຼີ'}[m[1]]!);
   }
 
-  /// 한국어 조사 맞춤 — 이름이 없으면(null) 「나」 꼴(내가·나는·나를·나와·내).
-  static String _withParticle(String? n, String p) {
-    if (n == null) {
-      const me = {'이': '내가', '가': '내가', '은': '나는', '는': '나는', '을': '나를', '를': '나를', '과': '나와', '와': '나와', '의': '내', '이에요': '나예요', '이야': '나야'};
-      return me[p] ?? '나$p';
-    }
+  /// 한국어 조사 맞춤 — 이름 끝소리(받침)에 맞춘다.
+  static String _withParticle(String n, String p) {
     if (p.isEmpty) return n;
     final c = n.codeUnitAt(n.length - 1);
     final bat = c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 != 0;
