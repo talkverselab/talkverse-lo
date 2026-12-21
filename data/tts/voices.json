@@ -1,166 +1,130 @@
 {
- "_meta": "태국어 회화 음성 — 목소리·감정·자리 채움. 일본어·한국어앱 data/tts/voices.json 과 같은 짜임. 참고 음성은 VoxCPM2(설명 instruct 는 영어), 문장은 MOSS-TTS(language Thai). 품질 기준(§5, 2026-11-07): 감정 지시문에 natural conversational pace, subtle · shout·flustered·sad·worried 참고 문장 약화 · 참고 문장에 「…」 없음.",
- "base_text": "วันนี้ตอนบ่ายมีประชุม เลยจะเตรียมเอกสารไว้ก่อน เสร็จแล้วไปกินข้าวเย็นด้วยกันไหม",
+ "_meta": "12-21 문법 세션 — VoxCPM2 첫 음성. 감정 참고 문장은 lo 회화 본문에서 골랐다(build_voices.py). 목소리 설명은 영어(VoxCPM2 목소리 설계).",
+ "base_text": "ກະໄດ້. ເບິ່ງໜັງຕະຫຼົກ. ແຕ່ເຂົ້າໂພດຄົ່ວເຈົ້າຈ່າຍເດີ້. ສາມເດືອນທີ່ຢູ່ເກົາຫຼີ ຂ້ອຍຄິດຫຼາຍຢ່າງ.",
  "voices": {
   "am": {
-   "desc": "A young Thai man in his twenties, clear and gentle voice, Bangkok accent"
+   "desc": "A young Lao man in his twenties, clear and gentle voice"
   },
   "af": {
-   "desc": "A young Thai woman in her twenties, clear and soft voice, Bangkok accent"
-  },
-  "fah": {
-   "desc": "A Thai woman in her early twenties, bright, quick and lively voice, slightly playful"
-  },
-  "ton": {
-   "desc": "A Thai man in his mid twenties, relaxed, warm and slightly deep voice"
-  },
-  "huana": {
-   "desc": "A Thai woman in her forties, composed, firm but kind voice"
-  },
-  "colleague": {
-   "desc": "A Thai man in his late twenties, casual, friendly and slightly lazy voice"
-  },
-  "staff": {
-   "desc": "A Thai woman in her twenties, polite, clear service voice"
-  },
-  "vendor": {
-   "desc": "A Thai woman in her fifties, loud, cheerful market-vendor voice"
-  },
-  "win": {
-   "desc": "A Thai man in his forties, rough, cheerful motorcycle-taxi driver voice"
-  },
-  "mom": {
-   "desc": "A Thai woman in her fifties, warm, caring mother's voice"
-  },
-  "dad": {
-   "desc": "A Thai man in his fifties, deep, steady father's voice"
-  },
-  "ajarn": {
-   "desc": "A Thai man in his fifties, calm, articulate teacher's voice"
-  },
-  "monk": {
-   "desc": "A Thai man in his sixties, slow, serene and low voice"
+   "desc": "A young Lao woman in her twenties, clear and soft voice"
   },
   "man_y": {
-   "desc": "A Thai man around twenty, natural and clear voice"
+   "desc": "A Lao man around twenty, natural and clear voice"
   },
   "man_m": {
-   "desc": "A Thai man in his forties, steady and calm voice"
+   "desc": "A Lao man in his forties, steady and calm voice"
   },
   "man_o": {
-   "desc": "A Thai man in his seventies, aged and gentle voice"
+   "desc": "A Lao man in his seventies, aged and gentle voice"
   },
   "woman_y": {
-   "desc": "A Thai woman around twenty, natural and clear voice"
+   "desc": "A Lao woman around twenty, natural and clear voice"
   },
   "woman_m": {
-   "desc": "A Thai woman in her forties, composed and kind voice"
+   "desc": "A Lao woman in her forties, composed and kind voice"
   },
   "woman_o": {
-   "desc": "A Thai woman in her seventies, aged and warm voice"
+   "desc": "A Lao woman in her seventies, aged and warm voice"
   },
-  "kid": {
-   "desc": "A Thai child around eight years old, high and lively voice"
+  "somjai": {
+   "desc": "A Lao man in his mid twenties, relaxed, friendly and slightly deep voice"
   },
-  "drunk": {
-   "desc": "A Thai man in his thirties, slurred, loud and drunk voice"
-  },
-  "announce": {
-   "desc": "A Thai woman, neutral public-announcement voice, even and clear"
+  "keo": {
+   "desc": "A Lao woman in her early twenties, bright, sweet and lively voice"
   }
  },
  "emotions": {
   "neutral": {
-   "instruct": "calm and natural, everyday tone, natural conversational pace, subtle",
-   "ref": "วันนี้ตอนบ่ายมีประชุม เลยจะเตรียมเอกสารไว้ก่อนนะ"
+   "instruct": "calm and natural, everyday tone",
+   "ref": "ກະໄດ້. ເບິ່ງໜັງຕະຫຼົກ. ແຕ່ເຂົ້າໂພດຄົ່ວເຈົ້າຈ່າຍເດີ້."
   },
   "polite": {
-   "instruct": "polite and professional, like a clerk or station staff, natural conversational pace, subtle",
-   "ref": "สวัสดีค่ะ รับอะไรดีคะ ขอบคุณค่ะ"
+   "instruct": "polite and professional, like a clerk or station staff",
+   "ref": "ບໍ່ເປັນຫຍັງ. ຂ້ອຍກໍຕື່ນເຊົ້າຄືກັນ."
   },
   "stiff": {
-   "instruct": "very nervous and stiff, formal and overly polite, natural conversational pace, subtle",
-   "ref": "ขอบคุณมากครับที่สละเวลา ผมจะตั้งใจทำงานครับ ฝากตัวด้วยครับ"
+   "instruct": "very nervous and stiff, formal and overly polite",
+   "ref": "ໂອ້ ນິທານພື້ນເມືອງ. ໃຊ້ເວລາດົນປານໃດ?"
   },
   "cheerful": {
-   "instruct": "cheerful, bright and friendly, natural conversational pace, subtle",
-   "ref": "โห มาแล้วเหรอ ดีเลย วันนี้อากาศดี อารมณ์ดีสุดๆ"
+   "instruct": "cheerful, bright and friendly",
+   "ref": "ນ້ຳດື່ມຕຸກໜຶ່ງ. ໂອ້, ນ້ຳໝາກພ້າວນຳ!"
   },
   "amused": {
-   "instruct": "amused, laughing warmly, relaxed, natural conversational pace, subtle",
-   "ref": "ฮ่าๆ ตลกมาก เอาเลย เอาแบบนั้นแหละ"
+   "instruct": "amused, laughing warmly, relaxed",
+   "ref": "ບໍ່ເປັນຫຍັງ. ຂ້ອຍກໍຕື່ນເຊົ້າຄືກັນ."
   },
   "teasing": {
-   "instruct": "teasing, playful and mischievous, natural conversational pace, subtle",
-   "ref": "อะไรนะ หน้าแบบนั้น เอ้า บอกมาตรงๆ ไม่บอกใครหรอก"
+   "instruct": "teasing, playful and mischievous",
+   "ref": "ໂອ້ ນິທານພື້ນເມືອງ. ໃຊ້ເວລາດົນປານໃດ?"
   },
   "excited": {
-   "instruct": "excited, bursting with energy, bright and loud, natural conversational pace, subtle",
-   "ref": "ได้แล้ว พูดแล้ว ตกใจเหมือนกัน ขอบคุณจริงๆ นะ"
+   "instruct": "excited, bursting with energy, bright and loud",
+   "ref": "ເວົ້າລາວເກັ່ງປານນີ້ ແຖມໃຫ້ສອງໜ່ວຍເລີຍ!"
   },
   "surprised": {
-   "instruct": "surprised, caught off guard, voice jumps, natural conversational pace, subtle",
-   "ref": "เอ๊ะ จริงเหรอ เดี๋ยวนะ หมายความว่าอะไร"
+   "instruct": "surprised, caught off guard, voice jumps",
+   "ref": "ບໍ່ເປັນຫຍັງ. ຂ້ອຍກໍຕື່ນເຊົ້າຄືກັນ."
   },
   "shout": {
-   "instruct": "surprised and a bit loud, a comic retort, natural conversational pace, subtle",
-   "ref": "อะไรนะ ตอนนี้เหรอ อยู่ๆ จะมาแบบนี้ได้ยังไง"
+   "instruct": "surprised and loud, an exaggerated comic retort",
+   "ref": "ໂອ້ ນິທານພື້ນເມືອງ. ໃຊ້ເວລາດົນປານໃດ?"
   },
   "tsukkomi": {
-   "instruct": "a quick sharp comic retort, exasperated but fond, natural conversational pace, subtle",
-   "ref": "ไม่ใช่แบบนั้น ทำไมต้องทำแบบนั้นตรงนี้เนี่ย จริงๆ เลย"
+   "instruct": "a quick sharp comic retort, exasperated but fond",
+   "ref": "ຮ່າໆ ຂ້ອຍຄິດວ່າຄືນນີ້ຂ້ອຍຊິຫຼັບສະບາຍ."
   },
   "annoyed": {
-   "instruct": "annoyed, irritated, sighing, natural conversational pace, subtle",
-   "ref": "โอ๊ย จริงๆ เรื่องนั้นอีกเหรอ เลิกพูดสักทีเถอะ"
+   "instruct": "annoyed, irritated, sighing",
+   "ref": "ບໍ່ເປັນຫຍັງ. ຂ້ອຍກໍຕື່ນເຊົ້າຄືກັນ."
   },
   "sad": {
-   "instruct": "sad, quiet, voice slightly trembling, natural conversational pace, subtle",
-   "ref": "ก็แค่เหนื่อยนิดหน่อย ไม่เป็นไร ไม่ต้องห่วงนะ"
+   "instruct": "sad, quiet, voice slightly trembling",
+   "ref": "ໂອ້ ນິທານພື້ນເມືອງ. ໃຊ້ເວລາດົນປານໃດ?"
   },
   "worried": {
-   "instruct": "worried and anxious, hesitant, natural conversational pace, subtle",
-   "ref": "เป็นอะไรไหม ไม่สบายหรือเปล่า"
+   "instruct": "worried and anxious, hesitant",
+   "ref": "ຮ່າໆ ຂ້ອຍຄິດວ່າຄືນນີ້ຂ້ອຍຊິຫຼັບສະບາຍ."
   },
   "flustered": {
-   "instruct": "flustered and embarrassed, stammering, unsure, natural conversational pace, subtle",
-   "ref": "เอ่อ คือ เดี๋ยวนะ ไม่รู้จะพูดยังไงดี"
+   "instruct": "flustered and embarrassed, stammering, unsure",
+   "ref": "ບໍ່ເປັນຫຍັງ. ຂ້ອຍກໍຕື່ນເຊົ້າຄືກັນ."
   },
   "shy": {
-   "instruct": "shy, soft, slightly trailing off, natural conversational pace, subtle",
-   "ref": "อ่า คือ เราก็ชอบเหมือนกัน งั้นไปด้วยกันนะ"
+   "instruct": "shy, soft, slightly trailing off",
+   "ref": "...ຂ້ອຍບໍ່ໄດ້ຄິດຮອດຈຸດນັ້ນ. ຂໍໂທດເດີ້."
   },
   "gentle": {
-   "instruct": "gentle, warm and tender, quiet, natural conversational pace, subtle",
-   "ref": "ไม่เป็นไรนะ ค่อยๆ ทำก็ได้ เราอยู่ตรงนี้"
+   "instruct": "gentle, warm and tender, quiet",
+   "ref": "ຮ່າໆ ຂ້ອຍຄິດວ່າຄືນນີ້ຂ້ອຍຊິຫຼັບສະບາຍ."
   }
  },
  "fill": {
   "{name}": {
    "m": {
-    "text": "อเล็กซ์",
+    "text": "ອາເລັກ",
     "rd": "알렉스",
     "ko": "알렉스"
    },
    "f": {
-    "text": "เอ็มม่า",
-    "rd": "에마",
-    "ko": "에마"
+    "text": "ສະເຕລລາ",
+    "rd": "스텔라",
+    "ko": "스텔라"
    }
   },
   "{country}": {
-   "text": "แคนาดา",
-   "rd": "캐나다",
+   "text": "ການາດາ",
+   "rd": "까나다",
    "ko": "캐나다"
   },
   "{city}": {
-   "text": "โทรอนโต",
-   "rd": "토론토",
+   "text": "ໂຕລອນໂຕ",
+   "rd": "또론또",
    "ko": "토론토"
   },
   "{lang}": {
-   "text": "ภาษาอังกฤษ",
-   "rd": "파싸 앙끄릿",
+   "text": "ພາສາອັງກິດ",
+   "rd": "파싸 앙낏",
    "ko": "영어"
   }
  }
