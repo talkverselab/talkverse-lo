@@ -116,7 +116,11 @@ class ThaiUniverseApp extends StatelessWidget {
             final mq = MediaQuery.of(context);
             return MediaQuery(
               data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2)),
-              child: Builder(builder: (c) => avoidDisplayFeatures(c, DevNoteOverlay(child: child ?? const SizedBox.shrink()), bg: AppColors.cream)), // 듀오 옆 상태 표시줄·경첩 비키기(core/platform.dart)
+              // 아랍어·페르시아어 화면은 오른쪽에서 왼쪽으로(12-13) — 대화상자·메뉴도 이 아래라 함께 바뀐다
+              child: Directionality(
+                textDirection: UiLang.isRtl(lang) ? TextDirection.rtl : TextDirection.ltr,
+                child: Builder(builder: (c) => avoidDisplayFeatures(c, DevNoteOverlay(child: child ?? const SizedBox.shrink()), bg: AppColors.cream)), // 듀오 옆 상태 표시줄·경첩 비키기(core/platform.dart)
+              ),
             );
           },
           home: _FirstLang(child: syncFirst && !SyncScreen.passed ? const SyncScreen(next: MainScreen()) : const MainScreen()), // 언어를 바꿔 다시 그릴 때 내려받기 화면을 또 띄우지 않음(th 와 같게)
