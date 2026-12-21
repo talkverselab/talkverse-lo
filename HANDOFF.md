@@ -2,6 +2,11 @@
 
 _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근데 소수언어 수준으로 만들어」 → 태국어앱 `talkverse-th` f70ca16 을 그대로 복제._
 
+## 필수 회화 10편 밑글 (12-21, uk 전달·사용자 지시)
+- `data/newconv/draft/tv.txt` — Fable 작성 tv_01~10(숫자·시간·요일·돈·큰 숫자 + 세는 말·호칭·성조·시제·묻고 답하기), 편마다 `?|주제|고른 까닭`. 한 장 보기 생성 `python3 tools/tv/make_page.py docs/tv_essential.html`, 아티팩트 「라오어 필수 회화」 https://claude.ai/artifact/ALQuSY5mU5kAhVF9KfT2Mt
+- **검수 못 함**: M4 제미나이 크롬 프로필(`~/chrome-gemini-lo`)이 없어짐 — 사용자가 다시 로그인해야 함. 검수 때 볼 곳: tv_08 성조 풀이 · tv_06 과자 ອັນ · tv_02 ກົດກະດິ່ງ · tv_04/05 값 읽는 방식 두 가지.
+- 서버 올림·태그 읽는 앱 코드·빌드·번역·음성·그림은 사용자 지시 전까지 안 함.
+
 ## 지금 상태 (12-13, 외부 앱 리뷰 수정 · 빌드 7)
 - 빌드 7(0.1.0+7) Zealot https://apps.talkverse.uk/hAfK1/1370 · PC 백업 lo-0.1.0-7.apk·lo-latest.apk. 커밋 1e8a8ba(리뷰 수정) + Gradle 커밋.
 - **안드로이드 빌드 도구**: Flutter 3.50.1 이 Gradle 9.3.1·AGP 9.1.1 이상을 요구 → 올림(Kotlin 2.4.0, `kotlin-android`·kotlinOptions 뺌, ja 와 같은 꼴). 릴리스 키(key.properties)가 없어 아직 debug 키로 서명(키는 새로 만들지 않음 — 스토어 키는 사용자 결정).
