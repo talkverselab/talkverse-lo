@@ -127,3 +127,4 @@ _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근
 - pubspec 버전을 0.1.0+5 로 올림(찍기 화면 번호가 실제 빌드와 같게). 다음 빌드는 pubspec 과 --build-number 를 함께 올린다.
 - 빌드 5 Zealot https://apps.talkverse.uk/hAfK1/1310. **PC 백업 못 함**(scp 끊김, PC 옮기는 중) → PC 돌아오면 다시 빌드해 lo-0.1.0-5.apk·lo-latest.apk.
 - 작은 것(공용 문구, uk 에 알림): 「Renews automatically every 1 months」 단수, 커리큘럼 머리 「separate from grammar levels」(lo 는 문법 메뉴 없음).
+- 12-25 04:37 문법 세션(2060 VoxCPM2, 사용자 「모두 진행해」 12-21): 앱 회화 전편 첫 음성 — 음성 도구 새로(tools/tts, cfg.py), whisper 가 라오어를 못 읽어 QA 는 Meta MMS(mms_asr.py, ~/.venvs/mms), 감정 칸 없어 문장부호로 어림 — 150/150편 서버에 올림(후처리 2단계), 마지막 QA 나쁨 114조각(가장 나은 판 씀). 작업 폴더 ~/tts_work/lo/run_1221

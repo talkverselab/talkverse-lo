@@ -15,7 +15,15 @@ log = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True)
 
 def sh(*a, check=True, **k):
     # PC PowerShell 오류문은 한국어 코드페이지(cp949)라 utf-8 로 못 읽으면 실행이 죽는다(pt 11-23, tr 과 같게) — 못 읽는 글자는 바꿔 넣는다
-    return subprocess.run(a, check=check, capture_output=True, text=True, encoding='utf-8', errors='replace', **k)
+    # PC 연결이 끊기면(ssh·scp 255) 2분마다 최대 60번 다시 한다 — 12-22 km·lo 가 연결 한 번 끊긴 것으로 멈췄다. 보내는 명령은 두 번 해도 되는 것뿐이다
+    for n in range(60):
+        r = subprocess.run(a, capture_output=True, text=True, encoding='utf-8', errors='replace', **k)
+        if r.returncode != 255 or a[0] not in ('ssh', 'scp'):
+            break
+        log('PC 연결 끊김, 다시', n + 1, a[0]); time.sleep(120)
+    if check:
+        r.check_returncode()
+    return r
 
 
 def pc_run(kind='moss'):
@@ -51,7 +59,12 @@ def pc_run(kind='moss'):
 
 def fetch(path):
     os.makedirs(os.path.dirname(f'{work}/wav/{path}'), exist_ok=True)
-    sh('scp', '-q', '-r', f'{PC}:D:/tts_test/job/out/{C.LC}/{path}', os.path.dirname(f'{work}/wav/{path}') + '/', check=False)
+    # 받다가 끊기면 다시 받는다(12-23 lo: 끊긴 채 넘어가 빠진 조각이 「나쁨」으로 잡히고 편이 실패했다). 폴더가 PC 에 없으면(재생성 없음) 그냥 넘어간다
+    for n in range(20):
+        r = sh('scp', '-q', '-r', f'{PC}:D:/tts_test/job/out/{C.LC}/{path}', os.path.dirname(f'{work}/wav/{path}') + '/', check=False)
+        if r.returncode == 0 or 'No such file' in r.stderr or 'not found' in r.stderr.lower():
+            return
+        log('받기 실패, 다시', path, n + 1, r.stderr.strip()[-120:]); time.sleep(30)
 
 
 done = set(open(f'{work}/done.txt').read().split()) if os.path.exists(f'{work}/done.txt') else set()
