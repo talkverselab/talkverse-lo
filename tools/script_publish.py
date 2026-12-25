@@ -29,8 +29,8 @@ BASE = DATA / 'script_rev.json'
 BUCKET = 'talkverse-art'
 PREFIX = 'script/lo'  # 라오어 자리. 
 LAO_READY = True  # 12-08 라오어 회화 150편이 들어감(사용자 서버 수정 허용)
-# 태국어 문법·L0 문장·말하기 시험 — 앱에서는 지웠다(2026-12-25). 서버 파일과 목록은 다음 일괄 빌드 뒤 uk 가 뺀다. 그때까지 목록에 그대로 둔다.
-KEEP = ('grammar/lessons.json', 'grammar/sense_course.json', 'grammar/sfp.json', 'opi/practice_th.json', 'sentences/th_l0_sentences.json')
+# 앱에서는 지웠지만 서버 목록에 그대로 둘 파일. 태국어 문법·L0 문장·말하기 시험 5개는 서버 파일이 없어져(404) 목록에서도 뺐다(uk 12-25).
+KEEP = ()
 AI_NAME = re.compile(r'claude|grok|gemini|chatgpt|openai', re.I)
 
 
@@ -77,7 +77,7 @@ def main():
         return
     base = json.loads(BASE.read_text(encoding='utf-8'))
     old = base['files']
-    only = next((x[7:] for x in sys.argv if x.startswith('--only=')), '')
+    only = tuple(q for x in sys.argv if x.startswith('--only=') for q in x[7:].split(',') if q)  # 쉼표로 여럿
     if only:
         now = {**{p: h for p, h in old.items() if not p.startswith(only)}, **{p: h for p, h in now.items() if p.startswith(only)}}
     hold = {l.strip() for l in (ROOT / 'data/newconv/hold_rerecord.txt').read_text(encoding='utf-8').split('\n') if l and l[0] != '#'}

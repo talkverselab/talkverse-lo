@@ -160,9 +160,6 @@
 "dialogues/R3/work/l3_wk_14.json": "66e37df4682e",
 "dialogues/R3/work/l3_wk_15.json": "4bed07ec7ad9",
 "dialogues/R3/work/l3_wk_16.json": "666656827fb0",
-"grammar/lessons.json": "ca72ba5a96f9",
-"grammar/sense_course.json": "065b20951e69",
-"grammar/sfp.json": "f054bb293c83",
 "i18n/de.json": "86e1c9b8dc4e",
 "i18n/en.json": "636fee3f6bb3",
 "i18n/es.json": "1a8e6daf16d8",
@@ -182,9 +179,7 @@
 "i18n/pt.json": "4ac051dd0d78",
 "i18n/uz.json": "157706f94f74",
 "i18n/vi.json": "3fbb8d468b00",
-"i18n/zh-Hant.json": "24281b9796d6",
-"opi/practice_th.json": "a8446a2328f3",
-"sentences/th_l0_sentences.json": "8bcfb2dec7ed"
+"i18n/zh-Hant.json": "24281b9796d6"
 },
-"rev": 33
+"rev": 34
 }
