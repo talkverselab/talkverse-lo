@@ -1,3 +1,9 @@
+## ▶ 지금 (2026-12-25 저녁, world 계정)
+1. **빌드 8 이 줄에 서 있음**(build_turn.sh, 명령 `~/talkverse/READY/lo_resume_20261225/build8.sh`) → 끝나면 `~/bin/zealot-upload build/app/outputs/flutter-apk/app-release.apk "라오어유니버스" -c "…"` → `flutter clean` → `~/talkverse/BUILD_DONE.tsv` → uk 에 번호·커밋·주소 한 줄. 끊겼으면 다시 줄 서기. PC 백업은 PC 재개 뒤. 아이폰은 uk 가 알린 뒤.
+2. **서버 rev 33 올림**: 음성과 상관없는 12편 + 번역 묶음 20개(새 문구 197개, 중국어 번체 회화 문장부호는 전각으로). 올린 뒤 다시 받아 대조 일치. 올리기 전 사본 = `~/talkverse/READY/lo_resume_20261225/srv32`.
+3. **다시 녹음 대기 46편 89줄** = `~/talkverse/READY/rerecord/lo.tsv`, 막아 둔 목록 `data/newconv/hold_rerecord.txt`(새 녹음이 올라가면 줄을 지우고 script_publish). 사용자 결정: l3_lv_02·l3_lv_13 은 다시 녹음할 때까지 앱에도 옛 대사(to_app.py KEEP_OLD, data/newconv/old/) — 녹음 뒤 KEEP_OLD 를 비우고 다시 돌리기.
+4. 대사를 고친 뒤 새 한국어만 옮기기 = `tools/i18n/tr_missing.py <작업 폴더>`. claude 를 부르는 도구는 세션의 CLAUDE_CONFIG_DIR(없으면 ~/.claude-world)을 씀.
+
 # 라오어앱(lo) HANDOFF
 
 _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근데 소수언어 수준으로 만들어」 → 태국어앱 `talkverse-th` f70ca16 을 그대로 복제._

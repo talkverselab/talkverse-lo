@@ -24,7 +24,7 @@ def ask(code, part):
 {body}
 """
     r = subprocess.run([os.path.expanduser('~/.local/bin/claude'), '-p', '--model', MODEL, '--output-format', 'json'], input=p, cwd=work, capture_output=True, text=True,
-                       env={**os.environ, 'CLAUDE_CONFIG_DIR': os.path.expanduser('~/.claude-debug')})
+                       env={**os.environ, 'CLAUDE_CONFIG_DIR': os.environ.get('CLAUDE_CONFIG_DIR') or os.path.expanduser('~/.claude-world')})
     d = json.loads(r.stdout)
     assert d.get('modelUsage') and all(MODEL in m for m in d['modelUsage']), d.get('modelUsage')
     t = d['result']

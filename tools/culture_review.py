@@ -26,7 +26,7 @@ for k, b in body.items():
     f = W / f'r_{k}.json'
     if f.exists(): continue
     r = subprocess.run([os.path.expanduser('~/.local/bin/claude'), '-p', '--model', 'claude-opus-5-6', '--output-format', 'json'], input=HEAD + b, cwd=W, capture_output=True, text=True,
-                       env={**os.environ, 'CLAUDE_CONFIG_DIR': os.path.expanduser('~/.claude-debug')})
+                       env={**os.environ, 'CLAUDE_CONFIG_DIR': os.environ.get('CLAUDE_CONFIG_DIR') or os.path.expanduser('~/.claude-world')})
     try:
         d = json.loads(r.stdout); assert d.get('modelUsage') and all('opus-5-6' in m for m in d['modelUsage']), d.get('modelUsage')
         t = d['result']; j = json.loads(t[t.index('['):t.rindex(']') + 1]); f.write_text(json.dumps(j, ensure_ascii=False, indent=1), encoding='utf-8'); print(k, len(j), '건', flush=True)

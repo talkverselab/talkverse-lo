@@ -34,10 +34,11 @@ def prompt(cs): return f"""너는 라오어 학습 앱(12세 이용가)의 번�
 - 화면에서 라오어 문장 밑에 붙는 뜻풀이다. ⟵ 뒤의 라오어와 한국어 뜻에 맞게, 그 언어 사람이 실제로 말하는 자연스러운 말로 쓴다. 덧붙이거나 빼지 않는다.
 - 말투: 한국어가 반말이면 친한 사이 말투(du/tu/タメ口 등), 존댓말이면 정중한 말투.
 - A 는 배우는 사람이고 성별과 나라를 모른다. 「우리나라」는 한국이 아니라 「내 나라」로 옮긴다. 성별이 드러나지 않는 말을 고른다.
-- {{name}} 같은 자리표는 그대로 한 번씩 남긴다(붙은 한국어 조사는 옮기지 않는다). 이름 표기: {' / '.join(c + ' ' + ', '.join(f'{k}={v}' for k, v in names[c].items()) for c in cs)}.
+- {{name}} 같은 자리표는 그대로 한 번씩 남긴다(붙은 한국어 조사는 옮기지 않는다). 한국어 줄에 {{name}} 이 한 번 있으면 번역에도 꼭 한 번만 쓴다(두 번째는 대명사 없이 돌려 말한다). 한국어 줄에 없으면 쓰지 않는다. 이름 표기: {' / '.join(c + ' ' + ', '.join(f'{k}={v}' for k, v in names[c].items()) for c in cs)}.
 - 표현 뜻의 「…」 는 살린다. 마크루트 라임을 「kaffir」 로 쓰지 않는다. 한글·라오 글자를 남기지 않는다.
 {chr(10).join(ctx)}
 
+줄 앞의 「제목:」「장면:」「표현:」「쓰임:」「A:」 표시는 번역에 넣지 않는다.
 출력: JSON 한 개만: {{{', '.join(f'"{c}": {{"1": "…", …}}' for c in cs)}}} — 번호 1~{len(items)} 모두.
 """
 print(len(items), '문구 ·', len(codes), '언어', flush=True)
@@ -46,13 +47,13 @@ for i in range(0, len(codes), 2):
     cs = codes[i:i + 2]; out = W / f"{'_'.join(cs)}.json"
     for k in range(3):
         if not out.exists():
-            r = subprocess.run([os.path.expanduser('~/.local/bin/claude'), '-p', '--model', 'claude-opus-5-6', '--output-format', 'json'], input=prompt(cs), cwd=W / 'empty', capture_output=True, text=True, env={**os.environ, 'CLAUDE_CONFIG_DIR': os.path.expanduser('~/.claude-debug')})
+            r = subprocess.run([os.path.expanduser('~/.local/bin/claude'), '-p', '--model', 'claude-opus-5-6', '--output-format', 'json'], input=prompt(cs), cwd=W / 'empty', capture_output=True, text=True, env={**os.environ, 'CLAUDE_CONFIG_DIR': os.environ.get('CLAUDE_CONFIG_DIR') or os.path.expanduser('~/.claude-world')})
             d = json.loads(r.stdout); assert d.get('modelUsage') and all('opus-5-6' in m for m in d['modelUsage']), d
             t = d['result']; out.write_text(t[t.find('{'):t.rfind('}') + 1], encoding='utf-8')
         try: j = json.loads(out.read_text(encoding='utf-8'))
         except ValueError: j = {}
         bad = [(c, n, ko, v) for c in cs for n, ko in enumerate(items, 1) for v in [str(j.get(c, {}).get(str(n), '')).strip()]
-               if not v or re.search('[가-힣\u0e80-\u0eff]', PH.sub('', v)) or sorted(PH.findall(v)) != sorted(PH.findall(ko)) or 'kaffir' in v.lower()]
+               if not v or re.search('[가-힣\u0e80-\u0eff]', PH.sub('', v)) or sorted(PH.findall(v)) != sorted(PH.findall(ko)) or 'kaffir' in v.lower() or re.match(r'(場面|場景|タイトル|標題|Көрініс|Тақырып|Scene|Szene|Scène|Escena|Scena|Cena|Scène|Bối cảnh|Cảnh|Tiêu đề|Title|Titel|Título|Titolo|Sahna|Sarlavha|ฉาก|ชื่อเรื่อง|[ABC])\s*[:：]', v)]
         if not bad: break
         print('어긋남', cs, len(bad), bad[:4], flush=True); out.rename(out.with_suffix(f'.bad{k}'))
     else: sys.exit(f'세 번 어긋남 {cs}')

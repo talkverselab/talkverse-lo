@@ -31,7 +31,7 @@ prompt = f"""너는 라오어 학습 앱의 번역 담당이다. 도구를 쓰�
 """
 if '--show' in sys.argv: print(prompt[-6000:]); print(len(ex)); sys.exit()
 r = subprocess.run([os.path.expanduser('~/.local/bin/claude'), '-p', '--model', 'claude-opus-5-6', '--output-format', 'json'], input=prompt, cwd=sys.argv[1], capture_output=True, text=True,
-                   env={**os.environ, 'CLAUDE_CONFIG_DIR': os.path.expanduser('~/.claude-debug')})
+                   env={**os.environ, 'CLAUDE_CONFIG_DIR': os.environ.get('CLAUDE_CONFIG_DIR') or os.path.expanduser('~/.claude-world')})
 d = json.loads(r.stdout); assert d.get('modelUsage') and all('opus-5-6' in m for m in d['modelUsage']), d.get('modelUsage')
 t = d['result']; j = json.loads(t[t.index('{'):t.rindex('}') + 1]); bad = 0
 for c in codes:
