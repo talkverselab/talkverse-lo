@@ -620,7 +620,7 @@ void _showVowelDetail(BuildContext context, ThaiVowel v) {
           const SizedBox(height: 12),
           if (UiLang.isKo) _DetailRow(tr('독음'), v.ko),
           _DetailRow(tr('길이'), v.isLong ? tr('장모음 (길게)') : tr('단모음 (짧게)')),
-          _DetailRow(tr('예시'), '${v.example}  ·  ${tr(v.exampleKo)}'),
+          _DetailRow(tr('예시'), '${v.example}  ·  ${showText(v.exampleKo)}'),
         ],
       ),
     ),
