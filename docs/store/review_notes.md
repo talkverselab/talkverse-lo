@@ -1,7 +1,7 @@
 # 심사 메모 · 앱 개인정보 답 — 라오어유니버스 (2026-12-13 다시 씀)
 
 > 외부 리뷰(12-13): 태국어앱 문서를 그대로 두었던 것을 라오어앱 사실(상품 ID·열린 기능)에 맞춰 다시 씀. 앱 ID `com.talkverse.lo`.
-> 지금 열린 기능: 회화 150편(L1 40 · L2 30 · L3 80) · 토크버스 커리큘럼 1~3단계 · 라오 문자(자음 27·모음). 문장 말하기·시험 연습·낱말 메뉴는 아직 가려 두었다(마이크를 쓰는 화면 없음).
+> 지금 열린 기능: 회화 160편(필수 10 · L1 40 · L2 30 · L3 80) · 토크버스 커리큘럼 1~3단계 · 라오 문자(자음 27·모음). 문장 말하기·시험 연습·낱말 메뉴는 아직 가려 두었다(마이크를 쓰는 화면 없음).
 > 데모 계정 비밀번호는 Doppler `TALKVERSE_REVIEW_ACCOUNT` 에만 있다 — 이 문서에 적지 말 것.
 
 ## App Store Connect "심사 정보 → 메모"
@@ -12,7 +12,7 @@
 - 데모 계정(이메일 로그인): review@talkverse.uk / 비밀번호: <Doppler 에서 복사해 여기 입력>
 - 계정 삭제: 프로필 탭 → 계정 → 계정 삭제(확인 창, 스토어 구독은 따로 해지 안내) → 서버에서 개인정보가 삭제되고 모든 기기에서 로그아웃됩니다.
 [인앱 구입] 자동 갱신 구독 lang_lo_1m·lang_lo_3m·lang_lo_1y, 비소모성 lang_lo_life(서비스 운영 기간 동안), 종합 패키지 all_1y(구독)·all_life. 잠긴 회화 편 → [이용권 보기], 또는 프로필 탭 → 계정 → [이용권 보기] → 상품 선택 → [구매], [이전 구매 복원]. 결제 시트에 기간·자동 갱신·해지 방법·약관·개인정보처리방침과 닫기 단추가 있습니다. Sandbox 계정으로 시험할 수 있고, 로그인 없이도 구매·복원이 됩니다.
-[무료 범위] L1 회화 절반, L2·L3 회화 네다섯 편씩, 라오 문자 전부.
+[무료 범위] 필수 회화 10편 전부, L1 회화 절반, L2·L3 회화 네다섯 편씩, 라오 문자 전부.
 
 [Sign-in] Optional. Every learning feature works without an account; sign-in is only for restoring purchases and sharing the pass across devices.
 - Where: Profile tab → Account → Sign in (Apple, Google, NAVER, Kakao, or email sign-in for review/testing).
