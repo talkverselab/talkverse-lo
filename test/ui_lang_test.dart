@@ -39,13 +39,13 @@ void main() {
       final f = File('assets/data/i18n/$code.json');
       expect(f.existsSync(), isTrue, reason: code);
       final s = UiLang.parse(f.readAsStringSync());
+      expect(s.length, greaterThan(src.length * 0.98), reason: '$code 번역이 빠짐'); // 문구 수가 줄거나 늘어도 거의 다 옮겨져 있어야 한다
       for (final e in s.entries) {
         expect(src.contains(e.key), isTrue, reason: '$code ${e.key}');
         expect(phs(e.value), phs(e.key), reason: '$code ${e.key}');
         if (e.key != '언어 / Language') expect(han.hasMatch(e.value), isFalse, reason: '$code ${e.key}');
       }
     }
-    expect(UiLang.parse(File('assets/data/i18n/en.json').readAsStringSync()).length, greaterThan(900));
   });
 
   testWidgets('화면 언어 고르기 — 고르고 OK 를 누르면 저장되고 onDone 을 부른다', (t) async {

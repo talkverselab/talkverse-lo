@@ -13,22 +13,22 @@ void main() {
       'lessons': [
         {
           'items': [
-            {'form': 'ครับ', 'nameKo': '남자의 존댓말 끝', 'desc': ''},
-            {'form': 'ผม / ฉัน', 'nameKo': '나', 'desc': ''},
-            {'form': '…ใช่ไหม', 'nameKo': '~맞죠?', 'desc': ''}, // 틀은 그대로 못 찾으니 뺀다
+            {'form': 'ເດີ້', 'nameKo': '남자의 존댓말 끝', 'desc': ''},
+            {'form': 'ຂ້ອຍ / ຂ້າພະເຈົ້າ', 'nameKo': '나', 'desc': ''},
+            {'form': '…ແມ່ນບໍ', 'nameKo': '~맞죠?', 'desc': ''}, // 틀은 그대로 못 찾으니 뺀다
             {'form': '명사 + 숫자 + 분류사', 'nameKo': '세는 순서', 'desc': ''},
-            {'form': 'อยาก', 'nameKo': '~하고 싶다', 'desc': ''},
+            {'form': 'ຢາກ', 'nameKo': '~하고 싶다', 'desc': ''},
           ],
         },
       ],
     });
-    expect([for (final p in pts) p.words.first], ['ครับ', 'ผม', 'อยาก']);
-    final hits = EpisodeGrammarIntro.hitsOf([turn(1, 'ฉันหิว'), turn(2, 'ไปกินข้าวไหมครับ'), turn(3, 'ได้ครับ')], pts);
-    expect([for (final h in hits) '${h.point.words.first}:${h.count}:${h.turn.num}'], ['ครับ:2:2', 'ผม:1:1']);
+    expect([for (final p in pts) p.words.first], ['ເດີ້', 'ຂ້ອຍ', 'ຢາກ']);
+    final hits = EpisodeGrammarIntro.hitsOf([turn(1, 'ຂ້ອຍຫິວ'), turn(2, 'ໄປກິນເຂົ້າເດີ້'), turn(3, 'ໄດ້ເດີ້')], pts);
+    expect([for (final h in hits) '${h.point.words.first}:${h.count}:${h.turn.num}'], ['ເດີ້:2:2', 'ຂ້ອຍ:1:1']);
   });
 
-  test('L0 낱말은 새 단어에서 빠진다(내부 구간 R1 = 106위까지)', () {
-    expect([EpisodeWordIntro.isL0(1), EpisodeWordIntro.isL0(106), EpisodeWordIntro.isL0(107), EpisodeWordIntro.isL0(null)], [true, true, false, false]);
+  test('L0 낱말은 새 단어에서 빠진다(내부 구간 R1 = 306위까지)', () {
+    expect([EpisodeWordIntro.isL0(1), EpisodeWordIntro.isL0(306), EpisodeWordIntro.isL0(307), EpisodeWordIntro.isL0(null)], [true, true, false, false]);
   });
 
   test('편 잠금 — 무료 표시가 없고 이용권도 없으면 닫힘', () {

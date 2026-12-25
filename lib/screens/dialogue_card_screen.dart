@@ -163,7 +163,7 @@ class _CardText extends StatelessWidget {
                 Text('$name · ${t.num}', style: const TextStyle(fontSize: 11, color: AppColors.thongDeep)),
                 const SizedBox(height: 8),
                 LemmaText(turn: t, text: LearnerPrefs.fill(t.th), style: thStyle(fontSize: 25, fontWeight: FontWeight.w900, color: AppColors.kluayMaiDeep, height: 1.35)),
-                if (t.rd.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: KoReadingText(LearnerPrefs.fill(t.rd, ko: true), th: t.th, style: const TextStyle(fontSize: 13, color: AppColors.thongDeep))),
+                if (t.rd.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: KoReadingText(LearnerPrefs.fill(t.rd, ko: true), style: const TextStyle(fontSize: 13, color: AppColors.thongDeep))),
                 const SizedBox(height: 12),
                 const Divider(height: 2, color: AppColors.thong),
                 const SizedBox(height: 10),

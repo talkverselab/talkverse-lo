@@ -8,7 +8,7 @@ import '../widgets/thai_decor.dart';
 import '../services/cliff_service.dart';
 
 /// 앱 소개 — 이 앱의 뼈대인 **절벽구간**을 설명한다(사용자 지시 2026-11-07, 모든 언어앱 공통: 왼쪽 레일 맨 아래 「앱 소개」, 폰은 프로필 → 정보).
-/// 1. 단어 기준  2. 산출 방식  3. 앱에서 쓰는 곳. 태국어는 글자 하나로 세는 문자 기준이 없어 그 절은 뺐다.
+/// 1. 단어 기준  2. 산출 방식  3. 앱에서 쓰는 곳. 라오어는 글자 하나로 세는 문자 기준이 없어 그 절은 뺐다.
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
@@ -30,15 +30,15 @@ class AboutScreen extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.fromLTRB(16, 12, 16, 24 + bottomInset(context)),
         children: [
-          _Lead(text: trf('태국 드라마 대사에서 자주 나오는 말은 아주 적습니다. 처음 {0}개 단어가 대사의 {1}%를 차지하고, {2}개면 {3}%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 늘어납니다. 이 꺾이는 지점을 「절벽」이라 부르고, 앱의 단어와 회화를 이 구간으로 나눕니다.', [kWordCliffs[0], 60, kWordCliffs[1], 82])),
+          _Lead(text: trf('라오어 글에서 자주 나오는 말은 아주 적습니다. 처음 {0}개 단어가 전체의 {1}%를 차지하고, {2}개면 {3}%입니다. 그 뒤로는 단어를 아무리 더 외워도 아는 비율이 조금씩만 늘어납니다. 이 꺾이는 지점을 「절벽」이라 부르고, 앱의 단어와 회화를 이 구간으로 나눕니다.', [kWordCliffs[0], kWordCliffPct[0].round(), kWordCliffs[3], kWordCliffPct[3].round()])),
           const SizedBox(height: 18),
           _H(tr('1. 단어 기준')),
           const _CliffTable(),
           const SizedBox(height: 18),
           _H(tr('2. 산출 방식')),
-          _Para(tr('말뭉치 — 태국에서 제작한 드라마의 대사 50편(26만 토큰). 소리 설명·기호·숫자는 뺐습니다.')),
+          _Para(tr('말뭉치 — 라오어 웹 문장 약 25만 8천 줄(낱말 416만 개)과 강연 자막. 기호·숫자는 뺐습니다.')),
           _Para(tr('빈도 — 각 단어의 등장 횟수 ÷ 전체 등장 횟수. 가중치 없음.')),
-          _Para(tr('구간 — 빈도순으로 누적해 60%에 닿는 순위가 L0 의 끝. 남은 것의 55%까지가 L1, 그 뒤 남은 것의 30%·60%까지가 L2·L3, 70%까지가 L4 입니다. L4 밖은 학습 범위 밖입니다. 끊는 법은 Talkverse 전 언어 공통입니다.')),
+          _Para(tr('구간 — 빈도순으로 누적해 55%·60%·70%·80%에 닿는 순위가 L0·L1·L2·L3 의 끝이고, L4 는 1,500위까지입니다. L4 밖은 학습 범위 밖입니다.')),
           const SizedBox(height: 18),
           _H(tr('3. 앱에서 쓰는 곳')),
           _Para(tr('절벽 단어 — L0→L4 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.')),
@@ -100,7 +100,7 @@ class _CliffTable extends StatelessWidget {
     var prev = 0;
     for (var i = 0; i < 4; i++) {
       final end = kWordCliffs[i];
-      rows.add((kCliffNames[i], '${prev + 1}-$end', '${end - prev}$unit', '${_pct[i]}%'));
+      rows.add((kCliffNames[i], '${prev + 1}-$end', '${end - prev}$unit', '${_pct[i].round()}%'));
       prev = end;
     }
     rows.add((kCliffNames[4], '${prev + 1}-$kWordCap', '${kWordCap - prev}$unit', '$kWordCapPct%'));
@@ -148,7 +148,7 @@ class _CliffTable extends StatelessWidget {
             ),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 6, 12, 12),
-            child: Text(trf('띄어쓰기가 없는 태국어를 낱말로 나눠 셉니다. L4 는 {0}위에서 끊습니다(누적 {1}%).', [kWordCap, kWordCapPct]),
+            child: Text(trf('띄어쓰기가 없는 라오어를 낱말로 나눠 셉니다. L4 는 {0}위에서 끊습니다(누적 {1}%).', [kWordCap, kWordCapPct]),
                 style: const TextStyle(color: AppColors.khramLight, fontSize: 11, height: 1.5)),
           ),
         ],

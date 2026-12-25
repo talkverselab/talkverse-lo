@@ -1,10 +1,10 @@
-/// 태국어 자음 한 글자.
+/// 라오어 자음 한 글자.
 ///
-/// 태국어 자음은 고(สูง)/중(กลาง)/저(ต่ำ) 3분류로 나뉘며, 이 분류가
+/// 라오어 자음은 고/중/저 3분류로 나뉘며, 이 분류가
 /// 음절의 성조를 결정하는 핵심 요소다. (성조 화면에서 함께 다룬다.)
 class ThaiConsonant {
-  final String char; // 글자 (예: ก)
-  final String acrophonic; // 두문자 이름 (예: ก ไก่)
+  final String char; // 글자 (예: ກ)
+  final String acrophonic; // 두문자 이름 (예: ກ ໄກ່)
   final String roman; // 로마자 이름 (예: ko kai)
   final String meaning; // 두문자 단어 뜻 (예: 닭)
   final String initial; // 초성 음가 (예: ㄲ k)
@@ -42,13 +42,13 @@ class ThaiConsonant {
       );
 }
 
-/// 태국어 모음 한 글자.
+/// 라오어 모음 한 글자.
 class ThaiVowel {
-  final String form; // 표기형 (– 는 자음 자리). 예: –ะ
+  final String form; // 표기형 (– 는 자음 자리). 예: –ະ
   final String roman; // 로마자 (예: a)
   final String ko; // 한국어 근사음
   final String length; // 'short' | 'long'
-  final String example; // 예시 단어 (태국어)
+  final String example; // 예시 단어 (라오어)
   final String exampleKo; // 예시 뜻
   final String audio;
 

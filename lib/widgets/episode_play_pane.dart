@@ -30,7 +30,7 @@ const List<BoxShadow> kCutShadow = [BoxShadow(color: Color(0x1A5A3E28), blurRadi
 /// 「모든 문장 듣기」 재생 패널 — Grok UXUI 시안 02 「만화책 읽기형」(일본어앱에서 이식, 2026-11-03).
 ///
 /// 장면 컷이 주인공. 아이패드(가로 720 이상): 왼쪽 = 대화 스크립트 목록, 오른쪽 = 큰 장면 컷(말풍선) + 현재 문장 캡션.
-/// 폰: 장면 컷이 위, 스크립트가 아래. 하단 고정 컨트롤 = ▶ 재생 · 진행 슬라이더 · 속도 · 자막 단계(ไทย/독음/한국어).
+/// 폰: 장면 컷이 위, 스크립트가 아래. 하단 고정 컨트롤 = ▶ 재생 · 진행 슬라이더 · 속도 · 자막 단계(라오/독음/한국어).
 /// 그림: uk 장면 컷(`/art/th/scene`) → 턴 `art` → 핵심 단어 그림 → 장면 카드.
 /// `autoPlay: false` 면 편 화면(읽기 모드)으로도 쓴다 — 같은 레이아웃에서 ▶ 를 누르면 순차 재생.
 class EpisodePlayPane extends StatefulWidget {
@@ -139,7 +139,7 @@ class _EpisodePlayPaneState extends State<EpisodePlayPane> {
   /// TTS 용 본문: 괄호 지시·{name} 자리·555(웃음) 제거.
   static String _ttsText(DialogueTurn t) {
     var s = LearnerPrefs.fill(t.th).replaceAll(RegExp(r'[（(][^)）]*[)）]'), '');
-    s = s.replaceAll(RegExp(r'5{3,}'), 'ฮ่าๆ').replaceAll(RegExp(r'[…~]+'), ' ').trim();
+    s = s.replaceAll(RegExp(r'5{3,}'), 'ຮ່າໆ').replaceAll(RegExp(r'[…~]+'), ' ').trim();
     return s;
   }
 
@@ -307,7 +307,7 @@ class _Script extends StatelessWidget {
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         LemmaText(turn: t, text: LearnerPrefs.fill(t.th), style: thStyle(fontSize: on ? 17 : 15.5)),
-                        if (showRd && t.rd.isNotEmpty) KoReadingText(LearnerPrefs.fill(t.rd, ko: true), th: t.th, style: const TextStyle(fontSize: 11.5, color: AppColors.thongDeep)),
+                        if (showRd && t.rd.isNotEmpty) KoReadingText(LearnerPrefs.fill(t.rd, ko: true), style: const TextStyle(fontSize: 11.5, color: AppColors.thongDeep)),
                         if (showKo) Text(LearnerPrefs.fill(t.ko, ko: true), style: const TextStyle(fontSize: 12.5, color: AppColors.khramLight, height: 1.35)),
                         if (on && t.note.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text('💡 ${showNote(t.note)}', style: const TextStyle(fontSize: 11, color: AppColors.kluayMaiDeep, height: 1.35))),
                       ]),
@@ -397,7 +397,7 @@ class _Caption extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               LemmaText(turn: turn, text: LearnerPrefs.fill(turn.th), style: thStyle(fontSize: wide ? 21 : 18)),
-              if (showRd && turn.rd.isNotEmpty) KoReadingText(LearnerPrefs.fill(turn.rd, ko: true), th: turn.th, style: const TextStyle(fontSize: 12.5, color: AppColors.thongDeep)),
+              if (showRd && turn.rd.isNotEmpty) KoReadingText(LearnerPrefs.fill(turn.rd, ko: true), style: const TextStyle(fontSize: 12.5, color: AppColors.thongDeep)),
               if (showKo) Padding(padding: const EdgeInsets.only(top: 2), child: Text(LearnerPrefs.fill(turn.ko, ko: true), style: const TextStyle(fontSize: 13.5, color: AppColors.khramLight, height: 1.35))),
               if (turn.lemmas.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: LemmaChips(turn: turn, compact: !wide)),
             ]),

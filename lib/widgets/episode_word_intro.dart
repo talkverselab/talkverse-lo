@@ -210,7 +210,7 @@ class _WordCard extends StatelessWidget {
                 Text(w.th, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.khram, fontSize: 34, fontWeight: FontWeight.w800, height: 1.3)),
                 if (w.reading.isNotEmpty) ...[
                   const SizedBox(height: 6),
-                  KoReadingText(w.reading, th: w.th, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.kluayMai, fontSize: 16, fontWeight: FontWeight.w700)),
+                  KoReadingText(w.reading, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.kluayMai, fontSize: 16, fontWeight: FontWeight.w700)),
                 ],
                 const SizedBox(height: 12),
                 Text(w.ko, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.khramLight, fontSize: 18, fontWeight: FontWeight.w700, height: 1.35)),

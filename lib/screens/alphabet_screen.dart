@@ -446,18 +446,10 @@ class _ExampleWords extends StatelessWidget {
                           ),
                         ),
                       ),
-                      if (e.level > 0)
-                        Text(
-                          e.levelStars,
-                          style: const TextStyle(
-                            fontSize: 9,
-                            color: AppColors.thongDeep,
-                          ),
-                        ),
                       IconButton(
                         visualDensity: VisualDensity.compact,
                         icon: Icon(Icons.volume_up, size: 18, color: color),
-                        onPressed: () => TtsService.instance.speak(e.speakable),
+                        onPressed: () => TtsService.instance.speak(e.th),
                       ),
                     ],
                   ),

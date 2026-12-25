@@ -59,12 +59,6 @@ class AppColors {
   static const Color classMid = Color(0xFF0FA98E); // 중자음 — 에메랄드
   static const Color classLow = Color(0xFFF7900E); // 저자음 — 오렌지
 
-  // 5성조 컬러 (시각 학습용)
-  static const Color toneMid = Color(0xFF8E8579); // 평성 สามัญ — 회색
-  static const Color toneLow = Color(0xFF1E88E5); // 저성 เอก — 파랑
-  static const Color toneFalling = Color(0xFFE53935); // 하성 โท — 빨강
-  static const Color toneHigh = Color(0xFFFB8C00); // 고성 ตรี — 주황
-  static const Color toneRising = Color(0xFF43A047); // 상성 จัตวา — 초록
 
   // brand alias
   static const Color brand = kluayMai;
@@ -209,24 +203,6 @@ class AppTheme {
       ),
       fontFamilyFallback: fontFallback,
     );
-  }
-}
-
-/// 5성조 컬러 (tone id: mid/low/falling/high/rising)
-Color toneColor(String? toneId) {
-  switch (toneId) {
-    case 'mid':
-      return AppColors.toneMid;
-    case 'low':
-      return AppColors.toneLow;
-    case 'falling':
-      return AppColors.toneFalling;
-    case 'high':
-      return AppColors.toneHigh;
-    case 'rising':
-      return AppColors.toneRising;
-    default:
-      return AppColors.khramLight;
   }
 }
 

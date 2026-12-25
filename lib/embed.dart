@@ -48,7 +48,6 @@ Future<void> embedInit({bool standalone = false}) async {
   await KoReadingPrefs.load();
   await AppLangPrefs.load();
   await LearnerPrefs.load();
-  await ThaiFontPrefs.load();
   await ContentStore.instance.init();
   CliffService.instance.ensureLoaded(); // 절벽구간 배지 — 기다리지 않음
   await DevNotes.instance.load();
@@ -99,10 +98,7 @@ class ThaiUniverseApp extends StatelessWidget {
     // 표시 언어가 바뀌면 key 가 바뀌어 앱 전체가 새로 그려진다 (홈으로 돌아감).
     return ValueListenableBuilder<String>(
       valueListenable: UiLang.notifier,
-      builder: (context, lang, _) => ValueListenableBuilder<String>(
-        // 태국어 글꼴이 바뀌면 테마만 바뀐다(화면 위치는 그대로)
-        valueListenable: ThaiFontPrefs.id,
-        builder: (context, _, _) => MaterialApp(
+      builder: (context, lang, _) => MaterialApp(
           key: ValueKey(lang),
           title: tr('라오어유니버스'),
           debugShowCheckedModeBanner: false,
@@ -121,7 +117,6 @@ class ThaiUniverseApp extends StatelessWidget {
           },
           home: _FirstLang(child: syncFirst && !SyncScreen.passed ? const SyncScreen(next: MainScreen()) : const MainScreen()), // 언어를 바꿔 다시 그릴 때 내려받기 화면을 또 띄우지 않음(th 와 같게)
         ),
-      ),
     );
   }
 }

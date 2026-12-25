@@ -38,7 +38,7 @@ class EpisodeGrammarIntro extends StatefulWidget {
 
   static const max = 5;
   static List<GrammarPoint>? _points;
-  static final _thai = RegExp(r'[฀-๿]+');
+  static final _lao = RegExp(r'[\u0E80-\u0EFF]+'); // 라오 글자
 
   static Future<List<GrammarPoint>> points() async {
     if (_points != null) return _points!;
@@ -56,7 +56,7 @@ class EpisodeGrammarIntro extends StatefulWidget {
         final form = it['form'] as String? ?? '';
         // 「…」로 끊긴 틀·여러 낱말 나열은 그대로 찾을 수 없다 — 「A / B」 꼴의 낱말 하나짜리만 쓴다
         if (form.contains('…') || form.contains('+')) continue;
-        final words = [for (final p in form.split('/')) p.trim()].where((w) => _thai.stringMatch(w) == w && w.length >= 2).toList();
+        final words = [for (final p in form.split('/')) p.trim()].where((w) => _lao.stringMatch(w) == w && w.length >= 2).toList();
         if (words.isEmpty || !seen.add(words.first)) continue;
         out.add(GrammarPoint(form, it['nameKo'] as String? ?? '', it['desc'] as String? ?? '', words));
       }
@@ -158,7 +158,7 @@ class _EpisodeGrammarIntroState extends State<EpisodeGrammarIntro> {
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(h.turn.th, style: const TextStyle(color: AppColors.khram, fontSize: 16, fontWeight: FontWeight.w700, height: 1.4)),
-                        if (h.turn.rd.isNotEmpty) KoReadingText(h.turn.rd, th: h.turn.th, style: const TextStyle(color: AppColors.thongDeep, fontSize: 12)),
+                        if (h.turn.rd.isNotEmpty) KoReadingText(h.turn.rd, style: const TextStyle(color: AppColors.thongDeep, fontSize: 12)),
                         Text(h.turn.ko, style: const TextStyle(color: AppColors.khramLight, fontSize: 12.5)),
                       ]),
                     ),

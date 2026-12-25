@@ -6,39 +6,16 @@ import '../core/pane.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
 import '../services/learner_prefs.dart';
-import '../main.dart';
 import '../widgets/thai_decor.dart';
-import '../widgets/today_mission.dart';
 import 'about_screen.dart';
 import 'alphabet_screen.dart';
-import 'chunk_search_screen.dart';
 import 'conversation_screen.dart';
-import 'course_screen.dart';
 import 'curriculum_screen.dart';
 import 'custom_script_screen.dart';
-import 'english_manual_screen.dart';
-import 'extra_edu_words_screen.dart';
-import 'episode_screen.dart';
-import 'flashcard_screen.dart';
-import 'grammar_hub_screen.dart';
-import 'keyboard_practice_screen.dart';
-import 'loanword_screen.dart';
-import 'sense_course_screen.dart';
 import 'profile_screen.dart';
 import 'progress_screen.dart';
-import 'quick_phrases_screen.dart';
-import 'script_quiz_screen.dart';
-import 'opi_screen.dart';
-import 'speaking_practice_screen.dart';
-import 'thai_roots_screen.dart';
-import 'thai_sound_chart_screen.dart';
-import 'l0_course_screen.dart';
-import 'tone_drill_screen.dart';
-import 'tones_screen.dart';
-import 'vocab_hub_screen.dart';
 import 'word_freq_screen.dart';
 import '../core/l10n.dart';
-import '../core/embed_env.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -52,7 +29,6 @@ class _MainScreenState extends State<MainScreen> {
 
   static final List<Widget> _screens = [
     HomeScreen(),
-    if (kLoStory) LearnScreen(),
     ProgressScreen(),
     ProfileScreen(),
   ];
@@ -62,11 +38,6 @@ class _MainScreenState extends State<MainScreen> {
         icon: Icon(Icons.home_outlined),
         selectedIcon: Icon(Icons.home),
         label: tr('홈')),
-    if (kLoStory)
-      NavigationDestination(
-          icon: Icon(Icons.menu_book_outlined),
-          selectedIcon: Icon(Icons.menu_book),
-          label: tr('학습')),
     NavigationDestination(
         icon: Icon(Icons.bar_chart_outlined),
         selectedIcon: Icon(Icons.bar_chart),
@@ -167,7 +138,8 @@ class _MainScreenState extends State<MainScreen> {
   }
 }
 
-/// 오른쪽 칸 첫 화면 — 오늘의 장면(점토 톤 그림, Grok UXUI 시안 02). 메뉴를 고르면 이 자리에 열린다.
+/// 오른쪽 칸 첫 화면(넓은 화면). 메뉴를 고르면 이 자리에 열린다.
+/// 태국어앱에서 온 장면 그림(태국 탑·옷)은 뺐다(2026-12-25) — 라오스 그림이 생기면 이 자리에.
 class _PaneEmpty extends StatelessWidget {
   const _PaneEmpty();
 
@@ -177,20 +149,13 @@ class _PaneEmpty extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                child: Center(
-                  child: AspectRatio(
-                    aspectRatio: 470 / 645, // 그림 비율 그대로(잘리지 않게)
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(24),
-                      child: Image.asset(assetPath('assets/images/scene_home.jpg'), fit: BoxFit.cover),
-                    ),
-                  ),
-                ),
-              ),
+              const Center(child: GoldEmblem(text: 'ລາວ', size: 96)),
               const SizedBox(height: 14),
               Text(tr('왼쪽에서 메뉴를 고르면 여기에 열려요'),
+                  textAlign: TextAlign.center,
                   style: const TextStyle(fontSize: 13, color: AppColors.thongDeep)),
             ],
           ),
@@ -268,11 +233,6 @@ class HomeScreen extends StatelessWidget {
                 // 토크버스 커리큘럼(전 언어 공통, 2026-11-22 사용자 지시) — 오늘 분량 카드
                 const CurriculumHomeCard(),
                 const SizedBox(height: 12),
-                if (kLoStory) ...[
-                  const _TodayMission(),
-                  const SizedBox(height: 12),
-                  const _TodayTasks(),
-                ],
                 const SizedBox(height: 22),
                 Row(
                   children: [
@@ -332,130 +292,15 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-/// 홈 '오늘의 학습' — 첫 미완료 에피소드와 실제 진행도 연결.
-class _TodayMission extends StatefulWidget {
-  const _TodayMission();
-
-  @override
-  State<_TodayMission> createState() => _TodayMissionState();
-}
-
-class _TodayMissionState extends State<_TodayMission> {
-  EpisodeMeta? _meta;
-  int _learned = 0;
-  int _total = 12;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    await EpisodeCatalog.instance.ensureLoaded();
-    final all = EpisodeCatalog.instance.all;
-    if (all.isEmpty) return;
-    final turns = await appDb.select(appDb.turns).get();
-    final progress = await appDb.select(appDb.userProgress).get();
-    final learnedIds =
-        progress.where((p) => p.learned).map((p) => p.turnId).toSet();
-    for (final meta in all) {
-      final epTurns = turns
-          .where((t) => t.level == meta.level && t.episodeId == meta.id)
-          .toList();
-      final total = epTurns.length;
-      final learned = epTurns.where((t) => learnedIds.contains(t.id)).length;
-      if (total == 0 || learned < total || meta == all.last) {
-        if (mounted) {
-          setState(() {
-            _meta = meta;
-            _learned = learned;
-            _total = total == 0 ? 12 : total;
-          });
-        }
-        return;
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final meta = _meta;
-    if (meta == null) return const SizedBox(height: 120);
-    return TodayMissionCard(
-      level: EpisodeCatalog.shortName(meta.level),
-      lessonTitle: '${EpisodeCatalog.shortName(meta.level)} · ${meta.title}',
-      lessonSubtitle: trf('{0} & 태국 친구 스토리 {1}', [LearnerPrefs.name.value.isEmpty ? tr('나') : LearnerPrefs.name.value, meta.emoji]),
-      cta: tr('학습 시작하기'),
-      progress: _learned,
-      total: _total,
-      onTap: () async {
-        await openFull(context, (_) => EpisodeScreen(meta: meta));
-        _load();
-      },
-    );
-  }
-}
-
-/// 오늘 할 일 3장 — 이어하기 · 바로 문장 · 복습 (Grok UXUI 시안 02).
-class _TodayTasks extends StatelessWidget {
-  const _TodayTasks();
-
-  @override
-  Widget build(BuildContext context) {
-    final items = <(IconData, Color, String, String, WidgetBuilder, bool)>[
-      (Icons.menu_book_rounded, AppColors.kluayMai, tr('이어하기'), tr('회화'), (_) => const ConversationScreen(), false),
-      (Icons.chat_bubble_rounded, AppColors.sunset, tr('바로 문장'), tr('자주 쓰는 말'), (_) => const QuickPhrasesScreen(), false),
-      (Icons.sync_rounded, AppColors.morakot, tr('복습'), tr('최근 학습'), (_) => const FlashcardScreen(), true),
-    ];
-    return Row(
-      children: [
-        for (var i = 0; i < items.length; i++) ...[
-          if (i > 0) const SizedBox(width: 10),
-          Expanded(
-            child: InkWell(
-              borderRadius: BorderRadius.circular(16),
-              onTap: () => items[i].$6 ? openFull(context, items[i].$5) : openPane(context, items[i].$5),
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(8, 14, 8, 12),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.thong),
-                  boxShadow: const [BoxShadow(color: Color(0x1A5A3E28), blurRadius: 5, offset: Offset(0, 2), spreadRadius: -1)],
-                ),
-                child: Column(children: [
-                  CircleAvatar(radius: 22, backgroundColor: items[i].$2, child: Icon(items[i].$1, color: Colors.white, size: 22)),
-                  const SizedBox(height: 8),
-                  Text(items[i].$3, maxLines: 1, overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.khram)),
-                  Text(items[i].$4, maxLines: 1, overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 11, color: AppColors.khramLight)),
-                ]),
-              ),
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-/// 퀵메뉴 — 자주 쓰는 코너 바로가기 (바로 문장이 첫 자리).
+/// 퀵메뉴 — 자주 쓰는 코너 바로가기.
 class _QuickMenuRow extends StatelessWidget {
   const _QuickMenuRow();
 
   @override
   Widget build(BuildContext context) {
     final items = <(String, String, bool, WidgetBuilder)>[
-      if (kLoExtras) ('🎯', tr('내 코스'), true, (_) => const CourseScreen()),
-      if (kLoBasics) ('⚡', tr('바로 문장'), false, (_) => const QuickPhrasesScreen()),
-      if (kLoWords) ('📖', tr('단어장'), false, (_) => const VocabHubScreen()),
+      if (kLoWords) ('📖', tr('절벽 단어'), false, (_) => const WordFreqScreen()),
       ('💬', tr('회화'), false, (_) => const ConversationScreen()),
-      if (kLoSpeaking) ('🎙️', tr('문장 말하기'), false, (_) => const SpeakingPracticeScreen()),
-      if (kLoExtras) ('⌨️', tr('키보드연습'), false, (_) => const KeyboardPracticeScreen()),
-      if (kLoExtras) ('🔍', tr('청크 검색'), false, (_) => const ChunkSearchScreen()),
-      if (kLoStory) ('🎴', tr('복습'), false, (_) => const FlashcardScreen()),
     ];
     return SizedBox(
       height: 42,
@@ -497,45 +342,19 @@ class _QuickMenuRow extends StatelessWidget {
 class _MenuGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // 구역 순서: 기초 → 문법 → 회화 → 단어 → 복습 → 부록(맨 아래, 옛 「참고」) — 사용자 지시 2026-11-07, 모든 언어앱 공통.
+    // 구역 순서: 기초 → 회화 → 단어(모든 언어앱 공통 순서에서 라오어에 있는 것만).
     final sections = <(String, List<_MenuItem>)>[
-      if (!kLoBasics && kLoLetters) (tr('기초'), [
+      if (kLoLetters) (tr('기초'), [
         _MenuItem(label: tr('라오 문자'), sub: tr('자음 27 · 3분류 · 모음'), emblem: 'ກ', color: AppColors.badges[2], builder: (_) => const AlphabetScreen()),
-      ]),
-      if (kLoBasics) (tr('기초'), [
-        _MenuItem(label: tr('L0 자주 쓰는 문장'), sub: tr('하루 12문장 · 새 단어 · 플래시카드'), emblem: 'พูด', color: AppColors.badges[6], builder: (_) => const L0CourseScreen()),
-        _MenuItem(label: tr('문자와 발음'), sub: tr('자음·모음·성조 · 입모양·IPA'), emblem: 'เสียง', color: AppColors.badges[0], builder: (_) => const ThaiSoundChartScreen()),
-        _MenuItem(label: tr('문자 44'), sub: tr('자음 · 3분류 · 모음'), emblem: 'ก', color: AppColors.badges[2], builder: (_) => const AlphabetScreen()),
-        _MenuItem(label: tr('성조 5'), sub: 'วรรณยุกต์', emblem: 'เสียง', color: AppColors.badges[3], builder: (_) => const TonesScreen()),
-        _MenuItem(label: tr('성조연습'), sub: tr('성조 조합 25 · 낱말 → 문장'), emblem: 'ฝึก', color: AppColors.badges[4], builder: (_) => const ToneDrillHubScreen()),
-      ]),
-      if (kLoGrammar) (tr('문법'), [
-        _MenuItem(label: tr('문법'), sub: tr('초급 코스 16과 · เป็น · ได้ · ขึ้น/ลง'), emblem: 'ได้', color: AppColors.badges[4], builder: (_) => const GrammarHubScreen()),
-        _MenuItem(label: tr('언어감각 익히기'), sub: tr('10급 · 대화 통째로 외우기 → 참고'), emblem: 'จำ', color: AppColors.badges[6], builder: (_) => const SenseCourseScreen()),
       ]),
       (tr('회화'), [
         _MenuItem(label: tr('회화'), sub: 'Dialogue', emblem: 'ລົມ', color: AppColors.badges[0], builder: (_) => const ConversationScreen()),
-        if (kLoSpeaking) _MenuItem(label: tr('문장 말하기'), sub: tr('한글 보고 태국어로 · 7초/4초/2초'), emblem: 'พูด', color: AppColors.badges[1], builder: (_) => const SpeakingPracticeScreen()),
-        if (kLoSpeaking) _MenuItem(label: 'OPI · OPIc', sub: tr('말하기 시험 실전연습 · 내 답안 만들기'), emblem: 'สอบ', color: AppColors.badges[3], builder: (_) => const OpiScreen()),
         // AI 회화 작성(맞춤 회화) — 작성기가 켜질 때까지 숨김(일본어앱과 같게, 켜는 것은 사용자 결정 2026-11-22)
         if (kCustomScriptLive)
           _MenuItem(label: tr('맞춤 회화 만들기'), sub: tr('주제·상황·레벨 → 나만의 1편 · 첫 편 무료'), emblem: '✨', color: AppColors.badges[7], builder: (_) => const CustomScriptScreen()),
       ]),
       if (kLoWords) (tr('단어'), [
-        _MenuItem(label: tr('절벽 단어'), sub: tr('L0~L4 · 20어 단원'), emblem: 'คำ', color: AppColors.badges[8], builder: (_) => const WordFreqScreen()),
-        _MenuItem(label: tr('단어장'), sub: tr('주제별 · 중요 단어'), emblem: 'ศัพท์', color: AppColors.badges[5], builder: (_) => const VocabHubScreen()),
-      ]),
-      if (kLoStory) (tr('복습'), [
-        _MenuItem(label: tr('복습'), sub: 'Flashcard', emblem: 'ทวน', color: AppColors.badges[11], builder: (_) => const FlashcardScreen()),
-      ]),
-      // 부록 — 정규과정 밖의 자료 모음(사용자 2026-12-03: 추가 교육 단어·루트·영어 유래·키보드연습·문자 퀴즈를 한곳에)
-      if (kLoExtras) (tr('부록'), [
-        _MenuItem(label: tr('추가 교육 단어'), sub: tr('교육부 기초 단어 · 참고용'), emblem: 'เสริม', color: AppColors.badges[5], builder: (_) => const ExtraEduWordsScreen()),
-        _MenuItem(label: tr('루트 단어'), sub: 'น้ำ → น้ำแข็ง', emblem: 'ราก', color: AppColors.badges[8], builder: (_) => const ThaiRootsScreen()),
-        _MenuItem(label: tr('영어 유래 단어'), sub: tr('음차 규칙 8줄기 · 200'), emblem: 'ทับ', color: AppColors.badges[7], builder: (_) => const LoanwordScreen()),
-        _MenuItem(label: tr('문자 퀴즈'), sub: tr('4지선다'), emblem: '?', color: AppColors.badges[9], builder: (_) => const ScriptQuizScreen()),
-        _MenuItem(label: tr('키보드연습'), sub: 'Kedmanee', emblem: 'พิมพ์', color: AppColors.badges[10], builder: (_) => const KeyboardPracticeScreen()),
-        _MenuItem(label: 'Manual for English', sub: tr('RTGS vs ours · 장음 밑줄'), emblem: 'ABC', color: AppColors.badges[6], builder: (_) => const EnglishManualScreen()),
+        _MenuItem(label: tr('절벽 단어'), sub: tr('L0~L4 · 20어 단원'), emblem: 'ຄຳ', color: AppColors.badges[8], builder: (_) => const WordFreqScreen()),
       ]),
     ];
 
@@ -633,256 +452,6 @@ class _MenuTile extends StatelessWidget {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-// ────────── Learn 탭 ──────────
-
-class LearnScreen extends StatefulWidget {
-  const LearnScreen({super.key});
-
-  @override
-  State<LearnScreen> createState() => _LearnScreenState();
-}
-
-class _LearnScreenState extends State<LearnScreen> {
-  List<_LessonItem> _lessons = [];
-
-  @override
-  void initState() {
-    super.initState();
-    _loadLessons();
-  }
-
-  Future<void> _loadLessons() async {
-    await EpisodeCatalog.instance.ensureLoaded();
-    final turns = await appDb.select(appDb.turns).get();
-    final progress = await appDb.select(appDb.userProgress).get();
-    final learnedIds =
-        progress.where((p) => p.learned).map((p) => p.turnId).toSet();
-
-    final items = <_LessonItem>[];
-    for (final level in ['L1', 'L2', 'L3']) {
-      final metas = EpisodeCatalog.instance.forLevel(level);
-      if (metas.isEmpty) continue;
-      items.add(_LessonItem.header(
-          EpisodeCatalog.levelLabels[level] ?? level, metas.length));
-      var currentAssigned = false;
-      for (var i = 0; i < metas.length; i++) {
-        final meta = metas[i];
-        final epTurns = turns
-            .where((t) => t.level == level && t.episodeId == meta.id)
-            .toList();
-        final total = epTurns.length;
-        final learned =
-            epTurns.where((t) => learnedIds.contains(t.id)).length;
-        final done = total > 0 && learned >= total;
-        _LessonState state;
-        if (done) {
-          state = _LessonState.done;
-        } else if (!currentAssigned) {
-          state = _LessonState.current;
-          currentAssigned = true;
-        } else {
-          state = _LessonState.open;
-        }
-        items.add(_LessonItem(
-          '${level == 'L1' ? 'EP' : 'D'}${i + 1}',
-          '${meta.emoji} ${meta.title}',
-          state,
-          meta: meta,
-          learned: learned,
-          total: total,
-        ));
-      }
-    }
-    if (mounted) setState(() => _lessons = items);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final lessons = _lessons;
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      appBar: AppBar(
-        backgroundColor: AppColors.cream,
-        foregroundColor: AppColors.khram,
-        elevation: 0,
-        title: Text(tr('학습'), style: TextStyle(color: AppColors.khram)),
-        centerTitle: true,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.search, color: AppColors.khram),
-            onPressed: () => openPane(context, (_) => const ChunkSearchScreen()),
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          const LaiThaiDivider(height: 10),
-          Expanded(
-            child: ListView.separated(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              itemCount: lessons.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 8),
-              itemBuilder: (context, i) => _LessonRow(
-                lesson: lessons[i],
-                onReturn: _loadLessons,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-enum _LessonState { done, current, open }
-
-class _LessonItem {
-  final String id;
-  final String title;
-  final _LessonState state;
-  final EpisodeMeta? meta;
-  final int learned;
-  final int total;
-  final bool isHeader;
-  _LessonItem(
-    this.id,
-    this.title,
-    this.state, {
-    required this.meta,
-    required this.learned,
-    required this.total,
-  }) : isHeader = false;
-
-  _LessonItem.header(this.title, int count)
-      : id = '',
-        state = _LessonState.open,
-        meta = null,
-        learned = 0,
-        total = count,
-        isHeader = true;
-}
-
-class _LessonRow extends StatelessWidget {
-  final _LessonItem lesson;
-  final VoidCallback onReturn;
-  const _LessonRow({required this.lesson, required this.onReturn});
-
-  @override
-  Widget build(BuildContext context) {
-    if (lesson.isHeader) {
-      return Padding(
-        padding: const EdgeInsets.fromLTRB(2, 14, 2, 2),
-        child: Row(
-          children: [
-            const GoldEmblem(text: 'บท', size: 20),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                lesson.title,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.khram,
-                  letterSpacing: 1.2,
-                ),
-              ),
-            ),
-            Text(
-              trf('{0}편', [lesson.total]),
-              style: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w800,
-                color: AppColors.kluayMaiDeep,
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-    Color bg;
-    Color border;
-    Color textColor;
-    Widget trailing;
-    switch (lesson.state) {
-      case _LessonState.done:
-        bg = AppColors.cream;
-        border = AppColors.morakot;
-        textColor = AppColors.khram;
-        trailing = const Icon(Icons.check_circle, color: AppColors.morakot);
-        break;
-      case _LessonState.current:
-        bg = AppColors.kluayMai;
-        border = AppColors.kluayMaiDeep;
-        textColor = AppColors.cream;
-        trailing = const Icon(Icons.arrow_forward, color: AppColors.cream);
-        break;
-      case _LessonState.open:
-        bg = AppColors.cream;
-        border = AppColors.thong.withValues(alpha: 0.6);
-        textColor = AppColors.khram;
-        trailing = const Icon(Icons.chevron_right,
-            color: AppColors.khramLight, size: 20);
-        break;
-    }
-    return InkWell(
-      onTap: lesson.meta == null
-          ? null
-          : () async {
-              await openFull(context, (_) => EpisodeScreen(meta: lesson.meta!));
-              onReturn();
-            },
-      borderRadius: BorderRadius.circular(10),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-              color: border,
-              width: lesson.state == _LessonState.current ? 1.5 : 0.8),
-        ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 70,
-              child: Text(
-                lesson.id,
-                style: TextStyle(
-                    fontSize: 12,
-                    color: textColor.withValues(alpha: 0.75)),
-              ),
-            ),
-            Expanded(
-              child: Text(
-                lesson.title,
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: textColor,
-                ),
-              ),
-            ),
-            if (lesson.total > 0)
-              Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: Text(
-                  '${lesson.learned}/${lesson.total}',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                    color: textColor.withValues(alpha: 0.8),
-                  ),
-                ),
-              ),
-            trailing,
-          ],
         ),
       ),
     );

@@ -72,7 +72,7 @@ class DialogueAudio {
 
 /// TTS 에 넘길 태국어 — 이름 자리 채우고 555 → 웃음, 말줄임 → 쉼.
 String ttsTextOf(DialogueTurn t) =>
-    LearnerPrefs.fill(t.th).replaceAll(RegExp(r'5{3,}'), 'ฮ่าๆ').replaceAll(RegExp(r'[…~]+'), ' ').replaceAll(RegExp(r'\{[a-z_]+\}'), '').trim();
+    LearnerPrefs.fill(t.th).replaceAll(RegExp(r'5{3,}'), 'ຮ່າໆ').replaceAll(RegExp(r'[…~]+'), ' ').replaceAll(RegExp(r'\{[a-z_]+\}'), '').trim();
 
 /// 턴 하나 읽기: 생성 음성이 있으면 그것, 없으면 기기 음성. 끝날 때까지 기다린다.
 Future<void> speakTurn(Dialogue d, DialogueTurn t, {double rate = 1.0}) async {
