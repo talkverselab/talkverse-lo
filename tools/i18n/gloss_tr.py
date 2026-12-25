@@ -6,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 MODEL = 'claude-opus-5-6'
 NAMES = {'en':'영어','ja':'일본어','zh-Hant':'번체 중국어(대만)','vi':'베트남어','th':'태국어','es':'스페인어','de':'독일어','fr':'프랑스어','it':'이탈리아어','nl':'네덜란드어','pt':'포르투갈어(브라질)','id':'인도네시아어','ms':'말레이어','fil':'필리핀어(타갈로그)','km':'크메르어','my':'미얀마어','hi':'힌디어','kk':'카자흐어(키릴 문자)','mn':'몽골어(키릴 문자)','uz':'우즈베크어(라틴 문자)'}
 rows = [l.split('\t') for l in (ROOT / 'data/cliff/lo_top1500_ko.tsv').read_text(encoding='utf-8').split('\n') if l]
-rows = [r for r in rows if r[4] != '조각']
+rows = [r for r in rows if r[4] not in ('조각', '겹침', '구')]
 work = pathlib.Path(sys.argv[1]); work.mkdir(parents=True, exist_ok=True)
 out = ROOT / 'data/cliff/tr'; out.mkdir(exist_ok=True)
 
