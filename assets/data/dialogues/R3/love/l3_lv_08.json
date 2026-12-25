@@ -11,14 +11,14 @@
  ],
  "title": "기념일 선물",
  "emoji": "💕",
- "scene": "보석 가게 앞. {name}이 친구 팁의 조언을 듣는다.",
+ "scene": "보석 가게 앞. {name}이 친구 위앙의 조언을 듣는다.",
  "where": "",
  "speakers": {
   "A": "{name}",
-  "B": "ທິບ"
+  "B": "ວຽງ"
  },
  "speakersKo": {
-  "B": "팁"
+  "B": "위앙"
  },
  "register": "casual",
  "twist": 0,

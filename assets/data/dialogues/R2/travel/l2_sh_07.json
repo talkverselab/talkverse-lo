@@ -11,14 +11,14 @@
  ],
  "title": "첫 저녁 약속",
  "emoji": "🛺",
- "scene": "강변 식당. 카페에서 알게 된 사람과 {name}의 첫 저녁 식사.",
+ "scene": "강변 식당. 카페에서 알게 된 닛과 {name}의 첫 저녁 식사.",
  "where": "",
  "speakers": {
   "A": "{name}",
-  "B": "ທິບ"
+  "B": "ນິດ"
  },
  "speakersKo": {
-  "B": "팁"
+  "B": "닛"
  },
  "register": "casual",
  "twist": 0,
