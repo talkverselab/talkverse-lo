@@ -15,7 +15,10 @@
  "where": "",
  "speakers": {
   "A": "{name}",
-  "B": "ໝໍແຂ້ວ"
+  "B": "ລັດສະໝີ"
+ },
+ "speakersKo": {
+  "B": "랏싸미"
  },
  "register": "casual",
  "twist": 0,

@@ -15,7 +15,10 @@
  "where": "",
  "speakers": {
   "A": "{name}",
-  "B": "ແມ່ຄ້າ"
+  "B": "ຈັນສຸກ"
+ },
+ "speakersKo": {
+  "B": "짠쑥"
  },
  "register": "casual",
  "twist": 0,

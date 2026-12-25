@@ -15,7 +15,10 @@
  "where": "",
  "speakers": {
   "A": "{name}",
-  "B": "ໝໍຢາ"
+  "B": "ວາດສະໜາ"
+ },
+ "speakersKo": {
+  "B": "왓싸나"
  },
  "register": "casual",
  "twist": 0,

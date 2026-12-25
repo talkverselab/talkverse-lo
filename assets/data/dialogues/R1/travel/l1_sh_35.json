@@ -17,6 +17,9 @@
   "A": "{name}",
   "B": "ນິດ"
  },
+ "speakersKo": {
+  "B": "닛"
+ },
  "register": "casual",
  "twist": 0,
  "flags": [],

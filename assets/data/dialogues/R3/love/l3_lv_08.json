@@ -17,6 +17,9 @@
   "A": "{name}",
   "B": "ທິບ"
  },
+ "speakersKo": {
+  "B": "팁"
+ },
  "register": "casual",
  "twist": 0,
  "flags": [],

@@ -17,6 +17,9 @@
   "A": "{name}",
   "B": "ມິນ"
  },
+ "speakersKo": {
+  "B": "민"
+ },
  "register": "casual",
  "twist": 15,
  "flags": [],

@@ -17,6 +17,9 @@
   "A": "{name}",
   "B": "ພອນ"
  },
+ "speakersKo": {
+  "B": "폰"
+ },
  "register": "casual",
  "twist": 0,
  "flags": [],

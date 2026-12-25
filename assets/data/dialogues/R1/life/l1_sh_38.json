@@ -17,6 +17,9 @@
   "A": "{name}",
   "B": "ແອນ"
  },
+ "speakersKo": {
+  "B": "앤"
+ },
  "register": "casual",
  "twist": 0,
  "flags": [],

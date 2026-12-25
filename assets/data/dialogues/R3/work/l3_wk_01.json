@@ -15,7 +15,10 @@
  "where": "",
  "speakers": {
   "A": "{name}",
-  "B": "ຫົວໜ້າ"
+  "B": "ສົມສັກ"
+ },
+ "speakersKo": {
+  "B": "쏨싹"
  },
  "register": "casual",
  "twist": 0,

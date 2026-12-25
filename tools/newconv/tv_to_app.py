@@ -12,7 +12,12 @@ R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = f'{R}/data/newconv/review/tv.txt'
 OUT = f'{R}/assets/data/dialogues/R1/life'
 # 덧화자 이름(라오 문자) — 장면 글의 C=… 풀이와 같은 사람
-EXTRA = {'tv_07': {'C': 'ປ້າ', 'D': 'ຄຳ', 'E': 'ເດັກນ້ອຍ'}, 'tv_09': {'C': 'ເຈົ້າຂອງຮ້ານ'}}
+EXTRA = {'tv_07': {'C': 'ຄຳແພງ', 'D': 'ຄຳ', 'E': 'ນົກ'}, 'tv_09': {'C': 'ບົວຈັນ'}}
+
+def names():
+    """이름표 라오어 → 한국어(data/newconv/names.tsv). 화면은 한국어 이름을 화면 언어로 옮겨 보인다."""
+    return dict(l.split('\t')[:2] for l in open(f'{R}/data/newconv/names.tsv', encoding='utf-8').read().split('\n') if l and not l.startswith('#'))
+
 
 
 def core(lo):
@@ -42,7 +47,7 @@ def main():
             hit['note'] = (hit['note'] + '\n' if hit['note'] else '') + f'{lo} = {ko} · {use}'
         sp = {'A': '{name}', 'B': e['b'], **EXTRA.get(e['id'], {})}
         j = {'id': e['id'], 'region': 'R1', 'island': 'life', 'kind': 'short', 'purpose': ['life'], 'domain': ['life'],
-             'title': e['title'], 'emoji': e['emoji'], 'scene': e['scene'], 'where': '', 'speakers': sp,
+             'title': e['title'], 'emoji': e['emoji'], 'scene': e['scene'], 'where': '', 'speakers': sp, 'speakersKo': {k: names()[v] for k, v in sp.items() if k != 'A'},
              'register': 'casual', 'twist': len(turns), 'flags': [], 'goal': '', 'expressions': [c[0] for c in e['chunks']],
              'series': '토크버스 필수 회화', 'free': True, 'turns': turns}
         os.makedirs(OUT, exist_ok=True)

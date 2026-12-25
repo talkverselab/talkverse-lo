@@ -17,6 +17,9 @@
   "A": "{name}",
   "B": "ສົມໃຈ"
  },
+ "speakersKo": {
+  "B": "솜짜이"
+ },
  "register": "casual",
  "twist": 14,
  "flags": [],

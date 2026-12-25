@@ -15,7 +15,10 @@
  "where": "",
  "speakers": {
   "A": "{name}",
-  "B": "ຊ່າງ"
+  "B": "ພອນໄຊ"
+ },
+ "speakersKo": {
+  "B": "폰싸이"
  },
  "register": "casual",
  "twist": 0,

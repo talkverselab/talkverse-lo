@@ -15,7 +15,10 @@
  "where": "",
  "speakers": {
   "A": "{name}",
-  "B": "ຊ່າງຕັດຜົມ"
+  "B": "ຕຸກຕາ"
+ },
+ "speakersKo": {
+  "B": "뚝따"
  },
  "register": "casual",
  "twist": 0,

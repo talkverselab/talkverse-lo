@@ -17,6 +17,9 @@
   "A": "{name}",
   "B": "ຈັນທາ"
  },
+ "speakersKo": {
+  "B": "짠타"
+ },
  "register": "casual",
  "twist": 15,
  "flags": [],

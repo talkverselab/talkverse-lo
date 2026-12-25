@@ -112,6 +112,9 @@ class Dialogue {
   final String? art; // 편 대표 장면 그림 URL(나중에 채움)
   /// 묶음 태그(편 파일의 `series`, 예: 「토크버스 필수 회화」) — 서버 원고에서 오며, 값이 있는 편은 회화 목록 맨 위 줄에 「★ 필수」와 함께 보인다. 편 id 는 코드에 없다(2026-12-14).
   final String series;
+
+  /// 상대 이름의 한국어 표기(편 파일의 `speakersKo`).
+  final Map<String, String> speakersKo;
   bool get essential => series.isNotEmpty;
   const Dialogue({
     required this.id,
@@ -130,6 +133,7 @@ class Dialogue {
     this.free = false,
     this.art,
     this.series = '',
+    this.speakersKo = const {},
   });
   factory Dialogue.fromJson(Map<String, dynamic> j) => Dialogue(
         id: j['id'] as String,
@@ -148,6 +152,7 @@ class Dialogue {
         free: j['free'] == true,
         art: j['art'] as String?,
         series: (j['series'] as String? ?? '').trim(),
+        speakersKo: {for (final e in (j['speakersKo'] as Map? ?? const {}).entries) '${e.key}': '${e.value}'},
       );
   bool get isChat => kind == 'chat';
 
@@ -166,8 +171,15 @@ class Dialogue {
   /// 화면에 보일 장면 설명 — 원고의 「A」(학습자)를 이름(없으면 「나」)으로(일본어앱 111, 사용자 지시 2026-11-17).
   String get sceneShown => LearnerPrefs.fill(showText(scene), ko: true).replaceAllMapped(RegExp(r'(?<![A-Za-z])A(?![A-Za-z]) ?(?=[가-힣])'), (_) => speakerName('A'));
 
+  /// 화면에 보일 이름. 상대 이름은 한국어 이름([speakersKo])을 화면 언어로 옮겨 보인다 — 배우는 사람이 아직 라오 글자를 못 읽는다(2026-12-25).
+  /// 옮긴 것이 없으면 라오어 이름 그대로.
   String speakerName(String sp) {
     final raw = speakers[sp] ?? sp;
+    final ko = speakersKo[sp] ?? '';
+    if (ko.isNotEmpty) {
+      final shown = showText(ko);
+      if (shown.isNotEmpty && (UiLang.isKo || shown != ko)) return shown;
+    }
     if (raw.contains('{name}')) return LearnerPrefs.name.value.isNotEmpty ? LearnerPrefs.name.value : '나';
     return raw.replaceAll(RegExp(r'[{}]'), '');
   }

@@ -15,7 +15,10 @@
  "where": "",
  "speakers": {
   "A": "{name}",
-  "B": "ພະນັກງານ"
+  "B": "ໄພວັນ"
+ },
+ "speakersKo": {
+  "B": "파이완"
  },
  "register": "casual",
  "twist": 0,

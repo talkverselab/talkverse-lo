@@ -17,6 +17,9 @@
   "A": "{name}",
   "B": "ຄຳຫຼ້າ"
  },
+ "speakersKo": {
+  "B": "캄라"
+ },
  "register": "casual",
  "twist": 0,
  "flags": [],

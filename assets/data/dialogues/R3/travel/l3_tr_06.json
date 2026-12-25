@@ -15,7 +15,10 @@
  "where": "",
  "speakers": {
   "A": "{name}",
-  "B": "ຕຳຫຼວດ"
+  "B": "ພູວົງ"
+ },
+ "speakersKo": {
+  "B": "푸웡"
  },
  "register": "casual",
  "twist": 0,

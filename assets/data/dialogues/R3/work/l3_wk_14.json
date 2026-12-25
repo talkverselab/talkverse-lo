@@ -15,7 +15,10 @@
  "where": "",
  "speakers": {
   "A": "{name}",
-  "B": "ນັກສຶກສາຝຶກງານ"
+  "B": "ທະນົງ"
+ },
+ "speakersKo": {
+  "B": "타농"
  },
  "register": "casual",
  "twist": 0,

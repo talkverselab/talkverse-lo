@@ -17,6 +17,9 @@
   "A": "{name}",
   "B": "ແກ້ວ"
  },
+ "speakersKo": {
+  "B": "깨우"
+ },
  "register": "casual",
  "twist": 0,
  "flags": [],

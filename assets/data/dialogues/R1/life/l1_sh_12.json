@@ -17,6 +17,9 @@
   "A": "{name}",
   "B": "ຈັນ"
  },
+ "speakersKo": {
+  "B": "짠"
+ },
  "register": "casual",
  "twist": 0,
  "flags": [],

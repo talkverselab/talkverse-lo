@@ -10,7 +10,7 @@
 · 통째 표현(+ 줄)은 그 표현이 처음 나오는 턴의 note 에 「라오어 = 뜻 · 언제 쓰는지」로 싣는다. 대사에서 못 찾으면 마지막 턴에.
 · 글쓴이 표시(written_by)는 싣지 않는다(공개 저장소).
 """
-import json, os, re, shutil, glob, sys
+import json, os, re, glob, sys
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = f'{R}/assets/data/dialogues'
 sys.path.insert(0, f'{R}/tools')
@@ -36,13 +36,20 @@ def domain(e):
     return 'life'
 
 
+def names():
+    """이름표 라오어 → 한국어(data/newconv/names.tsv). 화면은 한국어 이름을 화면 언어로 옮겨 보인다."""
+    return dict(l.split('\t')[:2] for l in open(f'{R}/data/newconv/names.tsv', encoding='utf-8').read().split('\n') if l and not l.startswith('#'))
+
+
 def core(lo):
     """통째 표현에서 찾을 글자만 — 괄호·…·/ 뒤는 버린다."""
     return re.split(r'[…/(]', lo)[0].strip()
 
 
 def main():
-    for d in glob.glob(f'{OUT}/R[0-4]'): shutil.rmtree(d)
+    if sys.argv[1:]: sys.exit(__doc__)  # 인자 없이만 돈다
+    for p in glob.glob(f'{OUT}/R[0-4]/*/*.json'):
+        if not os.path.basename(p).startswith('tv_'): os.remove(p)  # 필수 회화는 tv_to_app.py 것
     total, per = 0, {}
     for lv in ('l1', 'l2', 'l3'):
         eps = n.episodes(f'{R}/data/newconv/review/{lv}.txt')
@@ -59,7 +66,7 @@ def main():
                 hit = next((t for t in turns if core(lo) and core(lo) in t['th']), turns[-1])
                 hit['note'] = (hit['note'] + '\n' if hit['note'] else '') + note
             j = {'id': e['id'], 'region': REGION[lv], 'island': dom, 'kind': 'short' if lv == 'l1' else 'long', 'purpose': [dom], 'domain': [dom],
-                 'title': e['title'], 'emoji': EMOJI[dom], 'scene': e['scene'], 'where': '', 'speakers': {'A': '{name}', 'B': e['b']},
+                 'title': e['title'], 'emoji': EMOJI[dom], 'scene': e['scene'], 'where': '', 'speakers': {'A': '{name}', 'B': e['b']}, 'speakersKo': {'B': names()[e['b']]},
                  'register': 'casual', 'twist': 0, 'flags': [], 'goal': '', 'expressions': [c[0] for c in e['chunks']], 'free': free, 'turns': turns}
             p = f'{OUT}/{REGION[lv]}/{dom}/{e["id"]}.json'
             os.makedirs(os.path.dirname(p), exist_ok=True)

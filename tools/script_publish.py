@@ -20,6 +20,7 @@ import subprocess
 import sys
 import re
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,9 +91,9 @@ def main():
         return
     if subprocess.run([sys.executable, str(ROOT / 'tools/turn_lock.py')], cwd=ROOT).returncode != 0:
         sys.exit('턴 번호 잠금 경고 — 번호를 다시 매기지 말고 고친 뒤 다시')
-    for p in chg + add:
-        put(p, DATA / p)
-        print(f'  올림 {p}')
+    with ThreadPoolExecutor(4) as ex:  # 하나라도 실패하면 put 이 멈춘다 → 목록은 올리지 않는다
+        for p, _ in zip(chg + add, ex.map(lambda p: put(p, DATA / p), chg + add)):
+            print(f'  올림 {p}')
     rev = base['rev'] + 1
     put_index(rev, now)  # 파일을 다 올린 뒤에 목록 — 앱이 없는 파일을 찾지 않게
     write_base(rev, now)

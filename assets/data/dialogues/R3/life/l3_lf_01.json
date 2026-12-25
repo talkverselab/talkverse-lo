@@ -15,7 +15,10 @@
  "where": "",
  "speakers": {
   "A": "{name}",
-  "B": "ເຈົ້າຂອງເຮືອນ"
+  "B": "ສຸພາພອນ"
+ },
+ "speakersKo": {
+  "B": "쑤파폰"
  },
  "register": "casual",
  "twist": 0,

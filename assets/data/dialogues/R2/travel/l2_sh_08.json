@@ -17,6 +17,9 @@
   "A": "{name}",
   "B": "ລຸງບຸນ"
  },
+ "speakersKo": {
+  "B": "분 아저씨"
+ },
  "register": "casual",
  "twist": 0,
  "flags": [],

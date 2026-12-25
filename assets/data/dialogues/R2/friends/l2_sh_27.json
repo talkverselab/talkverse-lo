@@ -17,6 +17,9 @@
   "A": "{name}",
   "B": "ວຽງ"
  },
+ "speakersKo": {
+  "B": "위앙"
+ },
  "register": "casual",
  "twist": 0,
  "flags": [],

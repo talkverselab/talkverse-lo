@@ -2,6 +2,11 @@
 
 _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근데 소수언어 수준으로 만들어」 → 태국어앱 `talkverse-th` f70ca16 을 그대로 복제._
 
+## 회화 이름표 rev 32 (12-25, 사용자 지시 — NOTICES 맨 위)
+- 역할(직원·장사꾼·팀장…)로만 적힌 상대에게 라오스 사람의 흔한 이름을 지음: **42편**(필수 회화 04·07·09, 나머지 39편). 대사·뜻·장면은 그대로, 성별은 이미 만든 음성과 같게. 이름표 = `data/newconv/names.tsv`(라오어·한국어·성별), 20개 언어 = `data/i18n/content_tr/<코드>/names.json`(`tools/i18n/names_tr.py`, Opus 5.6).
+- 편 파일에 `speakersKo` 칸을 더해 이름을 화면 언어로 보임(`dialogue_service.dart` `speakerName`) — **다음 빌드부터**. 빌드 7 은 라오 글자 이름이 그대로 보임.
+- 되돌리기 목록 `data/newconv/server_backup_20261225b/index.json`(rev 31). `to_app.py` 는 이제 인자를 주면 돌지 않고, 필수 회화 파일을 지우지 않음. 음성 배역표(`tools/tts/cfg.py`)에 새 이름을 같은 목소리로 넣음.
+
 ## 필수 회화 10편 서버 올림 rev 31 (12-25, 사용자 승인 uk 창)
 - tv_01~10: Fable 원고 → 제미나이 검수(Opus 5.6 이 판단, 8곳 받음·32건 안 받음, `data/newconv/gemini/tv/decisions.json`) → 확정본 `data/newconv/review/tv.txt` → Opus 5.6 번역 20개 언어 × 225항목(`data/i18n/content_tr/<코드>/tv.json`) → 서버 rev 30 → **31**, 다시 읽어 대조 끝. 되돌리기: `data/newconv/server_backup_20261225/index.json`(rev 30 목록)을 새 rev 로 올림.
 - 고칠 때: 확정본 고침 → `python3 tools/newconv/tv_to_app.py` → 바뀐 줄 번역 → `python3 tools/i18n/pack_content.py --upload` → `python3 tools/script_publish.py --only=dialogues/ --publish` → script_rev.json 커밋.
