@@ -11,6 +11,9 @@ bool embedded = false;
 
 /// 이 언어의 저장 이름 접두(설정 키·기기 폴더·DB). 다른 언어 패키지와 겹치지 않게.
 const storePrefix = 'lo_';
+
+/// 이 언어의 기기 폴더 이름.
+const packageStore = 'lo';
 const packageName = 'lao_universe';
 
 /// 에셋 경로 — 패키지로 들어가면 Flutter 가 `packages/<패키지>/` 아래에 둔다.
@@ -47,14 +50,31 @@ class _PrefixBundle extends AssetBundle {
 
 String? _dir;
 
-/// 이 언어 전용 기기 저장 폴더(Application Support/th). 통합 앱일 때만 쓴다 — 단독 앱은 예전 위치 그대로(옮기지 않음).
+/// 태국어앱에서 딸려 온 옛 저장 이름([oldName])을 이 언어 이름([newName])으로 한 번 옮기고 새 경로를 준다(파일·폴더 모두).
+/// 단독 앱에서만 옮긴다 — 통합 앱의 옛 이름은 태국어 패키지 것일 수 있어 건드리지 않는다. 못 옮기면 새로 받는다.
+String adoptLegacy(String root, String oldName, String newName) {
+  final to = '$root/$newName', from = '$root/$oldName';
+  if (embedded || FileSystemEntity.typeSync(to) != FileSystemEntityType.notFound) return to;
+  try {
+    switch (FileSystemEntity.typeSync(from)) {
+      case FileSystemEntityType.directory:
+        Directory(from).renameSync(to);
+      case FileSystemEntityType.file:
+        File(from).renameSync(to);
+      default:
+    }
+  } catch (_) {}
+  return to;
+}
+
+/// 이 언어 전용 기기 저장 폴더(Application Support/lo) — 서버 원고는 단독 앱도 여기에 둔다. 빌드 7 까지는 `th` 였다.
 Future<String> dataDir() async {
   if (_dir != null) return _dir!;
-  final d = Directory('${(await getApplicationSupportDirectory()).path}/th');
+  final d = Directory(adoptLegacy((await getApplicationSupportDirectory()).path, 'th', packageStore));
   if (!d.existsSync()) d.createSync(recursive: true);
   return _dir = d.path;
 }
 
-/// 기기 폴더 고르기: 통합 앱이면 Application Support/th/(name), 단독 앱이면 [legacy].
+/// 기기 폴더 고르기: 통합 앱이면 Application Support/lo/(name), 단독 앱이면 [legacy].
 Future<String> storeDir(String name, Future<String> Function() legacy) async => embedded ? '${await dataDir()}/$name' : await legacy();
 

@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart' hide Text;
+import '../core/prefs.dart';
 import '../core/tr_text.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/l10n.dart';
 import '../core/platform.dart';
@@ -93,7 +93,7 @@ class _LoanwordQuizScreenState extends State<LoanwordQuizScreen> {
   Future<void> _build() async {
     Set<String> wrong = {};
     try {
-      final p = await SharedPreferences.getInstance();
+      final p = await Prefs.getInstance();
       wrong = (p.getStringList(_kWrong) ?? const []).toSet();
     } catch (_) {}
     final uniq = <String, LQWord>{for (final w in widget.words) w.th: w}.values.toList()..shuffle(_rnd);
@@ -116,7 +116,7 @@ class _LoanwordQuizScreenState extends State<LoanwordQuizScreen> {
 
   Future<void> _record(String th, bool ok) async {
     try {
-      final p = await SharedPreferences.getInstance();
+      final p = await Prefs.getInstance();
       final s = (p.getStringList(_kWrong) ?? const []).toSet();
       ok ? s.remove(th) : s.add(th);
       await p.setStringList(_kWrong, s.toList());

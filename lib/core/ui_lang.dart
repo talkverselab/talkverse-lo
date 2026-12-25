@@ -112,19 +112,8 @@ class UiLang {
   static bool get hasContent => _content;
 
   /// 파일 이름에 이 언어 접두(`lo_`) — 통합 앱에서 태국어 묶음과 서로 덮어쓰지 않게. 단독 앱의 옛 이름(`th_`, 빌드 7 까지)은 한 번 옮긴다.
-  static Future<File> _contentFile(String c) async {
-    final dir = (await getApplicationSupportDirectory()).path;
-    final f = File('$dir/${storePrefix}i18n_content_$c.json');
-    if (!embedded && !f.existsSync()) {
-      final old = File('$dir/th_i18n_content_$c.json');
-      if (old.existsSync()) {
-        try {
-          await old.rename(f.path);
-        } catch (_) {/* 못 옮기면 새로 받는다 */}
-      }
-    }
-    return f;
-  }
+  static Future<File> _contentFile(String c) async =>
+      File(adoptLegacy((await getApplicationSupportDirectory()).path, 'th_i18n_content_$c.json', '${storePrefix}i18n_content_$c.json'));
 
   static Future<void> _loadContent({required bool fetch}) async {
     final c = <String, String>{};
