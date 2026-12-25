@@ -504,6 +504,15 @@
 "힘들어도 독음을 보지 않고 익혀보세요": "Dù khó, hãy thử học mà không nhìn phiên âm",
 "🏅 배지 {0} / {1}": "🏅 Huy hiệu {0} / {1}",
 "🔥 {0}일 연속": "🔥 {0} ngày liên tiếp",
-"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} ngày liên tiếp · đã học {1} ngày"
+"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} ngày liên tiếp · đã học {1} ngày",
+"학습 자료 내려받기": "Tải tài liệu học",
+"내려받는 중": "Đang tải",
+"회화 음성 같은 학습 파일이에요. 받아 두면 인터넷이 없어도 들을 수 있어요.": "Đây là các tệp học tập như âm thanh hội thoại. Tải về rồi, bạn có thể nghe khi không có mạng.",
+"파일 {0}개 · 약 {1}MB": "{0} tệp · khoảng {1}MB",
+"나중에 프로필의 「학습 자료 내려받기」에서 받을 수 있어요.": "Bạn có thể tải sau trong Hồ sơ, mục \"Tải tài liệu học\".",
+"모두 받았어요": "Đã tải hết",
+"파일 {0}개를 받지 못했어요.": "Không tải được {0} tệp.",
+"앱 열기": "Mở ứng dụng",
+"그만 받기": "Dừng tải"
 }
 }

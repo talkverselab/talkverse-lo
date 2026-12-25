@@ -59,6 +59,7 @@ class ContentSync {
   static const audioManifestUrl = 'https://auth.talkverse.uk/art/lo/audio/manifest';
   static const _prefAudio = 'art_audio_manifest_v1';
   static const _prefVersion = 'art_version_v1';
+  static const _prefLater = 'art_later_v1'; // 「나중에」를 고른 판 — 같은 판이면 켤 때 다시 묻지 않는다(uk 12-25)
   static const _prefScene = 'art_scene_manifest_v1';
   static const _concurrency = 6;
   static const _ua = 'talkverse-lo/0.2';
@@ -77,7 +78,18 @@ class ContentSync {
   String get base => _base;
 
   /// 시작 때 한 번. 색인을 읽고 매니페스트를 받아 "받을 게 있는지"를 돌려준다(오프라인이면 false).
+  /// 켤 때의 받기가 늦어져 아직 도는데 설정에서 또 부르면 그것이 끝나기를 기다린다.
   Future<bool> init({bool large = false, bool female = false}) async {
+    while (_initing != null) {
+      final r = await _initing!;
+      if (_large == large && _female == female) return r;
+    }
+    return _initing = _doInit(large, female).whenComplete(() => _initing = null);
+  }
+
+  Future<bool>? _initing;
+
+  Future<bool> _doInit(bool large, bool female) async {
     _large = large;
     _female = female;
     try {
@@ -100,12 +112,36 @@ class ContentSync {
       progress.value = const SyncProgress('offline', 0, 0, false);
       return false;
     }
-    final missing = _wanted.entries.where((e) => _index[e.key] != e.value).length;
     final stored = prefs.getString(_prefVersion);
     final need = missing > 0 && stored != _wantedVersion;
     progress.value = SyncProgress(need ? 'download' : 'done', _wanted.length - missing, _wanted.length, false);
     if (!need && stored != _wantedVersion) await prefs.setString(_prefVersion, _wantedVersion!);
-    return need;
+    return need && prefs.getString(_prefLater) != _wantedVersion;
+  }
+
+  /// 전에 한 번이라도 받았거나 「나중에」를 골랐는가 — 그러면 켤 때 목록을 오래 기다리지 않는다.
+  Future<bool> askedBefore() async {
+    final p = await Prefs.getInstance();
+    return p.getString(_prefVersion) != null || p.getString(_prefLater) != null;
+  }
+
+  /// 이번 실행에서 목록을 받았는가(없으면 몇 개 남았는지 모른다).
+  bool get listed => _wantedVersion != null;
+
+  /// 아직 받지 않은 파일 수.
+  int get missing => _wanted.entries.where((e) => _index[e.key] != e.value).length;
+
+  /// 설정에서 열 때 — 켤 때 목록을 못 받았거나 학습자 성별(목소리)이 바뀌었으면 목록을 다시 만든다.
+  Future<bool> ensureListed({required bool female}) async {
+    if (!listed || _female != female) await init(large: _large, female: female);
+    return listed;
+  }
+
+  /// 「나중에」 — 받기를 멈추고, 이 판은 켤 때 다시 묻지 않는다. 이어 받기는 프로필 설정에서.
+  Future<void> later() async {
+    cancel();
+    final v = _wantedVersion;
+    if (v != null) await (await Prefs.getInstance()).setString(_prefLater, v);
   }
 
   Future<bool> _fetchManifests(Prefs prefs) async {
@@ -197,10 +233,19 @@ class ContentSync {
 
   /// 모자란 파일을 내려받는다(여러 번 불러도 한 번만 돈다). 끝나면 버전을 저장.
   Future<void>? _running;
-  Future<void> download() => _running ??= _download().whenComplete(() => _running = null);
+  int _stops = 0; // 멈춘 횟수 — 기다리는 사이 또 멈췄으면 새로 시작하지 않는다
+  Future<void> download() async {
+    final stops = _stops;
+    if (_running != null && _cancel) await _running; // 멈추는 중이면 다 멈춘 뒤 새로 시작한다(mn 066de6d)
+    if (stops != _stops) return;
+    await (_running ??= _download().whenComplete(() => _running = null));
+  }
+
+  HttpClient? _client; // 받는 동안 한 연결 묶음을 이어 쓴다
 
   Future<void> _download() async {
     _cancel = false;
+    final client = _client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
     final todo = _wanted.entries.where((e) => _index[e.key] != e.value).toList();
     var done = _wanted.length - todo.length;
     progress.value = SyncProgress('download', done, _wanted.length, true);
@@ -209,7 +254,7 @@ class ContentSync {
     Future<void> worker() async {
       while (q.isNotEmpty && !_cancel) {
         final e = q.removeAt(0);
-        if (await _fetchFile(e.key, e.value)) {
+        if (await _fetchFile(client, e.key, e.value)) {
           _index[e.key] = e.value;
           since++;
         }
@@ -222,6 +267,7 @@ class ContentSync {
       }
     }
     await Future.wait([for (var i = 0; i < _concurrency; i++) worker()]);
+    client.close(force: true);
     await _saveIndex();
     final left = _wanted.entries.where((e) => _index[e.key] != e.value).length;
     if (left == 0 && _wantedVersion != null) {
@@ -230,26 +276,28 @@ class ContentSync {
     progress.value = SyncProgress(left == 0 ? 'done' : 'download', _wanted.length - left, _wanted.length, false);
   }
 
-  void cancel() => _cancel = true;
+  void cancel() {
+    _cancel = true;
+    _stops++;
+    if (_running != null) _client?.close(force: true); // 받던 파일도 바로 멈춘다
+  }
 
-  Future<bool> _fetchFile(String key, String v) async {
+  Future<bool> _fetchFile(HttpClient client, String key, String v) async {
     try {
       final f = File('${_dir!.path}/$key');
       await f.parent.create(recursive: true);
-      final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
-      try {
-        final req = await client.getUrl(Uri.parse('$_base/$key${v == '0' ? '' : '?v=$v'}'));
-        req.headers.set(HttpHeaders.userAgentHeader, _ua);
-        final res = await req.close().timeout(const Duration(seconds: 40));
-        if (res.statusCode != 200) return false;
-        final tmp = File('${f.path}.part');
-        final sink = tmp.openWrite();
-        await res.pipe(sink);
-        await tmp.rename(f.path);
-        return true;
-      } finally {
-        client.close(force: true);
+      final req = await client.getUrl(Uri.parse('$_base/$key${v == '0' ? '' : '?v=$v'}'));
+      req.headers.set(HttpHeaders.userAgentHeader, _ua);
+      final res = await req.close().timeout(const Duration(seconds: 40));
+      if (res.statusCode != 200) {
+        await res.drain<void>();
+        return false;
       }
+      final tmp = File('${f.path}.part');
+      final sink = tmp.openWrite();
+      await res.pipe(sink);
+      await tmp.rename(f.path);
+      return true;
     } catch (e) {
       debugPrint('ContentSync: 받기 실패 $key $e');
       return false;
@@ -294,13 +342,14 @@ class ContentSync {
     }
   }
 
-  /// 이번 버전 그림 수·대략 크기(MB) — 로딩 화면 안내용.
+  /// 앞으로 받을 파일 수·대략 크기(MB, 적어도 1) — 받기 전에 묻는 화면·설정 줄용.
+  /// 음성 32KB = 서버 파일 300개를 잰 평균(12-25, 남성판 32·여성판 30). 그림은 아직 서버에 없어 재지 못한 값.
   (int, int) get estimate {
-    final n = _wanted.length;
-    final cuts = _wanted.keys.where((k) => k.startsWith('scene/')).length;
-    final aud = _wanted.keys.where((k) => k.startsWith('audio/')).length;
-    final mb = (cuts * (_large ? 120 : 44) + aud * 42 + (n - cuts - aud) * 27) ~/ 1024;
-    return (n, mb);
+    final keys = [for (final e in _wanted.entries) if (_index[e.key] != e.value) e.key];
+    final cuts = keys.where((k) => k.startsWith('scene/')).length;
+    final aud = keys.where((k) => k.startsWith('audio/')).length;
+    final mb = (cuts * (_large ? 120 : 44) + aud * 32 + (keys.length - cuts - aud) * 18) / 1024;
+    return (keys.length, keys.isEmpty ? 0 : mb.round().clamp(1, 9999));
   }
 }
 

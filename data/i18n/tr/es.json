@@ -504,6 +504,15 @@
 "힘들어도 독음을 보지 않고 익혀보세요": "Aunque cueste, intenta aprender sin mirar la guía de pronunciación",
 "🏅 배지 {0} / {1}": "🏅 Insignias {0} / {1}",
 "🔥 {0}일 연속": "🔥 {0} días seguidos",
-"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} días seguidos · {1} días de estudio"
+"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} días seguidos · {1} días de estudio",
+"학습 자료 내려받기": "Descargar archivos de estudio",
+"내려받는 중": "Descargando",
+"회화 음성 같은 학습 파일이에요. 받아 두면 인터넷이 없어도 들을 수 있어요.": "Son archivos de estudio, como el audio de las conversaciones. Una vez descargados, puedes escucharlos sin internet.",
+"파일 {0}개 · 약 {1}MB": "{0} archivos · unos {1} MB",
+"나중에 프로필의 「학습 자료 내려받기」에서 받을 수 있어요.": "Puedes descargarlos más tarde en Perfil, en «Descargar archivos de estudio».",
+"모두 받았어요": "Todo descargado",
+"파일 {0}개를 받지 못했어요.": "No se pudieron descargar {0} archivos.",
+"앱 열기": "Abrir la app",
+"그만 받기": "Detener la descarga"
 }
 }

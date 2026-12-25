@@ -504,6 +504,15 @@
 "힘들어도 독음을 보지 않고 익혀보세요": "Probeer het te leren zonder naar de uitspraakhulp te kijken, ook al is dat lastig",
 "🏅 배지 {0} / {1}": "🏅 Badges {0} / {1}",
 "🔥 {0}일 연속": "🔥 {0} dagen op rij",
-"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} dagen op rij · {1} leerdagen"
+"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 {0} dagen op rij · {1} leerdagen",
+"학습 자료 내려받기": "Studiebestanden downloaden",
+"내려받는 중": "Bezig met downloaden",
+"회화 음성 같은 학습 파일이에요. 받아 두면 인터넷이 없어도 들을 수 있어요.": "Dit zijn studiebestanden, zoals de audio van gesprekken. Na het downloaden kun je ze zonder internet beluisteren.",
+"파일 {0}개 · 약 {1}MB": "{0} bestanden · ongeveer {1} MB",
+"나중에 프로필의 「학습 자료 내려받기」에서 받을 수 있어요.": "Je kunt ze later downloaden via ‘Studiebestanden downloaden’ in je Profiel.",
+"모두 받았어요": "Alles gedownload",
+"파일 {0}개를 받지 못했어요.": "{0} bestanden konden niet worden gedownload.",
+"앱 열기": "App openen",
+"그만 받기": "Downloaden stoppen"
 }
 }

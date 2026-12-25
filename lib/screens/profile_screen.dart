@@ -16,7 +16,9 @@ import '../services/auth_service.dart';
 import 'account_screen.dart';
 import '../services/dev_notes.dart';
 import '../services/ko_reading.dart';
+import '../services/content_sync.dart';
 import '../services/learner_prefs.dart';
+import 'sync_screen.dart';
 import 'dev_notes_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -98,7 +100,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 letterSpacing: 2,
               )),
           const SizedBox(height: 8),
-          _SettingsGroup(items: [
+          ValueListenableBuilder<SyncProgress>(valueListenable: ContentSync.instance.progress, builder: (context, _, _) => _SettingsGroup(items: [
             // 통합 앱(Talkverse)에서만: 다른 언어 앱으로(2026-11-09)
             if (switchLanguage != null)
               _SettingItem(icon: Icons.swap_horiz, title: tr('다른 언어 배우기'), subtitle: tr('Talkverse 의 다른 언어로 이동'), onTap: switchLanguage!),
@@ -110,6 +112,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     : '${LearnerPrefs.name.value} · ${LearnerPrefs.isFemale ? tr('여성') : tr('남성')}',
                 onTap: () async {
                   await _editLearner(context);
+                  ContentSync.instance.ensureListed(female: LearnerPrefs.isFemale).ignore(); // 성별이 바뀌면 받을 목소리도 바뀐다
                   if (mounted) setState(() {});
                 }),
             _SettingItem(
@@ -128,12 +131,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   await KoReadingPrefs.switchShown(context);
                   if (mounted) setState(() {});
                 }),
+            // 처음에 「나중에」를 골랐거나 받다 멈춘 파일을 이어 받는 곳(uk 12-25)
+            _SettingItem(
+                icon: Icons.download_outlined,
+                title: tr('학습 자료 내려받기'),
+                subtitle: switch (ContentSync.instance) {
+                  final s when !s.listed => '…',
+                  final s when s.missing == 0 => tr('모두 받았어요'),
+                  final s => trf('파일 {0}개 · 약 {1}MB', [s.estimate.$1, s.estimate.$2]),
+                },
+                onTap: () => Navigator.of(context, rootNavigator: true).push(MaterialPageRoute<void>(builder: (_) => const SyncScreen()))),
             _SettingItem(
                 icon: Icons.language,
                 title: tr('언어 / Language'),
                 subtitle: UiLang.nameOf(UiLang.code),
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const UiLangSelectScreen()))),
-          ]),
+          ])),
           const SizedBox(height: 16),
           Text(tr('정보'),
               style: TextStyle(

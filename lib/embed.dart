@@ -80,8 +80,11 @@ Future<bool> _startupWork() async {
 
   // 그림(장면 컷·단어 그림)·회화 음성 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작. 목록을 못 받으면 내려받기 화면 없이 연다.
   var sync = false;
-  Future<void> art() async =>
-      sync = await ContentSync.instance.init(large: _isTablet(), female: LearnerPrefs.isFemale).timeout(const Duration(seconds: 8));
+  // 여기서는 목록만 받는다 — 파일은 내려받기 화면에서 「지금 받기」를 눌러야 받는다. 한 번 물어본 뒤로는 원고와 같은 시간까지만 기다린다.
+  Future<void> art() async {
+    final wait = await ContentSync.instance.askedBefore() ? ScriptSync.startupWait : const Duration(seconds: 8);
+    sync = await ContentSync.instance.init(large: _isTablet(), female: LearnerPrefs.isFemale).timeout(wait);
+  }
 
   await Future.wait([
     _safe('옛 표 비우기', () => SeedLoader(appDb).seedIfNeeded()),

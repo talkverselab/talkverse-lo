@@ -5,6 +5,8 @@
 3. **다시 녹음 대기 46편 89줄** = `~/talkverse/READY/rerecord/lo.tsv`, 막아 둔 목록 `data/newconv/hold_rerecord.txt`(새 녹음이 올라가면 줄을 지우고 script_publish). 사용자 결정: l3_lv_02·l3_lv_13 은 다시 녹음할 때까지 앱에도 옛 대사(to_app.py KEEP_OLD, data/newconv/old/) — 녹음 뒤 KEEP_OLD 를 비우고 다시 돌리기.
 4. 대사를 고친 뒤 새 한국어만 옮기기 = `tools/i18n/tr_missing.py <작업 폴더>`. claude 를 부르는 도구는 세션의 CLAUDE_CONFIG_DIR(없으면 ~/.claude-world)을 씀.
 5. **다음 빌드에 들어갈 것(빌드 8 에는 없음)**: 켜자마자 시작 화면(`StartScreen`, 「ລາວ」 + 도는 표시)을 그리고, 서버 원고(3초까지)·그림 목록(8초까지)은 그 뒤에 함께 받음(`embed.dart` `_startupWork`, 단독·통합 앱 같은 코드). 시험 `test/startup_gate_test.dart`. 기기에서 시간을 재 보지 않음 — 빌드 뒤 새로 설치해 확인할 것.
+6. **내려받기 묻기(다음 빌드)**: 「나중에」 뒤에는 같은 판이면 다시 묻지 않고, 프로필 설정 「학습 자료 내려받기」에서 이어 받음. 서버에 그림이 하나도 없어(음성만, 한 성별 1,800개) 「그림」 대신 「학습 자료」로 적음. 크기는 음성 300개를 재서 장당 42 → 32KB(73 → 56MB). 학습자 성별을 바꾸면 판이 달라져 켤 때 한 번 더 물음. 시험 `test/sync_consent_test.dart`.
+7. **서버 rev 35**: 화면 문구 묶음 `i18n/<코드>.json` 20개를 처음으로 올림(전에는 목록에만 있고 파일이 404 — 문구를 바꾼 빌드에서 서버 원고 받기가 통째로 실패할 수 있었음). 앞으로 새 문구를 넣으면 `script_publish.py --only=i18n/ --publish`. 옛 문구는 빌드 8 이 쓰므로 `extra_keys.json` 에 남김. 올리기 전 목록 사본 `~/talkverse/READY/lo_backup_rev34_20261225/`.
 
 # 라오어앱(lo) HANDOFF
 

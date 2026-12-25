@@ -504,6 +504,15 @@
 "힘들어도 독음을 보지 않고 익혀보세요": "Qiyin bo‘lsa ham, talaffuz qo‘llanmasiga qaramay o‘rganib ko‘ring",
 "🏅 배지 {0} / {1}": "🏅 Nishonlar {0} / {1}",
 "🔥 {0}일 연속": "🔥 Ketma-ket {0} kun",
-"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 Ketma-ket {0} kun · o‘qilgan kunlar {1}"
+"🔥 {0}일 연속 · 공부한 날 {1}일": "🔥 Ketma-ket {0} kun · o‘qilgan kunlar {1}",
+"학습 자료 내려받기": "O‘quv fayllarini yuklab olish",
+"내려받는 중": "Yuklab olinmoqda",
+"회화 음성 같은 학습 파일이에요. 받아 두면 인터넷이 없어도 들을 수 있어요.": "Bular suhbat audiosi kabi o‘quv fayllari. Yuklab olsangiz, internetsiz ham tinglay olasiz.",
+"파일 {0}개 · 약 {1}MB": "{0} ta fayl · taxminan {1}MB",
+"나중에 프로필의 「학습 자료 내려받기」에서 받을 수 있어요.": "Keyinroq Profildagi «O‘quv fayllarini yuklab olish» bo‘limidan yuklab olishingiz mumkin.",
+"모두 받았어요": "Hammasi yuklab olindi",
+"파일 {0}개를 받지 못했어요.": "{0} ta faylni yuklab bo‘lmadi.",
+"앱 열기": "Ilovani ochish",
+"그만 받기": "Yuklashni to‘xtatish"
 }
 }
