@@ -21,16 +21,16 @@ void main() {
     Purchase.plans = const [Plan('lang_lo_1m', 1, 0), Plan('lang_lo_3m', 3, 0), Plan('lang_lo_1y', 12, 0), Plan('lang_lo_life', 0, 0), Plan('all_1y', 12, 0, bundle: true)];
   });
 
-  test('가진 구독을 넘기고, 바꾼 뒤에는 끝난 구독을 다시 넘기지 않는다', () {
-    expect(Purchase.replacedBy('lang_lo_1y'), isNull); // 처음 사는 사람
-    Purchase.noteGoogleSub('all_1y', gp('all_1y', PurchaseStatus.restored)); // 종합은 이 언어 구독이 아니다
-    expect(Purchase.replacedBy('lang_lo_1y'), isNull);
-    Purchase.noteGoogleSub('lang_lo_1m', gp('lang_lo_1m', PurchaseStatus.restored));
-    expect(Purchase.replacedBy('lang_lo_1y')!.productID, 'lang_lo_1m');
-    expect(Purchase.replacedBy('lang_lo_1m'), isNull); // 같은 상품
-    expect([Purchase.replacedBy('lang_lo_life'), Purchase.replacedBy('all_1y')], [null, null]);
-    Purchase.noteGoogleSub('lang_lo_3m', gp('lang_lo_3m', PurchaseStatus.purchased));
-    expect(Purchase.replacedBy('lang_lo_1y')!.productID, 'lang_lo_3m');
+  test('사기 직전에 Play 가 돌려준 구독 가운데 이 언어의 다른 구독을 넘긴다', () {
+    final old = DateTime(2025, 1, 1).millisecondsSinceEpoch; // 여러 번 갱신된 구독 — 구매 시각은 처음 그대로
+    final m1 = gp('lang_lo_1m', PurchaseStatus.purchased, time: old), m3 = gp('lang_lo_3m', PurchaseStatus.purchased, time: old + 1);
+    final all = gp('all_1y', PurchaseStatus.purchased, time: old + 9), life = gp('lang_lo_life', PurchaseStatus.purchased, time: old + 9), th = gp('lang_th_1m', PurchaseStatus.purchased, time: old + 9);
+    expect(Purchase.subToReplace('lang_lo_1y', []), isNull); // 처음 사는 사람
+    expect(Purchase.subToReplace('lang_lo_1y', [all, life, th]), isNull); // 이 언어의 구독이 아니다
+    expect(Purchase.subToReplace('lang_lo_1y', [all, m1])!.productID, 'lang_lo_1m');
+    expect(Purchase.subToReplace('lang_lo_1y', [m1, m3])!.productID, 'lang_lo_3m'); // 나중에 산 것
+    expect(Purchase.subToReplace('lang_lo_1m', [m1]), isNull); // 같은 상품
+    expect([Purchase.subToReplace('lang_lo_life', [m1]), Purchase.subToReplace('all_1y', [m1])], [null, null]);
   });
 
   test('자동 갱신 중인 구독은 처음 산 날이 오래됐어도 열려 있다', () async {
