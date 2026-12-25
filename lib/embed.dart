@@ -115,7 +115,7 @@ Widget embedApp({VoidCallback? onSwitchLanguage}) {
 class ThaiUniverseApp extends StatelessWidget {
   /// null = 시작 일을 하는 중(시작 화면), true = 내려받기 화면부터, false = 바로.
   final ValueListenable<bool?> startup;
-  const ThaiUniverseApp({super.key, required this.startup});
+  const ThaiUniverseApp({super.key, this.startup = const AlwaysStoppedAnimation(false)});
 
   @override
   Widget build(BuildContext context) {
