@@ -80,6 +80,10 @@ def main():
     only = next((x[7:] for x in sys.argv if x.startswith('--only=')), '')
     if only:
         now = {**{p: h for p, h in old.items() if not p.startswith(only)}, **{p: h for p, h in now.items() if p.startswith(only)}}
+    hold = {l.strip() for l in (ROOT / 'data/newconv/hold_rerecord.txt').read_text(encoding='utf-8').split('\n') if l and l[0] != '#'}
+    held = [p for p in now if p in old and old[p] != now[p] and Path(p).stem in hold]  # 다시 녹음하기 전에는 옛 대사·옛 음성을 둔다(2026-12-25)
+    now.update({p: old[p] for p in held})
+    if held: print(f'  다시 녹음을 기다려 안 올림 {len(held)}편(data/newconv/hold_rerecord.txt)')
     now.update({p: old[p] for p in KEEP if p in old})  # 앱에서 지웠지만 서버 목록에는 그대로 두는 것
     chg = sorted(p for p in now if p in old and old[p] != now[p])
     add = sorted(p for p in now if p not in old)

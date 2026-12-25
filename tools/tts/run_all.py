@@ -3,13 +3,14 @@
   <venv>/bin/python tools/tts/run_all.py <작업폴더> [묶음 크기=12] [--refs]     끝난 편은 <작업폴더>/done.txt 에 적히고 다시 돌리면 건너뛴다. 참고 음성(PC 에 없는 것만)은 늘 먼저 만든다(--refs 는 다른 앱과 맞춘 표시).
 TTS_ENGINE=vox = 문장도 2060 VoxCPM2(vox_jobs.json, language 칸 없음), TTS_POST=<1|2|3> = pack 음질 후처리 단계, TTS_EPS=<파일> = 그 파일의 편만 그 순서로(12-13 hi 85149f4·tr 8e8bb89·pt 503f922·04db1a7 이식).
 PC 쪽은 작업 스케줄러 'TTS job 2060'(run_job.sh)이 돈다 — 참고 음성 2060, 문장 3090(vox 면 2060). 중간에 멈춰도 있는 파일은 건너뛰고 이어서 한다. 멈춤 = <작업폴더>/PAUSE(묶음 경계)."""
-import glob, json, os, subprocess, sys, time
+import glob, json, os, queue, subprocess, sys, threading, time
 import ttslib as L
 import cfg as C
 PC = 'Administrator@100.127.143.37'; HERE = os.path.dirname(os.path.abspath(__file__))
 _a = [x for x in sys.argv[1:] if not x.startswith('--')]; work = _a[0]; N = int(_a[1]) if len(_a) > 1 else 12
 ENGINE = os.environ.get('TTS_ENGINE', 'moss')
 os.makedirs(f'{work}/job', exist_ok=True); os.makedirs(f'{work}/wav', exist_ok=True)
+GPU = threading.Lock()   # 2060 은 한 번에 한 작업 — 묶음 생성과 재생성이 번갈아 쓴다
 log = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True)
 
 
@@ -81,16 +82,14 @@ if ids:   # 참고 음성(2060) 먼저 — 없으면 문장 생성이 첫 조각
     if os.path.exists(f'{work}/job/vox_jobs.json'):
         os.remove(f'{work}/job/vox_jobs.json')
     log('참고 음성 끝')
-for i in range(0, len(ids), N):
-    if os.path.exists(f'{work}/PAUSE'):      # 묶음 경계에서 멈춤(파일을 지우고 다시 실행하면 done.txt 로 이어간다) — pt 와 같게
-        log('PAUSE 로 멈춤 — 남은 편', len(ids) - i); sys.exit(0)
-    eps = ids[i:i + N]
-    sh(sys.executable, f'{HERE}/make_jobs.py', f'{work}/job', *eps); pc_run()
+
+
+def finish(eps):
+    """받기 → 받아쓰기 검사·재생성 → 묶어 올리기. 다음 묶음을 만드는 동안 옆에서 돈다(12-25: 전에는 이 시간 내내 2060 이 쉬었다)."""
     for ep in eps:
         fetch(ep)
     for rnd in range(3):
         # whisper 가 한 파일에서 멈추는 일이 있어(일본어 7시간) 편별 하위 프로세스 + 600초 제한. 넘기면 그 편 재생성본은 버리고 넘어간다.
-        tot = 0
         for ep in eps:
             try:
                 r = subprocess.run([sys.executable, f'{HERE}/qa.py', f'{work}/wav', ep, '--jobs', f'{work}/job/qa_{ep}.json'], capture_output=True, text=True, timeout=600)
@@ -104,11 +103,11 @@ for i in range(0, len(ids), N):
             p = f'{work}/job/qa_{ep}.json'
             if os.path.exists(p):
                 jobs += json.load(open(p)); os.remove(p)
-        tot = len(jobs)
-        if tot == 0:
+        if not jobs:
             break
-        json.dump(jobs, open(f'{work}/job/moss_jobs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-        pc_run()
+        with GPU:
+            json.dump(jobs, open(f'{work}/job/moss_jobs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+            pc_run()
         for ep in eps:
             fetch(f'retake/{ep}')
     for ep in eps:   # 마지막 회차에 받아 온 재생성본도 검사·반영하고 묶는다(fr a39cf4b — 11-24 tr 127조각의 t3 이 빠졌다)
@@ -122,4 +121,33 @@ for i in range(0, len(ids), N):
         if r.returncode:
             log('실패', ep, (r.stderr or r.stdout)[-300:]); continue
         log(r.stdout.strip()); open(f'{work}/done.txt', 'a').write(ep + '\n')
-log('끝')
+
+
+todo = queue.Queue(maxsize=1)   # 받을 묶음이 둘 넘게 밀리면 생성이 기다린다(PC·M6 디스크에 쌓이지 않게)
+bad = []
+
+
+def worker():
+    while (eps := todo.get()) is not None:
+        try:
+            finish(eps)
+        except Exception as e:   # 한 묶음이 죽어도 다음 묶음은 이어 간다. done.txt 에 없으니 다시 돌리면 이 편부터 한다
+            bad.append(eps); log('묶음 실패', eps, repr(e)[-300:])
+
+
+w = threading.Thread(target=worker); w.start()
+paused = False
+try:
+    for i in range(0, len(ids), N):
+        if os.path.exists(f'{work}/PAUSE'):      # 묶음 경계에서 멈춤(파일을 지우고 다시 실행하면 done.txt 로 이어간다) — pt 와 같게. 이미 만든 묶음은 끝까지 마친다
+            log('PAUSE 로 멈춤 — 남은 편', len(ids) - i); paused = True; break
+        eps = ids[i:i + N]
+        with GPU:
+            sh(sys.executable, f'{HERE}/make_jobs.py', f'{work}/job', *eps); pc_run()
+        todo.put(eps)
+finally:
+    todo.put(None); w.join()
+if bad:
+    log('실패한 묶음', len(bad)); sys.exit(1)
+if not paused:
+    log('끝')

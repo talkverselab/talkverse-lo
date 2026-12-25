@@ -37,7 +37,7 @@ def notes():
         for line in tv.read_text(encoding='utf-8').split('\n'):
             q = line.split('|')
             if q[0] == '+' and len(q) >= 4: part[f'{q[1]} = {q[2]} · {q[3]}'] = (q[1], q[2], q[3])
-    out = {}
+    out = {k: tuple(map(tuple, v)) for k, v in json.loads((ROOT / 'data/i18n/notes_old.json').read_text(encoding='utf-8')).items()}  # 고치기 전 메모 — 서버·깔린 앱에 남은 옛 편이 쓴다
     for p in glob.glob(str(ROOT / 'assets/data/dialogues/R[0-4]/*/*.json')):
         for t in json.loads(Path(p).read_text(encoding='utf-8'))['turns']:
             if t.get('note'): out[t['note']] = [part[x] for x in t['note'].split('\n')]

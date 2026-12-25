@@ -115,7 +115,8 @@ class ThaiUniverseApp extends StatelessWidget {
               child: Builder(builder: (c) => avoidDisplayFeatures(c, DevNoteOverlay(child: child ?? const SizedBox.shrink()), bg: AppColors.cream)), // 듀오 옆 상태 표시줄·경첩 비키기(core/platform.dart)
             );
           },
-          home: _FirstLang(child: syncFirst && !SyncScreen.passed ? const SyncScreen(next: MainScreen()) : const MainScreen()), // 언어를 바꿔 다시 그릴 때 내려받기 화면을 또 띄우지 않음(th 와 같게)
+          // 첫 실행 순서 = 내려받기 → 화면 언어 → 홈(12-08 정한 순서, uk 12-25). 내려받기 화면은 기기 언어로 짐작한 말로 보인다(UiLang.init).
+          home: syncFirst && !SyncScreen.passed ? const SyncScreen(next: _FirstLang(child: MainScreen())) : const _FirstLang(child: MainScreen()), // 언어를 바꿔 다시 그릴 때 내려받기 화면을 또 띄우지 않음(th 와 같게)
         ),
     );
   }

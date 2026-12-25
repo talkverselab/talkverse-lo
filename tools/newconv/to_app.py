@@ -27,6 +27,8 @@ EMOJI = {'travel': '🛺', 'work': '💼', 'love': '💕', 'friends': '🍻', 'l
 REGION = {'l1': 'R1', 'l2': 'R2', 'l3': 'R3'}
 
 
+KEEP_OLD = {'l3_lv_02', 'l3_lv_13'}  # 다시 녹음한 뒤 비우고 다시 돌린다
+
 def domain(e):
     m = re.match(r'l3_([a-z]+)_', e['id'])
     if m: return L3DOM[m.group(1)]
@@ -70,6 +72,7 @@ def main():
                  'register': 'casual', 'twist': 0, 'flags': [], 'goal': '', 'expressions': [c[0] for c in e['chunks']], 'free': free, 'turns': turns}
             p = f'{OUT}/{REGION[lv]}/{dom}/{e["id"]}.json'
             os.makedirs(os.path.dirname(p), exist_ok=True)
+            if j['id'] in KEEP_OLD: j = json.load(open(f'{R}/data/newconv/old/{e["id"]}.json', encoding='utf-8'))  # 사용자 결정(12-25): 다시 녹음할 때까지 앱에도 옛 대사
             json.dump(j, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
             total += 1; per[(REGION[lv], dom)] = per.get((REGION[lv], dom), 0) + 1
     # 커리큘럼 기본값 — 단계 = 회화 단계(R1·R2·R3), 편 순서 = 확정본 순서. 서버 판(rev 가 더 높으면)이 이긴다.
