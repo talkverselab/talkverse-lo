@@ -29,6 +29,17 @@ class AudioLine {
   const AudioLine(this.key, this.ms, this.text, this.reading, this.rd, this.ko);
 }
 
+/// 녹음 글이 원고 줄과 같은 말인가 — 대사를 고친 뒤 옛 녹음이 나오지 않게(es 의 audioFitsScript, 2026-12-25).
+/// 자리 표시({name} …)는 아무 글이나, 문장부호·빈칸·괄호 속 지문은 보지 않는다. 성조·모음 부호는 본다.
+bool audioFitsScript(String audio, String script) {
+  String norm(String s) => s
+      .toLowerCase()
+      .replaceAll(RegExp(r'[（(][^)）]*[)）]'), '')
+      .replaceAll(RegExp(r'[^\p{L}\p{M}\p{N}ໆ]', unicode: true), '');
+  final parts = script.split(RegExp(r'\{[a-z_]+\}')).map((p) => RegExp.escape(norm(p)));
+  return RegExp('^${parts.join('.*?')}\$').hasMatch(norm(audio));
+}
+
 class SyncProgress {
   final String phase; // idle | manifest | download | done | offline
   final int done, total;

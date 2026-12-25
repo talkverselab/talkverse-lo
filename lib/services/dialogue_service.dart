@@ -160,12 +160,12 @@ class Dialogue {
   /// 화면에 보일 턴: 생성 음성이 있으면 그 음성이 읽는 본문(학습자 성별판, 이름이 들어간 글) — 듣는 말과 글이 같아야 한다(2026-11-07).
   DialogueTurn view(DialogueTurn t) {
     final l = ContentSync.instance.audioIndex[id]?[t.num]?[LearnerPrefs.isFemale ? 'f' : 'm'];
-    if (l == null || l.text.isEmpty) {
-      // 녹음이 없는 편 — 여자 학습자에게는 원고의 여자판 본문을 보여 주고 기기 음성도 그것을 읽는다
+    if (l == null || l.text.isEmpty || !audioFitsScript(l.text, LearnerPrefs.isFemale ? t.thF ?? t.th : t.th)) {
+      // 녹음이 없거나 대사가 바뀐 줄 — 여자 학습자에게는 원고의 여자판 본문을 보여 주고 기기 음성도 그것을 읽는다
       if (LearnerPrefs.isFemale && t.thF != null) return t.withText(th: t.thF!, rd: t.rdF ?? t.rd, ko: t.koF ?? t.ko);
       return t;
     }
-    return t.withText(th: l.text, rd: l.rd.isNotEmpty ? l.rd : t.rd, ko: l.ko.isNotEmpty ? l.ko : t.ko);
+    return t.withText(th: l.text, rd: l.rd.isNotEmpty ? l.rd : t.rd, ko: l.ko.isNotEmpty && t.ko.contains('{') ? l.ko : t.ko); // 뜻은 지금 원고 것 — 이름이 든 줄만 녹음판 이름에 맞춘다
   }
 
   /// 화면에 보일 장면 설명 — 원고의 「A」(학습자)를 이름(없으면 「나」)으로(일본어앱 111, 사용자 지시 2026-11-17).
