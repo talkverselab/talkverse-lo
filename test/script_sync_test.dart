@@ -22,6 +22,18 @@ void main() {
         'files': {a: 'old-a', b: 'same-b'},
       };
 
+  test('읽는 중에 또 불러도 받아 둔 새 원고를 읽고 서버 확인을 빠뜨리지 않는다', () async {
+    Future<String?> fetch(String url) async => url.endsWith('/index.json') ? json.encode({'rev': 3, 'files': {a: sha(newA)}}) : newA;
+    await ScriptSync.forTest(dir: dir, fetch: fetch, baseline: base(2)).refresh();
+    final asked = <String>[];
+    final s = ScriptSync.forTest(dir: dir, fetch: (u) async { asked.add(u); return fetch(u); }, baseline: base(2));
+    final first = s.init(); // 아직 읽는 중
+    final got = await Future.wait([s.load(a), s.refresh().then((_) => '')]);
+    await first;
+    expect(got.first, newA);
+    expect(asked, hasLength(1));
+  });
+
   test('서버 rev 가 크면 바뀐 파일만 받고, 빠진 편·새 편을 안다. 새 빌드(rev 같음)면 받은 것을 버린다', () async {
     final asked = <String>[];
     Future<String?> fetch(String url) async {
