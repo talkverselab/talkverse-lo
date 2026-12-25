@@ -2,6 +2,10 @@
 
 _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근데 소수언어 수준으로 만들어」 → 태국어앱 `talkverse-th` f70ca16 을 그대로 복제._
 
+## 번역 (12-25, uk)
+- 지금 할 번역 없음. 화면 문구·회화 150편 뜻풀이는 20개 언어 빠짐 0. 남은 것은 ① 필수 회화 10편 약 185항목×20(제미나이 검수 뒤) ② 낱말 뜻(한국어 뜻 검수 뒤).
+- 번역 모델은 Opus 5.6. 이 세션의 Agent `opus` 는 5.5 로 돈다 → NOTICES 12-25 덧붙임대로 `CLAUDE_CONFIG_DIR=$HOME/.claude-debug ~/.local/bin/claude -p --model claude-opus-5-6 --output-format json < 프롬프트 > 결과.json`(빈 작업 폴더에서, 권한 건너뛰기 옵션 없이, 결과 modelUsage 가 claude-opus-5-6 인지 확인).
+
 ## 필수 회화 10편 밑글 (12-21, uk 전달·사용자 지시)
 - `data/newconv/draft/tv.txt` — Fable 작성 tv_01~10(숫자·시간·요일·돈·큰 숫자 + 세는 말·호칭·성조·시제·묻고 답하기), 편마다 `?|주제|고른 까닭`. 한 장 보기 생성 `python3 tools/tv/make_page.py docs/tv_essential.html`, 아티팩트 「라오어 필수 회화」 https://claude.ai/artifact/ALQuSY5mU5kAhVF9KfT2Mt
 - **검수 못 함**: M4 제미나이 크롬 프로필(`~/chrome-gemini-lo`)이 없어짐 — 사용자가 다시 로그인해야 함. 검수 때 볼 곳: tv_08 성조 풀이 · tv_06 과자 ອັນ · tv_02 ກົດກະດິ່ງ · tv_04/05 값 읽는 방식 두 가지.
