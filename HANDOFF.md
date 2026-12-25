@@ -1,6 +1,7 @@
 ## ▶ 지금 (2026-12-25 저녁, world 계정)
-1. **빌드 8(0.1.0+8, 커밋 cef14e9) Zealot https://apps.talkverse.uk/hAfK1/1538** (12-25). 서명 키는 전과 같음(debug, a27f9b30…). PC 백업은 PC 재개 뒤(APK 는 clean 으로 지움 — 다시 빌드하거나 Zealot 에서 받기). 아이폰은 uk 가 알린 뒤 같은 커밋으로. 기기에서 켜 보지는 않음.
-2. **서버 rev 33 올림**: 음성과 상관없는 12편 + 번역 묶음 20개(새 문구 197개, 중국어 번체 회화 문장부호는 전각으로). 올린 뒤 다시 받아 대조 일치. 올리기 전 사본 = `~/talkverse/READY/lo_resume_20261225/srv32`.
+1. **빌드 8(0.1.0+8, 커밋 cef14e9) Zealot https://apps.talkverse.uk/hAfK1/1538** (12-25). 서명 키는 전과 같음(debug, a27f9b30…). PC 백업은 PC 재개 뒤(APK 는 clean 으로 지움 — 다시 빌드하거나 Zealot 에서 받기). 기기에서 켜 보지는 않음.
+   **아이폰 TestFlight 빌드 2612251808(0.1.0, 같은 커밋 cef14e9) 업로드 성공(12-25 18:10)** — 애플 처리 뒤 보임(처리 끝은 확인 안 함). 심사 제출 안 함. IPA 는 지움(PC 백업 없음). 만든 법: `git worktree add --detach <임시 폴더> <커밋>` → build_turn.sh 로 그 안의 `tools/ios_release.sh --no-pc`. iOS 빌드가 `Package.resolved` 두 개를 지움(커밋 안 함).
+2. **서버 rev 34**(파일이 없는 태국어 5개를 목록에서 뺌) · **rev 33 올림**: 음성과 상관없는 12편 + 번역 묶음 20개(새 문구 197개, 중국어 번체 회화 문장부호는 전각으로). 올린 뒤 다시 받아 대조 일치. 올리기 전 사본 = `~/talkverse/READY/lo_resume_20261225/srv32`.
 3. **다시 녹음 대기 46편 89줄** = `~/talkverse/READY/rerecord/lo.tsv`, 막아 둔 목록 `data/newconv/hold_rerecord.txt`(새 녹음이 올라가면 줄을 지우고 script_publish). 사용자 결정: l3_lv_02·l3_lv_13 은 다시 녹음할 때까지 앱에도 옛 대사(to_app.py KEEP_OLD, data/newconv/old/) — 녹음 뒤 KEEP_OLD 를 비우고 다시 돌리기.
 4. 대사를 고친 뒤 새 한국어만 옮기기 = `tools/i18n/tr_missing.py <작업 폴더>`. claude 를 부르는 도구는 세션의 CLAUDE_CONFIG_DIR(없으면 ~/.claude-world)을 씀.
 
