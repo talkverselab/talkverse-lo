@@ -3,9 +3,9 @@ import 'package:flutter_tts/flutter_tts.dart';
 
 import '../core/platform.dart';
 
-/// flutter_tts 기반 — 시스템 th-TH voice 사용.
+/// flutter_tts 기반 — 시스템 라오어(lo-LA) 음성 사용.
 ///
-/// 화자별 음성: 기기에 남/여 th 보이스가 있으면 voice 전환,
+/// 화자별 음성: 기기에 남/여 라오어 보이스가 있으면 voice 전환,
 /// 없으면 피치(남 0.72 / 여 1.12)로 구분한다.
 const kTtsLang = 'lo-LA';
 
@@ -55,7 +55,7 @@ class TtsService {
   final ValueNotifier<bool> voiceReady = ValueNotifier(true);
   Future<void> probe() => _ensureInit();
 
-  /// th 보이스 중 이름에 male/female 힌트가 있는 것을 1회 스캔.
+  /// 라오어 보이스 중 이름에 male/female 힌트가 있는 것을 1회 스캔.
   Future<void> _scanVoices() async {
     if (_voicesScanned) return;
     _voicesScanned = true;

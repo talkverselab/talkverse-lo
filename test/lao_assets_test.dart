@@ -42,4 +42,14 @@ void main() {
     }
     expect(bad, isEmpty);
   });
+
+  test('화면 문구에 태국 이야기가 남아 있지 않다(방콕·th-TH·자음 44)', () {
+    final old = RegExp('방콕|시스템 th-TH|자음 44|Bangkok|バンコク|曼谷|บางกอก|ບາງກອກ');
+    final files = [
+      for (final f in Directory('assets/data/i18n').listSync().whereType<File>()) f,
+      for (final f in Directory('lib').listSync(recursive: true).whereType<File>())
+        if (f.path.endsWith('.dart')) f,
+    ];
+    expect([for (final f in files) if (old.hasMatch(f.readAsStringSync())) f.path], isEmpty);
+  });
 }
