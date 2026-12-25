@@ -49,26 +49,26 @@ void main() {
           'prep': [],
         });
     SharedPreferences.setMockInitialValues({
-      'th_curriculum_plan': plan(99, {
-        1: ['r0_friends_a1', 'nope'],
+      'lo_curriculum_plan': plan(99, {
+        1: ['l1_sh_02', 'nope'],
         2: ['nope'],
-        3: ['r0_friends_a2'],
+        3: ['l1_sh_04'],
       }),
     });
     final svc = CurriculumService.instance;
     await t.runAsync(svc.ensureLoaded);
     expect(svc.planRev, 99);
     expect(svc.stages.map((s) => s.key), ['1', '3']);
-    expect(svc.stage('1')!.dialogueIds, ['r0_friends_a1']);
-    expect(svc.levelList('3').single.id, 'r0_friends_a2');
+    expect(svc.stage('1')!.dialogueIds, ['l1_sh_02']);
+    expect(svc.levelList('3').single.id, 'l1_sh_04');
     expect(svc.nextLevel('1'), '3');
 
     // 낮은 rev 는 무시
-    svc.fetch = (_) async => plan(50, {1: ['r0_friends_a1']});
+    svc.fetch = (_) async => plan(50, {1: ['l1_sh_02']});
     expect(await t.runAsync(svc.refreshPlan), isFalse);
     expect(svc.stages.length, 2);
     // 서버에서 3단계를 빼면 사라짐
-    svc.fetch = (_) async => plan(100, {1: ['r0_friends_a1', 'r0_friends_a2']});
+    svc.fetch = (_) async => plan(100, {1: ['l1_sh_02', 'l1_sh_04']});
     expect(await t.runAsync(svc.refreshPlan), isTrue);
     expect(svc.stages.map((s) => s.key), ['1']);
     expect(svc.nextLevel('1'), isNull);

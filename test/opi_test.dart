@@ -30,7 +30,9 @@ void main() {
     expect(Entitlement.premium, isTrue); // 프로+OPI 는 프로를 포함
     Purchase.owned.value = const {'lang_lo_1y': 0};
     expect([Entitlement.opiOpen(0), Entitlement.opiOpen(1)], [true, false]); // 첫 주제만 맛보기
-    Account.examLangs.value = const ['th']; // 계정 권한 응답의 exam
+    Account.examLangs.value = const ['th']; // 다른 언어의 시험 권한은 안 됨
+    expect(Entitlement.exam, isFalse);
+    Account.examLangs.value = const ['lo']; // 계정 권한 응답의 exam
     expect([Entitlement.exam, Entitlement.opiOpen(16)], [true, true]);
     Account.examLangs.value = const [];
     Purchase.owned.value = const {};

@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
 import '../services/script_sync.dart';
+import 'embed_env.dart';
 import 'prefs.dart';
 
 /// 화면 언어(설명 언어) — 출시국에서 쓰는 말 가운데 고른다(사용자 지시 2026-12-03, 모든 언어앱 공통).
@@ -110,8 +111,20 @@ class UiLang {
   /// 뜻풀이 묶음을 하나라도 받았는가 — 받은 뒤에만 번역 언어에서 한글 독음을 숨긴다.
   static bool get hasContent => _content;
 
-  static Future<File> _contentFile(String c) async =>
-      File('${(await getApplicationSupportDirectory()).path}/th_i18n_content_$c.json');
+  /// 파일 이름에 이 언어 접두(`lo_`) — 통합 앱에서 태국어 묶음과 서로 덮어쓰지 않게. 단독 앱의 옛 이름(`th_`, 빌드 7 까지)은 한 번 옮긴다.
+  static Future<File> _contentFile(String c) async {
+    final dir = (await getApplicationSupportDirectory()).path;
+    final f = File('$dir/${storePrefix}i18n_content_$c.json');
+    if (!embedded && !f.existsSync()) {
+      final old = File('$dir/th_i18n_content_$c.json');
+      if (old.existsSync()) {
+        try {
+          await old.rename(f.path);
+        } catch (_) {/* 못 옮기면 새로 받는다 */}
+      }
+    }
+    return f;
+  }
 
   static Future<void> _loadContent({required bool fetch}) async {
     final c = <String, String>{};
@@ -162,7 +175,7 @@ class UiLang {
   static Future<void> _fetchContent(String c) async {
     try {
       final p = await Prefs.getInstance();
-      final tagKey = 'th_i18n_content_etag_$c';
+      final tagKey = 'i18n_content_etag_$c';
       final f = await _contentFile(c);
       final tag0 = p.getString(tagKey);
       final r = await http.get(

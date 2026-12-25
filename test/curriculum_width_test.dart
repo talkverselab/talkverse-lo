@@ -6,7 +6,7 @@ import 'package:lao_universe/screens/curriculum_screen.dart';
 /// 코스 고르기 줄(3·5·10 칩 + 추천으로 채우기)이 폰 폭·300px 폭에서 넘치지 않는지(uk 전달, 2026-11-22).
 void main() {
   testWidgets('커리큘럼 코스 고르기 — 300px·폰 폭에서 넘치지 않음', (t) async {
-    SharedPreferences.setMockInitialValues({'th_curriculum_v1': '{"level":"R1","dailyGoal":2}'});
+    SharedPreferences.setMockInitialValues({'lo_curriculum_v1': '{"level":"R1","dailyGoal":2}'});
     t.view.devicePixelRatio = 1;
     t.view.physicalSize = const Size(300, 900);
     addTearDown(t.view.reset);

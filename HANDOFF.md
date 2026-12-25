@@ -6,7 +6,7 @@ _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근
 - tv_01~10: Fable 원고 → 제미나이 검수(Opus 5.6 이 판단, 8곳 받음·32건 안 받음, `data/newconv/gemini/tv/decisions.json`) → 확정본 `data/newconv/review/tv.txt` → Opus 5.6 번역 20개 언어 × 225항목(`data/i18n/content_tr/<코드>/tv.json`) → 서버 rev 30 → **31**, 다시 읽어 대조 끝. 되돌리기: `data/newconv/server_backup_20261225/index.json`(rev 30 목록)을 새 rev 로 올림.
 - 고칠 때: 확정본 고침 → `python3 tools/newconv/tv_to_app.py` → 바뀐 줄 번역 → `python3 tools/i18n/pack_content.py --upload` → `python3 tools/script_publish.py --only=dialogues/ --publish` → script_rev.json 커밋.
 - **뱃지 코드 넣음(12-25, 다음 일괄 빌드에 들어감)**: `series` 가 있는 편은 회화 첫 화면 맨 위 줄에 「★ 필수」로 모이고 L1 주제 목록·편수에서 빠짐(`dialogue_service.dart` `essentials`, `dialogue_screen.dart`, 시험 `test/essential_test.dart`). 이미 깔린 빌드 7 에서는 L1 생활 목록에 보통 편으로 보임. 스토어 문안 편수 150 → 160(필수 10 · L1 40 · L2 30 · L3 80). 음성·그림 없음. 실제 기기에서 확인 안 함.
-- `flutter test` 실패 5건(tone_drill 2 · curriculum_stage · opi · curriculum_width)은 필수 회화 전 커밋 c5317c6 에서도 같음 — 아직 손대지 않음.
+- `flutter test` 실패 5건 고침(12-25): 다섯 건 모두 시험이 태국어앱 값(`th_` 저장 접두·태국어 편 id·권한 `th`)이라 라오어 값으로 맞춤. `paywall_gate` 시험도 같은 까닭으로 시험용 판을 안 읽고 통과하던 것을 바로잡음. 성조연습 자료(`tone_drill.json`)는 아직 태국어 것(메뉴 가림) — `kLoBasics` 를 켜면 시험이 문장 대조를 다시 요구함. 앱 쪽은 번역 묶음 저장 이름을 `th_i18n_content_*` → `lo_…` 로 바꿈(통합 앱에서 태국어 묶음과 덮어쓰던 것, 옛 파일은 이름만 옮김).
 - 화면 문구 묶음 `i18n/*.json` 20개는 서버(rev 31)가 빌드 7 보다 옛 판 — 이번 승인 밖이라 안 올림.
 - 아티팩트 「라오어 필수 회화」는 world 계정 것이라 debug 계정 세션에서 못 고침. 검수판 페이지 = `docs/tv_essential.html`.
 - 다음: 낱말 뜻 한국어 검수(`data/cliff/lo_top1500_ko.tsv`, 9226 차례 도구) → 20개 언어 번역. 번역·검수 판단 모델은 Opus 5.6.

@@ -11,7 +11,7 @@ import 'package:lao_universe/services/dialogue_service.dart';
 void main() {
   testWidgets('잠금 경계와 이용권', (t) async {
     SharedPreferences.setMockInitialValues({
-      'th_curriculum_plan': json.encode({
+      'lo_curriculum_plan': json.encode({
         'rev': 99,
         'freeSteps': 2,
         'freeSenseLevels': 5,
@@ -25,6 +25,7 @@ void main() {
     });
     final svc = CurriculumService.instance;
     await t.runAsync(svc.ensureLoaded);
+    expect(svc.planRev, 99); // 위에 넣은 판을 읽었다
     expect([svc.stageFree('1'), svc.stageFree('2'), svc.stageFree('3')], [true, false, false]);
     Dialogue dlg(bool free) => Dialogue.fromJson({'id': 'x', 'region': 'R2', if (free) 'free': true, 'turns': []});
     expect([Entitlement.dialogueFree(dlg(true)), Entitlement.dialogueFree(dlg(false))], [true, false]); // 편 파일의 free 표시만 본다
