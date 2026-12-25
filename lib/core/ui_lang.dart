@@ -93,6 +93,16 @@ class UiLang {
     notifier.value = code;
   }
 
+  /// 서버 원고를 새로 받은 뒤 화면 문구 묶음을 다시 읽는다(읽는 동안은 있던 것을 그대로 쓴다).
+  static Future<void> reload() async {
+    final c = code;
+    if (c == 'ko') return;
+    try {
+      final s = parse(await ScriptSync.instance.load('i18n/$c.json'));
+      if (c == code) _s = s;
+    } catch (_) {/* 있던 것 그대로 */}
+  }
+
   static Future<void> _load() async {
     _s = const {};
     if (code == 'ko') return;

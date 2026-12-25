@@ -4,6 +4,7 @@
 2. **서버 rev 34**(파일이 없는 태국어 5개를 목록에서 뺌) · **rev 33 올림**: 음성과 상관없는 12편 + 번역 묶음 20개(새 문구 197개, 중국어 번체 회화 문장부호는 전각으로). 올린 뒤 다시 받아 대조 일치. 올리기 전 사본 = `~/talkverse/READY/lo_resume_20261225/srv32`.
 3. **다시 녹음 대기 46편 89줄** = `~/talkverse/READY/rerecord/lo.tsv`, 막아 둔 목록 `data/newconv/hold_rerecord.txt`(새 녹음이 올라가면 줄을 지우고 script_publish). 사용자 결정: l3_lv_02·l3_lv_13 은 다시 녹음할 때까지 앱에도 옛 대사(to_app.py KEEP_OLD, data/newconv/old/) — 녹음 뒤 KEEP_OLD 를 비우고 다시 돌리기.
 4. 대사를 고친 뒤 새 한국어만 옮기기 = `tools/i18n/tr_missing.py <작업 폴더>`. claude 를 부르는 도구는 세션의 CLAUDE_CONFIG_DIR(없으면 ~/.claude-world)을 씀.
+5. **다음 빌드에 들어갈 것(빌드 8 에는 없음)**: 켜자마자 시작 화면(`StartScreen`, 「ລາວ」 + 도는 표시)을 그리고, 서버 원고(3초까지)·그림 목록(8초까지)은 그 뒤에 함께 받음(`embed.dart` `_startupWork`, 단독·통합 앱 같은 코드). 시험 `test/startup_gate_test.dart`. 기기에서 시간을 재 보지 않음 — 빌드 뒤 새로 설치해 확인할 것.
 
 # 라오어앱(lo) HANDOFF
 
