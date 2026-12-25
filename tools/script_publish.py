@@ -29,7 +29,8 @@ BASE = DATA / 'script_rev.json'
 BUCKET = 'talkverse-art'
 PREFIX = 'script/lo'  # 라오어 자리. 
 LAO_READY = True  # 12-08 라오어 회화 150편이 들어감(사용자 서버 수정 허용)
-# 태국어 문법·L0 문장·말하기 시험 5개는 앱에서 지웠다(2026-12-25). 기준표와 서버 목록에는 아직 있어 --only 없이 돌리면 「빠짐 5」로 나온다 — 빼는 것은 uk 를 거친다.
+# 태국어 문법·L0 문장·말하기 시험 — 앱에서는 지웠다(2026-12-25). 서버 파일과 목록은 다음 일괄 빌드 뒤 uk 가 뺀다. 그때까지 목록에 그대로 둔다.
+KEEP = ('grammar/lessons.json', 'grammar/sense_course.json', 'grammar/sfp.json', 'opi/practice_th.json', 'sentences/th_l0_sentences.json')
 AI_NAME = re.compile(r'claude|grok|gemini|chatgpt|openai', re.I)
 
 
@@ -79,6 +80,7 @@ def main():
     only = next((x[7:] for x in sys.argv if x.startswith('--only=')), '')
     if only:
         now = {**{p: h for p, h in old.items() if not p.startswith(only)}, **{p: h for p, h in now.items() if p.startswith(only)}}
+    now.update({p: old[p] for p in KEEP if p in old})  # 앱에서 지웠지만 서버 목록에는 그대로 두는 것
     chg = sorted(p for p in now if p in old and old[p] != now[p])
     add = sorted(p for p in now if p not in old)
     rem = sorted(p for p in old if p not in now)
