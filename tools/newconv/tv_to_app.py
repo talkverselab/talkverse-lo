@@ -8,6 +8,7 @@
 · 통째 표현은 to_app.py 처럼 처음 나오는 턴의 note 에 「라오어 = 뜻 · 쓰임」.
 """
 import json, os, re
+import note_place
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = f'{R}/data/newconv/review/tv.txt'
 OUT = f'{R}/assets/data/dialogues/R1/life'
@@ -18,10 +19,6 @@ def names():
     """이름표 라오어 → 한국어(data/newconv/names.tsv). 화면은 한국어 이름을 화면 언어로 옮겨 보인다."""
     return dict(l.split('\t')[:2] for l in open(f'{R}/data/newconv/names.tsv', encoding='utf-8').read().split('\n') if l and not l.startswith('#'))
 
-
-
-def core(lo):
-    return re.split(r'[…/(]', lo)[0].strip()
 
 
 def episodes():
@@ -43,7 +40,7 @@ def main():
         turns = [{'num': i, 'speaker': t[0], 'th': t[1], 'rd': '', 'ko': t[2], 'note': '', 'tags': [], 'new': [], 'lemmas': []}
                  for i, t in enumerate(e['turns'], 1)]
         for lo, ko, use in e['chunks']:
-            hit = next((t for t in turns if core(lo) and core(lo) in t['th']), turns[-1])
+            hit = note_place.find(e['id'], lo, turns)
             hit['note'] = (hit['note'] + '\n' if hit['note'] else '') + f'{lo} = {ko} · {use}'
         sp = {'A': '{name}', 'B': e['b'], **EXTRA.get(e['id'], {})}
         j = {'id': e['id'], 'region': 'R1', 'island': 'life', 'kind': 'short', 'purpose': ['life'], 'domain': ['life'],

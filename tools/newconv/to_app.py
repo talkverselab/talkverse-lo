@@ -7,7 +7,7 @@
   L1·L2 는 제목·장면의 낱말로 고른다(DOM_KEYS, 안 걸리면 life).
 · 무료 = L1 앞 절반, L2·L3 는 주제마다 앞 한 편(합쳐 다섯 편씩 — NOTICES 12-03).
 · 턴 칸 이름 th 는 태국어앱 코드가 읽는 자리라 그대로 둔다(내용은 라오어). rd(한글 독음)·lemmas 는 비워 둔다(독음 규칙·낱말 목록이 생긴 뒤).
-· 통째 표현(+ 줄)은 그 표현이 처음 나오는 턴의 note 에 「라오어 = 뜻 · 언제 쓰는지」로 싣는다. 대사에서 못 찾으면 마지막 턴에.
+· 통째 표현(+ 줄)은 그 표현이 처음 나오는 턴의 note 에 「라오어 = 뜻 · 언제 쓰는지」로 싣는다. 대사에서 못 찾으면 멈춘다(note_place.py).
 · 글쓴이 표시(written_by)는 싣지 않는다(공개 저장소).
 """
 import json, os, re, glob, sys
@@ -15,6 +15,7 @@ R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = f'{R}/assets/data/dialogues'
 sys.path.insert(0, f'{R}/tools')
 import newconv_prompt as n
+import note_place
 
 L3DOM = {'tr': 'travel', 'lf': 'life', 'lv': 'love', 'fr': 'friends', 'wk': 'work'}
 DOM_KEYS = [
@@ -43,11 +44,6 @@ def names():
     return dict(l.split('\t')[:2] for l in open(f'{R}/data/newconv/names.tsv', encoding='utf-8').read().split('\n') if l and not l.startswith('#'))
 
 
-def core(lo):
-    """통째 표현에서 찾을 글자만 — 괄호·…·/ 뒤는 버린다."""
-    return re.split(r'[…/(]', lo)[0].strip()
-
-
 def main():
     if sys.argv[1:]: sys.exit(__doc__)  # 인자 없이만 돈다
     for p in glob.glob(f'{OUT}/R[0-4]/*/*.json'):
@@ -65,7 +61,7 @@ def main():
             for c in e['chunks']:
                 lo, ko, use = c[0], c[1], c[2]
                 note = f'{lo} = {ko} · {use}'
-                hit = next((t for t in turns if core(lo) and core(lo) in t['th']), turns[-1])
+                hit = note_place.find(e['id'], lo, turns)
                 hit['note'] = (hit['note'] + '\n' if hit['note'] else '') + note
             j = {'id': e['id'], 'region': REGION[lv], 'island': dom, 'kind': 'short' if lv == 'l1' else 'long', 'purpose': [dom], 'domain': [dom],
                  'title': e['title'], 'emoji': EMOJI[dom], 'scene': e['scene'], 'where': '', 'speakers': {'A': '{name}', 'B': e['b']}, 'speakersKo': {'B': names()[e['b']]},

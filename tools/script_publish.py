@@ -83,6 +83,9 @@ def main():
     hold = {l.strip() for l in (ROOT / 'data/newconv/hold_rerecord.txt').read_text(encoding='utf-8').split('\n') if l and l[0] != '#'}
     held = [p for p in now if p in old and old[p] != now[p] and Path(p).stem in hold]  # 다시 녹음하기 전에는 옛 대사·옛 음성을 둔다(2026-12-25)
     now.update({p: old[p] for p in held})
+    # 옛 대사는 그대로 두고 메모 자리 같은 것만 고친 서버 판 — data/newconv/hold_server/<편>.json (2026-12-26)
+    alt = {p: f for p in held if (f := ROOT / f'data/newconv/hold_server/{Path(p).stem}.json').exists()}
+    now.update({p: hashlib.sha1(f.read_bytes()).hexdigest()[:12] for p, f in alt.items()})
     if held: print(f'  다시 녹음을 기다려 안 올림 {len(held)}편(data/newconv/hold_rerecord.txt)')
     now.update({p: old[p] for p in KEEP if p in old})  # 앱에서 지웠지만 서버 목록에는 그대로 두는 것
     chg = sorted(p for p in now if p in old and old[p] != now[p])
@@ -97,7 +100,7 @@ def main():
     if subprocess.run([sys.executable, str(ROOT / 'tools/turn_lock.py')], cwd=ROOT).returncode != 0:
         sys.exit('턴 번호 잠금 경고 — 번호를 다시 매기지 말고 고친 뒤 다시')
     with ThreadPoolExecutor(4) as ex:  # 하나라도 실패하면 put 이 멈춘다 → 목록은 올리지 않는다
-        for p, _ in zip(chg + add, ex.map(lambda p: put(p, DATA / p), chg + add)):
+        for p, _ in zip(chg + add, ex.map(lambda p: put(p, alt.get(p, DATA / p)), chg + add)):
             print(f'  올림 {p}')
     rev = base['rev'] + 1
     put_index(rev, now)  # 파일을 다 올린 뒤에 목록 — 앱이 없는 파일을 찾지 않게

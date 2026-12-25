@@ -69,6 +69,9 @@ def main():
         for note, parts in NOTES.items():
             got = [(lo, s.get(ko), s.get(use)) for lo, ko, use in parts]
             if all(a and b for _, a, b in got): s[note] = '\n'.join(f'{lo} = {a} · {b}' for lo, a, b in got)
+            # 표현 안에 「 = 」가 있으면 앱(showNote)은 첫 「 = 」 뒤를 통째로 찾는다 — 그 꼴도 싣는다(tv_05 ສອງໝື່ນ = ຊາວພັນ)
+            for lo, ko, _ in parts:
+                if ' = ' in lo and s.get(ko): s[f"{lo.split(' = ', 1)[1]} = {ko}"] = f"{lo.split(' = ', 1)[1]} = {s[ko]}"
         f = out_dir / f'{d.name}.json'
         f.write_text(json.dumps({'s': s, 't': t}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
         print(f'{d.name}: 문장 {len(s)} · 이름 틀 {len(t)} · 빈 값 {empty} · 한글 남아 뺌 {han} · 자리표 달라 뺌 {ph} · {f.stat().st_size // 1024}KB')
