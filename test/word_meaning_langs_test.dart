@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lao_universe/core/l10n.dart';
+import 'package:lao_universe/widgets/lemma_chips.dart';
 
 /// 낱말·표현의 뜻이 화면 언어마다 그 뜻의 번역 그대로 나온다(2026-12-26).
 /// 화면 문구 번역이 앞서 나오거나(회사 → Office), 옮긴 글자를 다시 옮기는 일(main → principal)이 생기면 걸린다.
@@ -42,6 +43,13 @@ void main() {
       expect(bad, isEmpty);
     });
   }
+
+  test('칩의 짧은 뜻은 먼저 옮기고 나서 자른다', () {
+    UiLang.debugSet('ja', const {}, content: '{"s":{"뒤, 후, 등(신체)":"後ろ、後、背中"},"t":[]}');
+    expect(shortGloss('뒤, 후, 등(신체)'), '後ろ');
+    UiLang.debugSet('ko', const {});
+    expect(shortGloss('뒤, 후, 등(신체)'), '뒤');
+  });
 
   test('볼 낱말과 표현이 실제로 있다', () {
     expect(words.length, greaterThan(40));

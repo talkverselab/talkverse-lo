@@ -437,7 +437,7 @@ class _ExampleWords extends StatelessWidget {
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          '${e.reading}  ·  ${e.ko}',
+                          [if (UiLang.isKo && e.reading.isNotEmpty) e.reading, showText(e.ko)].join('  ·  '),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(

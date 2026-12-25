@@ -1,3 +1,9 @@
+## 지금 (12-26, lab 계정으로 옮긴 뒤)
+- 하던 일 없음. 기다리는 일 = PC 가 다시 열리면 46편 다시 녹음(`data/newconv/hold_rerecord.txt`), 빌드는 사용자가 말할 때.
+- `tools/i18n/gloss_tr.py` 는 CLAUDE_CONFIG_DIR 이 없으면 world 폴더를 쓴다 — lab 에서 돌릴 때 확인할 것.
+- uk WORDCHECK2 뒤 항목: 회화 칩·「새 단어」 0개라 해당 없음, 뜻으로 찾는 화면 없음. 숨긴 칩·보기 단어 목록이 뜻을 자르거나 붙인 뒤 번역을 찾던 두 곳은 고침(낱말 메뉴를 열면 쓰임).
+- `sync_consent_test` 의 「나중에」 시험이 12-26 새벽 한 번 실패(다시 네 번은 통과, 원인 모름 — 컴퓨터가 바쁠 때 시간에 걸린 듯). 또 나오면 볼 것.
+
 ## ▶ 지금 (2026-12-25 저녁, world 계정)
 1. **빌드 8(0.1.0+8, 커밋 cef14e9) Zealot https://apps.talkverse.uk/hAfK1/1538** (12-25). 서명 키는 전과 같음(debug, a27f9b30…). PC 백업은 PC 재개 뒤(APK 는 clean 으로 지움 — 다시 빌드하거나 Zealot 에서 받기). 기기에서 켜 보지는 않음.
    **아이폰 TestFlight 빌드 2612251808(0.1.0, 같은 커밋 cef14e9) 업로드 성공(12-25 18:10)** — 애플 처리 뒤 보임(처리 끝은 확인 안 함). 심사 제출 안 함. IPA 는 지움(PC 백업 없음). 만든 법: `git worktree add --detach <임시 폴더> <커밋>` → build_turn.sh 로 그 안의 `tools/ios_release.sh --no-pc`. iOS 빌드가 `Package.resolved` 두 개를 지움(커밋 안 함).
