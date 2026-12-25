@@ -24,6 +24,16 @@
 "dialogues/R1/life/l1_sh_34.json": "4d16a284ba94",
 "dialogues/R1/life/l1_sh_38.json": "5d6386b15bc1",
 "dialogues/R1/life/l1_sh_40.json": "7976e206c652",
+"dialogues/R1/life/tv_01.json": "bacf0a93e946",
+"dialogues/R1/life/tv_02.json": "5eff1d49f263",
+"dialogues/R1/life/tv_03.json": "8b624781e269",
+"dialogues/R1/life/tv_04.json": "f9750228efd4",
+"dialogues/R1/life/tv_05.json": "18430edc3a7d",
+"dialogues/R1/life/tv_06.json": "3963676c24d5",
+"dialogues/R1/life/tv_07.json": "36592cd2b217",
+"dialogues/R1/life/tv_08.json": "3bb1055f62da",
+"dialogues/R1/life/tv_09.json": "12f605d54d5b",
+"dialogues/R1/life/tv_10.json": "2ea04c2a1f9c",
 "dialogues/R1/travel/l1_sh_03.json": "a2fa60d117a2",
 "dialogues/R1/travel/l1_sh_05.json": "24e7474b174e",
 "dialogues/R1/travel/l1_sh_07.json": "fcf4d4722538",
@@ -176,5 +186,5 @@
 "opi/practice_th.json": "a8446a2328f3",
 "sentences/th_l0_sentences.json": "8bcfb2dec7ed"
 },
-"rev": 30
+"rev": 31
 }

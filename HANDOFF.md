@@ -2,14 +2,17 @@
 
 _2026-12-08 새 세션. 사용자 지시 「태국어를 그대로 가져와 근데 소수언어 수준으로 만들어」 → 태국어앱 `talkverse-th` f70ca16 을 그대로 복제._
 
-## 번역 (12-25, uk)
-- 지금 할 번역 없음. 화면 문구·회화 150편 뜻풀이는 20개 언어 빠짐 0. 남은 것은 ① 필수 회화 10편 약 185항목×20(제미나이 검수 뒤) ② 낱말 뜻(한국어 뜻 검수 뒤).
-- 번역 모델은 Opus 5.6. 이 세션의 Agent `opus` 는 5.5 로 돈다 → NOTICES 12-25 덧붙임대로 `CLAUDE_CONFIG_DIR=$HOME/.claude-debug ~/.local/bin/claude -p --model claude-opus-5-6 --output-format json < 프롬프트 > 결과.json`(빈 작업 폴더에서, 권한 건너뛰기 옵션 없이, 결과 modelUsage 가 claude-opus-5-6 인지 확인).
+## 필수 회화 10편 서버 올림 rev 31 (12-25, 사용자 승인 uk 창)
+- tv_01~10: Fable 원고 → 제미나이 검수(Opus 5.6 이 판단, 8곳 받음·32건 안 받음, `data/newconv/gemini/tv/decisions.json`) → 확정본 `data/newconv/review/tv.txt` → Opus 5.6 번역 20개 언어 × 225항목(`data/i18n/content_tr/<코드>/tv.json`) → 서버 rev 30 → **31**, 다시 읽어 대조 끝. 되돌리기: `data/newconv/server_backup_20261225/index.json`(rev 30 목록)을 새 rev 로 올림.
+- 고칠 때: 확정본 고침 → `python3 tools/newconv/tv_to_app.py` → 바뀐 줄 번역 → `python3 tools/i18n/pack_content.py --upload` → `python3 tools/script_publish.py --only=dialogues/ --publish` → script_rev.json 커밋.
+- **아직**: 「★ 필수」 뱃지 코드(`series` 읽기)가 lo 앱에 없음 → 지금은 L1 생활 목록에 보통 편으로 보임(다음 빌드에 넣을 것, 본보기 ko 68c3d3e). 음성·그림 없음. 실제 기기에서 확인 안 함.
+- 화면 문구 묶음 `i18n/*.json` 20개는 서버(rev 31)가 빌드 7 보다 옛 판 — 이번 승인 밖이라 안 올림.
+- 아티팩트 「라오어 필수 회화」는 world 계정 것이라 debug 계정 세션에서 못 고침. 검수판 페이지 = `docs/tv_essential.html`.
+- 다음: 낱말 뜻 한국어 검수(`data/cliff/lo_top1500_ko.tsv`, 9226 차례 도구) → 20개 언어 번역. 번역·검수 판단 모델은 Opus 5.6.
 
 ## 필수 회화 10편 밑글 (12-21, uk 전달·사용자 지시)
 - `data/newconv/draft/tv.txt` — Fable 작성 tv_01~10(숫자·시간·요일·돈·큰 숫자 + 세는 말·호칭·성조·시제·묻고 답하기), 편마다 `?|주제|고른 까닭`. 한 장 보기 생성 `python3 tools/tv/make_page.py docs/tv_essential.html`, 아티팩트 「라오어 필수 회화」 https://claude.ai/artifact/ALQuSY5mU5kAhVF9KfT2Mt
-- **검수 못 함**: M4 제미나이 크롬 프로필(`~/chrome-gemini-lo`)이 없어짐 — 사용자가 다시 로그인해야 함. 검수 때 볼 곳: tv_08 성조 풀이 · tv_06 과자 ອັນ · tv_02 ກົດກະດິ່ງ · tv_04/05 값 읽는 방식 두 가지.
-- 서버 올림·태그 읽는 앱 코드·빌드·번역·음성·그림은 사용자 지시 전까지 안 함.
+- 검수·번역·서버 올림은 12-25 에 끝남(위). 빌드·음성·그림은 사용자 지시 전까지 안 함.
 
 ## 지금 상태 (12-13, 외부 앱 리뷰 수정 · 빌드 7)
 - 빌드 7(0.1.0+7) Zealot https://apps.talkverse.uk/hAfK1/1370 · PC 백업 lo-0.1.0-7.apk·lo-latest.apk. 커밋 1e8a8ba(리뷰 수정) + Gradle 커밋.

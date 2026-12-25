@@ -32,6 +32,11 @@ def notes():
     for lv in ('l1', 'l2', 'l3'):
         for e in n.episodes(str(ROOT / f'data/newconv/review/{lv}.txt')):
             for c in e['chunks']: part[f'{c[0]} = {c[1]} · {c[2]}'] = (c[0], c[1], c[2])
+    tv = ROOT / 'data/newconv/review/tv.txt'  # 필수 회화 통째 표현(2026-12-25)
+    if tv.exists():
+        for line in tv.read_text(encoding='utf-8').split('\n'):
+            q = line.split('|')
+            if q[0] == '+' and len(q) >= 4: part[f'{q[1]} = {q[2]} · {q[3]}'] = (q[1], q[2], q[3])
     out = {}
     for p in glob.glob(str(ROOT / 'assets/data/dialogues/R[0-4]/*/*.json')):
         for t in json.loads(Path(p).read_text(encoding='utf-8'))['turns']:

@@ -6,6 +6,7 @@
 
   python3 tools/script_publish.py             # 무엇이 바뀌었는지만 본다(아무것도 안 올림)
   python3 tools/script_publish.py --publish   # 턴 번호 잠금 검사 → 바뀐 파일을 R2 에 → index.json → 기준표 rev+1 (기준표는 커밋할 것)
+  python3 tools/script_publish.py --only=dialogues/ [--publish]   # 그 경로로 시작하는 것만. 나머지는 서버에 있는 판(기준표) 그대로
   python3 tools/script_publish.py --init      # 처음 한 번: 지금 상태를 rev 1 기준표로 찍고 index.json 만 올림
 
 서버: R2 `talkverse-art` 의 `script/lo/<경로>` · 앱이 읽는 주소 `https://auth.talkverse.uk/art/script/lo/<경로>`.
@@ -75,6 +76,9 @@ def main():
         return
     base = json.loads(BASE.read_text(encoding='utf-8'))
     old = base['files']
+    only = next((x[7:] for x in sys.argv if x.startswith('--only=')), '')
+    if only:
+        now = {**{p: h for p, h in old.items() if not p.startswith(only)}, **{p: h for p, h in now.items() if p.startswith(only)}}
     chg = sorted(p for p in now if p in old and old[p] != now[p])
     add = sorted(p for p in now if p not in old)
     rem = sorted(p for p in old if p not in now)

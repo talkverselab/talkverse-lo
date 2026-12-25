@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""data/newconv/draft/tv.txt → 필수 회화 한 장(HTML). 쓰기: python3 tools/tv/make_page.py <출력.html>"""
+"""data/newconv/review/tv.txt → 필수 회화 한 장(HTML). 쓰기: python3 tools/tv/make_page.py <출력.html>"""
 import html, json, sys, pathlib
-src = pathlib.Path(__file__).resolve().parents[2] / 'data/newconv/draft/tv.txt'
+src = pathlib.Path(__file__).resolve().parents[2] / 'data/newconv/review/tv.txt'
 eps = []
 for raw in src.read_text().splitlines():
     l = raw.strip()
@@ -65,7 +65,7 @@ button{{min-height:44px;min-width:96px;border:0;border-radius:99px;background:va
 <div class="top"><h1>라오어 필수 회화</h1><p>기초 하나를 웃기는 장면 하나로 외우는 짧은 회화 {len(eps)}편 · 한 화면에 한 편 · 「나」 = 학습자</p><nav class="scroll">{nav}</nav></div>
 <main class="deck" id="deck">{''.join(card(i, ep) for i, ep in enumerate(eps))}</main>
 <div class="pager"><button id="prev">이전</button><button id="next">다음</button></div>
-<p class="note">Fable 작성 원고(2026-12-21) · 제미나이 검수 전 · 음성·그림·번역 없음</p>
+<p class="note">Fable 작성 원고(2026-12-21) · 제미나이 검수 반영(2026-12-25) · 20개 언어 번역 끝 · 음성·그림 없음</p>
 <script>{{
 const d=document.getElementById('deck'),eps=[...d.children];
 const cur=()=>Math.round(d.scrollLeft/d.clientWidth*(getComputedStyle(d).direction=='rtl'?-1:1));
