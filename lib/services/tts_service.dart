@@ -1,13 +1,14 @@
+import '../core/lang.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 import '../core/platform.dart';
 
-/// flutter_tts 기반 — 시스템 라오어(lo-LA) 음성 사용.
+/// flutter_tts 기반 — 이 언어의 시스템 음성 사용.
 ///
-/// 화자별 음성: 기기에 남/여 라오어 보이스가 있으면 voice 전환,
+/// 화자별 음성: 기기에 남/여 보이스가 있으면 voice 전환,
 /// 없으면 피치(남 0.72 / 여 1.12)로 구분한다.
-const kTtsLang = 'lo-LA';
+const kTtsLang = Lang.tts;
 
 class TtsService {
   TtsService._();
@@ -46,16 +47,16 @@ class TtsService {
       final ok = await _tts.isLanguageAvailable(kTtsLang);
       voiceReady.value = ok == true || ok == 1;
     } catch (_) {
-      voiceReady.value = false;
+      voiceReady.value = true; // 확인을 못 하면 읽어 본다
     }
     _initialized = true;
   }
 
-  /// 이 기기에 라오어 음성이 있는가 — 없으면 읽지 않고(다른 언어 음성으로 라오 글자를 읽히지 않는다) 화면이 안내를 띄운다.
+  /// 이 기기에 배우는 말의 음성이 있는가 — 없으면 읽지 않고(다른 언어 음성으로 읽히지 않는다) 화면이 안내를 띄운다.
   final ValueNotifier<bool> voiceReady = ValueNotifier(true);
   Future<void> probe() => _ensureInit();
 
-  /// 라오어 보이스 중 이름에 male/female 힌트가 있는 것을 1회 스캔.
+  /// 그 말의 보이스 중 이름에 male/female 힌트가 있는 것을 1회 스캔.
   Future<void> _scanVoices() async {
     if (_voicesScanned) return;
     _voicesScanned = true;
@@ -66,7 +67,7 @@ class TtsService {
         if (v is! Map) continue;
         final name = (v['name'] ?? '').toString();
         final locale = (v['locale'] ?? '').toString();
-        if (!locale.toLowerCase().startsWith('lo')) continue;
+        if (!locale.toLowerCase().startsWith(Lang.code)) continue;
         final lower = name.toLowerCase();
         final voice = {'name': name, 'locale': locale};
         // 안드로이드는 이름에 male/female 이 들어 있고, iOS 는 사람 이름(Kanya 등)이다.

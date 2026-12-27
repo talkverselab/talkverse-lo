@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter/services.dart' show AssetManifest;
 import 'script_sync.dart';
 
-import 'content_sync.dart';
+import 'dialogue_audio.dart';
 import 'learner_prefs.dart';
 import '../core/embed_env.dart';
 import '../core/prefs.dart';
@@ -19,7 +19,8 @@ import '../core/l10n.dart';
 /// 문장 내용어 한 개: 표면형·기본형(태국어는 어형 변화가 없어 보통 표면형과 같음)·한글 독음. `tools/add_lemmas.py` 가 채운다.
 class Lemma {
   final String surface, base, reading;
-  const Lemma(this.surface, this.base, this.reading);
+  final String ko; // 이 문장에서의 뜻 — 단어장의 첫 뜻과 다를 때만 있다(tools/lemma_fixes.json)
+  const Lemma(this.surface, this.base, this.reading, [this.ko = '']);
 }
 
 class DialogueTurn {
@@ -75,7 +76,7 @@ class DialogueTurn {
         thF: j['th_f'] as String?,
         rdF: j['rd_f'] as String?,
         koF: j['ko_f'] as String?,
-        lemmas: [for (final l in (j['lemmas'] as List? ?? const [])) if (l is List && l.length >= 2) Lemma('${l[0]}', '${l[1]}', l.length > 2 ? '${l[2]}' : '')],
+        lemmas: [for (final l in (j['lemmas'] as List? ?? const [])) if (l is List && l.length >= 2) Lemma('${l[0]}', '${l[1]}', l.length > 2 ? '${l[2]}' : '', l.length > 3 ? '${l[3]}' : '')],
       );
 
   /// 본문만 바꾼 복사(음성판 본문 표시용).
@@ -159,29 +160,43 @@ class Dialogue {
   /// 화자 표시 이름: `{name}`(학습자 자리) → 프로필 이름 또는 「나」, 그 밖의 중괄호는 뗀다.
   /// 화면에 보일 턴: 생성 음성이 있으면 그 음성이 읽는 본문(학습자 성별판, 이름이 들어간 글) — 듣는 말과 글이 같아야 한다(2026-11-07).
   DialogueTurn view(DialogueTurn t) {
-    final l = ContentSync.instance.audioIndex[id]?[t.num]?[LearnerPrefs.isFemale ? 'f' : 'm'];
-    if (l == null || l.text.isEmpty || !audioFitsScript(l.text, LearnerPrefs.isFemale ? t.thF ?? t.th : t.th)) {
-      // 녹음이 없거나 대사가 바뀐 줄 — 여자 학습자에게는 원고의 여자판 본문을 보여 주고 기기 음성도 그것을 읽는다
+    final l = DialogueAudio.instance.turnLine(id, t);
+    if (l == null || l.text.isEmpty) {
+      // 녹음이 없거나 대사를 고친 뒤 다시 녹음하지 않은 줄 — 여자 학습자에게는 원고의 여자판 본문을 보여 주고 기기 음성도 그것을 읽는다
       if (LearnerPrefs.isFemale && t.thF != null) return t.withText(th: t.thF!, rd: t.rdF ?? t.rd, ko: t.koF ?? t.ko);
       return t;
     }
-    return t.withText(th: l.text, rd: l.rd.isNotEmpty ? l.rd : t.rd, ko: l.ko.isNotEmpty && t.ko.contains('{') ? l.ko : t.ko); // 뜻은 지금 원고 것 — 이름이 든 줄만 녹음판 이름에 맞춘다
+    return t.withText(th: l.text, rd: l.rd.isNotEmpty ? l.rd : t.rd, ko: _ko(t, l.ko));
+  }
+
+  /// 뜻은 원고 것(뜻만 고친 것이 재녹음 없이 보이게). 이름 자리가 든 줄만 녹음 목록의 것 — 음성이 읽는 이름과 맞춘다.
+  static String _ko(DialogueTurn t, String audioKo) {
+    final k = LearnerPrefs.isFemale ? t.koF ?? t.ko : t.ko;
+    return k.isEmpty || (k.contains('{name}') && audioKo.isNotEmpty) ? (audioKo.isNotEmpty ? audioKo : t.ko) : k;
   }
 
   /// 화면에 보일 장면 설명 — 원고의 「A」(학습자)를 이름(없으면 「나」)으로(일본어앱 111, 사용자 지시 2026-11-17).
-  String get sceneShown => LearnerPrefs.fill(showText(scene), ko: true).replaceAllMapped(RegExp(r'(?<![A-Za-z])A(?![A-Za-z]) ?(?=[가-힣])'), (_) => speakerName('A'));
+  /// 번역 화면에서는 먼저 옮기고 나서 바꾼다 — 이름을 먼저 넣으면 번역 묶음의 열쇠와 달라 한국어로 남는다. 영어 관사 A 와 섞이지 않게 마지막 A 만.
+  String get sceneShown {
+    final re = RegExp(r'(?<![A-Za-z])A(?![A-Za-z]) ?(?=[가-힣])');
+    if (!re.hasMatch(scene)) return scene;
+    if (UiLang.isKo) return scene.replaceAllMapped(re, (_) => speakerName('A'));
+    final s = showText(scene);
+    final name = LearnerPrefs.name.value;
+    final at = s.lastIndexOf(RegExp(r'(?<![A-Za-z])A(?![A-Za-z])'));
+    return s == scene || name.isEmpty || at < 0 ? s : s.replaceRange(at, at + 1, name);
+  }
 
-  /// 화면에 보일 이름. 상대 이름은 한국어 이름([speakersKo])을 화면 언어로 옮겨 보인다 — 배우는 사람이 아직 라오 글자를 못 읽는다(2026-12-25).
-  /// 옮긴 것이 없으면 라오어 이름 그대로.
   String speakerName(String sp) {
     final raw = speakers[sp] ?? sp;
+    // 한국어 이름이 원고에 있으면 화면 언어로 옮겨 보인다. 옮긴 것이 없으면 이름표([UiLang.speaker])나 원래 글자
     final ko = speakersKo[sp] ?? '';
     if (ko.isNotEmpty) {
       final shown = showText(ko);
       if (shown.isNotEmpty && (UiLang.isKo || shown != ko)) return shown;
     }
     if (raw.contains('{name}')) return LearnerPrefs.name.value.isNotEmpty ? LearnerPrefs.name.value : '나';
-    return raw.replaceAll(RegExp(r'[{}]'), '');
+    return UiLang.speaker(raw.replaceAll(RegExp(r'[{}]'), ''));
   }
 
   /// 편 순서 키: survival → a → b → c, 번호 순.
@@ -269,7 +284,7 @@ class DialogueService {
     _loaded = true;
     // 서버에 더 새 원고가 있으면 뒤에서 받아 다시 읽는다(없거나 실패하면 그대로) — 2026-11-18 일본어앱 113·114 와 같게
     ScriptSync.instance.refresh().then((changed) async {
-      if (!changed && ScriptSync.instance.rev == before) return; // 읽는 사이에 시작 때의 받기가 끝났을 수도 있다
+      if (!changed && ScriptSync.instance.rev == before) return; // 읽는 사이에 받기가 끝났을 수도 있다
       await _readAll();
       revision.value++;
     });
@@ -284,7 +299,7 @@ class DialogueService {
     await sync.init();
     final manifest = await AssetManifest.loadFromAssetBundle(tvBundle);
     final pat = RegExp(r'^assets/data/dialogues/R[0-4]/[^/]+/[^/]+\.json$');
-    // 매니페스트 키는 통합 앱이면 packages/lao_universe/ 가 붙어 있다 — 접두를 떼고 견준다
+    // 매니페스트 키는 통합 앱이면 packages/<패키지>/ 가 붙어 있다 — 접두를 떼고 견준다
     final rels = <String>{
       for (final p in manifest.listAssets().map(stripAssetPrefix).where(pat.hasMatch)) p.substring('assets/data/'.length),
       ...sync.added.where((p) => pat.hasMatch('assets/data/$p')),
@@ -312,12 +327,6 @@ class DialogueService {
     return out;
   }
 
-  /// 레벨별 주제 목록(편이 있는 주제만, 고정 순서).
-  List<String> islandsOf(String region) {
-    final has = _byId.values.where((d) => !d.essential && d.region == region).map((d) => d.island).toSet();
-    return islands.where(has.contains).toList();
-  }
-
   /// 묶음 태그가 달린 편(필수 회화) — 묶음 이름별, 편 id 순. 회화 목록 맨 위 줄에 쓴다. 태그가 없어진 편은 주제 목록으로 내려간다.
   Map<String, List<Dialogue>> get essentials {
     final out = <String, List<Dialogue>>{};
@@ -328,6 +337,12 @@ class DialogueService {
       l.sort((a, b) => a.id.compareTo(b.id));
     }
     return out;
+  }
+
+  /// 레벨별 주제 목록(편이 있는 주제만, 고정 순서).
+  List<String> islandsOf(String region) {
+    final has = _byId.values.where((d) => !d.essential && d.region == region).map((d) => d.island).toSet();
+    return islands.where(has.contains).toList();
   }
 
   int count(String region) => _byId.values.where((d) => !d.essential && d.region == region).length;

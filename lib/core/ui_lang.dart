@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../services/script_sync.dart';
 import 'embed_env.dart';
+import 'lang.dart';
 import 'prefs.dart';
 
 /// 화면 언어(설명 언어) — 출시국에서 쓰는 말 가운데 고른다(사용자 지시 2026-12-03, 모든 언어앱 공통).
@@ -50,6 +51,10 @@ class UiLang {
   /// 바뀌면 앱 전체를 다시 그린다(embed.dart 가 듣는다).
   static final ValueNotifier<String> notifier = ValueNotifier<String>('ko');
 
+  /// 뜻풀이 묶음을 새로 받아 바꿔 끼울 때마다 1씩 오른다 — 이미 그려진 탭 화면이 듣고 다시 그린다
+  /// (첫 실행에 언어를 고른 뒤 묶음이 늦게 도착하면 홈 카드 제목이 한국어로 남았다, 12-09).
+  static final ValueNotifier<int> contentRev = ValueNotifier<int>(0);
+
   static const _key = 'ui_lang', _oldKey = 'app_lang'; // 옛 값 ko·en·ja·zh(4개 언어 때)
   static Map<String, String> _s = const {};
 
@@ -69,9 +74,8 @@ class UiLang {
       if (c != null) await p.setString(_key, c);
     }
     chosen = c != null;
-    // 아직 안 골랐으면 기기 언어로 짐작해 둔다 — 첫 실행의 내려받기 화면이 언어 고르기보다 먼저 나온다(12-25). chosen 은 false 그대로라 고르기 화면은 나온다.
-    final use = c ?? guess();
-    code = has(use) ? use : 'ko';
+    // 아직 고르지 않았으면 기기 언어로 시작한다(첫 실행 내려받기 화면이 그 언어로 보이게) — 고르기 화면의 기본 선택과 같다
+    code = c != null && has(c) ? c : (c == null ? guess() : 'ko');
     await _load();
     notifier.value = code;
   }
@@ -93,28 +97,47 @@ class UiLang {
     notifier.value = code;
   }
 
-  /// 서버 원고를 새로 받은 뒤 화면 문구 묶음을 다시 읽는다(읽는 동안은 있던 것을 그대로 쓴다).
-  static Future<void> reload() async {
-    final c = code;
-    if (c == 'ko') return;
+  // ── 회화 이름표(사용자 지시 2026-12-25: 화면 언어에서 읽을 수 없는 글자로 남기지 않는다) ──
+  // `i18n/speaker_names.json` = {태국어 이름: {latn, ko, ja, zh-Hant, my, km, lo, hi, kk, mn}}. 로마자를 쓰는 언어는 latn.
+  // 새 이름표는 tools/newdlg/name_speakers.py 에 넣고 이 표에도 적는다(test/ui_lang_test.dart 가 빠진 이름을 잡는다).
+  static Map<String, dynamic> _names = const {};
+
+  /// 태국어 이름표 → 화면 언어 글자. 표에 없으면 그대로.
+  static String speaker(String th) {
+    final e = _names[th];
+    return e is Map ? (e[code] ?? e['latn'] ?? th) as String : th;
+  }
+
+  static Future<void> _loadNames() async {
     try {
-      final s = parse(await ScriptSync.instance.load('i18n/$c.json'));
-      if (c == code) _s = s;
-    } catch (_) {/* 있던 것 그대로 */}
+      _names = json.decode(await ScriptSync.instance.load('i18n/speaker_names.json')) as Map<String, dynamic>;
+    } catch (_) {/* 없으면 태국 글자 그대로 */}
+  }
+
+  /// 서버 원고를 새로 받은 뒤 화면 문구·이름표를 다시 읽는다(읽는 동안 지금 것을 비우지 않는다).
+  static Future<void> reload() async {
+    await _loadNames();
+    final want = code;
+    if (want == 'ko') return;
+    try {
+      final s = parse(await ScriptSync.instance.load('i18n/$want.json'));
+      if (want == code) _s = s;
+    } catch (_) {}
   }
 
   static Future<void> _load() async {
-    // 먼저 비우지 않고 다 읽은 뒤 한꺼번에 바꾼다. 그사이 언어가 또 바뀌었으면 버린다(uk 12-25 ④)
-    final c = code;
+    // 다 읽은 다음 한꺼번에 바꾼다 — 먼저 비우면 그사이 한국어가 비친다
+    final want = code;
+    await _loadNames();
     var s = const <String, String>{};
-    if (c != 'ko') {
+    if (want != 'ko') {
       try {
-        s = parse(await ScriptSync.instance.load('i18n/$c.json'));
+        s = parse(await ScriptSync.instance.load('i18n/$want.json'));
       } catch (_) {/* 묶음이 없으면 한국어 그대로 */}
-      if (c != code) return;
     }
+    if (want != code) return; // 읽는 사이 언어가 바뀜 — 새 언어 쪽이 바꾼다
     _s = s;
-    if (c == 'ko') return;
+    if (want == 'ko') return;
     await _loadContent(fetch: true);
   }
 
@@ -130,9 +153,8 @@ class UiLang {
   /// 뜻풀이 묶음을 하나라도 받았는가 — 받은 뒤에만 번역 언어에서 한글 독음을 숨긴다.
   static bool get hasContent => _content;
 
-  /// 파일 이름에 이 언어 접두(`lo_`) — 통합 앱에서 태국어 묶음과 서로 덮어쓰지 않게. 단독 앱의 옛 이름(`th_`, 빌드 7 까지)은 한 번 옮긴다.
   static Future<File> _contentFile(String c) async =>
-      File(adoptLegacy((await getApplicationSupportDirectory()).path, 'th_i18n_content_$c.json', '${storePrefix}i18n_content_$c.json'));
+      File(adoptLegacy((await getApplicationSupportDirectory()).path, '${Lang.legacyStore}_i18n_content_$c.json', '${storePrefix}i18n_content_$c.json'));
 
   static Future<void> _loadContent({required bool fetch}) async {
     final c = <String, String>{};
@@ -156,6 +178,7 @@ class UiLang {
     _t = t;
     _content = got;
     _memo.clear();
+    if (!fetch) contentRev.value++;
     if (fetch && want != 'ko') {
       if (want != 'en') _fetchContent('en').ignore();
       _fetchContent(want).ignore();
@@ -183,11 +206,11 @@ class UiLang {
   static Future<void> _fetchContent(String c) async {
     try {
       final p = await Prefs.getInstance();
-      final tagKey = 'i18n_content_etag_$c';
+      final tagKey = '${Lang.contentTagKey}$c';
       final f = await _contentFile(c);
       final tag0 = p.getString(tagKey);
       final r = await http.get(
-        Uri.parse('https://auth.talkverse.uk/art/script/lo/i18n_content/$c.json'),
+        Uri.parse('https://auth.talkverse.uk/art/script/${Lang.code}/i18n_content/$c.json'),
         headers: {if (f.existsSync() && tag0 != null) 'If-None-Match': tag0},
       ).timeout(const Duration(seconds: 40));
       if (r.statusCode != 200) return;
@@ -233,6 +256,10 @@ class UiLang {
 
   /// 고른 언어 묶음에서 찾는다. 없으면 null.
   static String? lookup(String ko) => _s[ko];
+
+  /// 시험용 — 묶음을 직접 넣는다.
+  @visibleForTesting
+  static void debugNames(Map<String, dynamic> names) => _names = names;
 
   /// 시험용 — 묶음을 직접 넣는다.
   @visibleForTesting

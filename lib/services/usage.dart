@@ -7,12 +7,9 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../core/backend.dart';
 import '../data/account.dart';
 import '../usage_log.dart';
-import 'audio_service.dart';
-import 'dialogue_audio.dart';
-import 'tts_service.dart';
 
 /// 화면 열람 기록(~/talkverse/_shared/talkverse_usage/USAGE_LOG.md, 2026-11-28) — 학습 화면 한 단위를 열 때 한 줄.
-/// 화면 ID 는 `tools/usage_catalog.py` 가 내보내는 목록(tool/usage_catalog.json)과 글자까지 같아야 한다 — 여기를 고치면 그 도구도 함께.
+/// 화면 ID 는 `tools/usage_catalog_th.py(라오어는 usage_catalog.py)` 가 내보내는 목록(tool/usage_catalog.json)과 글자까지 같아야 한다 — 여기를 고치면 그 도구도 함께.
 ///   회화 편 = 편 id(r1_life_a1) · 언어감각 = sense/<회 id> · 문법 = grammar/<과 id>(어조사 과 = grammar/sfp) · 자주 쓰는 문장 = l0/day<일차> · 말하기 시험 = opi/<주제 id>
 class Usage {
   Usage._();
@@ -73,15 +70,24 @@ class Usage {
   }
 }
 
+class UsagePause {
+  static void add(void Function() f) => _Flush.onPause.add(f);
+}
+
 class _Flush with WidgetsBindingObserver {
+  /// 앱이 뒤로 갈 때 부를 멈춤 함수들 — embed.dart 가 소리·녹음 서비스를 넣는다.
+  static final List<void Function()> onPause = [];
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused) {
       UsageLog.flush();
-      // 앱이 뒤로 가면 재생 중인 소리를 멈춘다(외부 리뷰 12-13). 마이크를 쓰는 화면은 이 앱에서 가려져 있다.
-      DialogueAudio.instance.stop().catchError((_) {});
-      AudioService.instance.stop().catchError((_) {});
-      TtsService.instance.stopSequence();
+      // 뒤로 가면 소리·녹음을 멈춘다(외부 리뷰 12-13 — 이용 기록만 보내고 재생은 계속되던 것)
+      for (final f in onPause) {
+        try {
+          f();
+        } catch (_) {}
+      }
     }
   }
 }

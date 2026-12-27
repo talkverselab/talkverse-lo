@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart' hide Text;
@@ -6,7 +7,6 @@ import '../core/tr_text.dart';
 import '../core/l10n.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
-import '../services/content_store.dart';
 import '../services/dialogue_service.dart';
 import '../services/ko_reading.dart';
 import '../services/script_sync.dart';
@@ -38,12 +38,15 @@ class EpisodeGrammarIntro extends StatefulWidget {
 
   static const max = 5;
   static List<GrammarPoint>? _points;
-  static final _lao = RegExp(r'[\u0E80-\u0EFF]+'); // 라오 글자
+  static int _rev = -1;
 
   static Future<List<GrammarPoint>> points() async {
-    if (_points != null) return _points!;
+    await ScriptSync.instance.init();
+    final rev = ScriptSync.instance.shownRev; // 서버 원고가 늦게 와도 다시 읽는다
+    if (_points != null && _rev == rev) return _points!;
+    _rev = rev;
     const a = 'assets/data/grammar/lessons.json';
-    final j = json.decode(await ScriptSync.instance.loadOr(a, () => ContentStore.instance.loadString(a))) as Map<String, dynamic>;
+    final j = json.decode(await ScriptSync.instance.load(a.replaceFirst('assets/data/', ''))) as Map<String, dynamic>;
     return _points = parse(j);
   }
 
@@ -56,7 +59,7 @@ class EpisodeGrammarIntro extends StatefulWidget {
         final form = it['form'] as String? ?? '';
         // 「…」로 끊긴 틀·여러 낱말 나열은 그대로 찾을 수 없다 — 「A / B」 꼴의 낱말 하나짜리만 쓴다
         if (form.contains('…') || form.contains('+')) continue;
-        final words = [for (final p in form.split('/')) p.trim()].where((w) => _lao.stringMatch(w) == w && w.length >= 2).toList();
+        final words = [for (final p in form.split('/')) p.trim()].where((w) => Lang.letters.stringMatch(w) == w && w.length >= 2).toList();
         if (words.isEmpty || !seen.add(words.first)) continue;
         out.add(GrammarPoint(form, it['nameKo'] as String? ?? '', it['desc'] as String? ?? '', words));
       }
@@ -158,7 +161,7 @@ class _EpisodeGrammarIntroState extends State<EpisodeGrammarIntro> {
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(h.turn.th, style: const TextStyle(color: AppColors.khram, fontSize: 16, fontWeight: FontWeight.w700, height: 1.4)),
-                        if (h.turn.rd.isNotEmpty) KoReadingText(h.turn.rd, style: const TextStyle(color: AppColors.thongDeep, fontSize: 12)),
+                        if (h.turn.rd.isNotEmpty) KoReadingText(h.turn.rd, th: h.turn.th, style: const TextStyle(color: AppColors.thongDeep, fontSize: 12)),
                         Text(h.turn.ko, style: const TextStyle(color: AppColors.khramLight, fontSize: 12.5)),
                       ]),
                     ),

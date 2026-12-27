@@ -10,7 +10,8 @@ import 'thai_decor.dart';
 import '../core/l10n.dart';
 
 /// 단어 상세 하단 시트.
-Future<void> showVocabSheet(BuildContext context, VocabEntry entry) {
+/// [here] = 이 문장에서의 뜻(태국어앱 자료에만 있다).
+Future<void> showVocabSheet(BuildContext context, VocabEntry entry, {String here = ''}) {
   return showModalBottomSheet(
     context: context,
     backgroundColor: AppColors.cream,

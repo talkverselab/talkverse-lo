@@ -513,6 +513,7 @@
 "모두 받았어요": "All downloaded",
 "파일 {0}개를 받지 못했어요.": "{0} files could not be downloaded.",
 "앱 열기": "Open the app",
-"그만 받기": "Stop downloading"
+"그만 받기": "Stop downloading",
+"구독은 계정을 지워도 해지되지 않아요. 스토어(App Store · Google Play)에서 따로 해지해 주세요.": "Deleting your account doesn't cancel your subscription. Please cancel it separately in the store (App Store · Google Play)."
 }
 }

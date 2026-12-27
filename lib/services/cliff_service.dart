@@ -6,19 +6,19 @@ import '../core/tr_text.dart';
 import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../core/embed_env.dart';
+import '../core/lang.dart';
 
-/// 라오어 절벽 기준(2026-12-08 산출, data/cliff/lo_cliff_summary.json 의 plain): 누적 55/60/70/80% 에 닿는 순위가 R1~R4 의 끝, R5 는 1,500위에서 끊는다.
-/// 자료 `lo_cliff_words.json` 의 구간(g)·끝(ends)과 같아야 한다 — 시험 cliff_test 가 맞춰 본다. 경계를 바꾸면 tools/cliff/to_app.py 와 함께.
-const int kWordCap = 1500;
-const List<int> kWordCliffs = [306, 408, 716, 1268];
-const List<double> kWordCliffPct = [55, 60, 70, 80];
-const double kWordCapPct = 82.7;
+/// 절벽 기준 — 언어마다 다른 경계는 lib/core/lang.dart 한 곳에만 둔다.
+const int kWordCap = Lang.wordCap;
+const List<int> kWordCliffs = Lang.cliffs;
+const List<double> kWordCliffPct = Lang.cliffPct;
+const double kWordCapPct = Lang.capPct;
 
 /// 화면 이름(사용자 2026-12-01): R1~R5 → L0·L0·L1·L2·L3(사용자 2026-12-03 「L0~L4 로 합침」 — L0A·L0B 구분을 없앰, 구간 끝값은 그대로). 내부 키는 R1~R5 그대로(저장된 학습 기록).
-const List<String> kCliffNames = ['L0', 'L1', 'L2', 'L3', 'L4']; 
+const List<String> kCliffNames = ['L0', 'L1', 'L2', 'L3', 'L4']; // 12-03 새 경계부터 R1~R5 = L0~L4
 
-/// 단어 → 절벽구간(R1~R5) 조회. 데이터 = assets/data/wordsets/lo_cliff_words.json(`tools/cliff/to_app.py`).
-/// 순위 밖이면서 회화에 있는 단어는 'C'(회화) 로 본다.
+/// 단어 → 절벽구간(R1~R5) 조회. 데이터 = assets/data/wordsets/<언어>_cliff_words.json.
+/// 2,000위 밖이면서 회화·단어장에 있는 단어는 'C'(회화) 로 본다. 절벽 단어·루트 단어·단어장이 같은 구간 표시를 쓴다.
 class CliffService {
   CliffService._();
   static final CliffService instance = CliffService._();
@@ -31,7 +31,7 @@ class CliffService {
 
   Future<void> _load() async {
     try {
-      final j = json.decode(await tvBundle.loadString('assets/data/wordsets/lo_cliff_words.json')) as Map<String, dynamic>;
+      final j = json.decode(await tvBundle.loadString('assets/data/wordsets/${Lang.code}_cliff_words.json')) as Map<String, dynamic>;
       for (final m in (j['words'] as List).cast<Map<String, dynamic>>()) {
         _rank[m['w'] as String] = m['r'] as int;
       }
@@ -41,11 +41,11 @@ class CliffService {
     } catch (_) {}
   }
 
-  int? rankOf(String word) => _rank[word.trim()];
+  int? rankOf(String word) => _rank[Lang.renamed[word.trim()] ?? word.trim()];
 
   /// 'R1'~'R5' · 'C'(2,000위 밖 회화 단어) · null(모름).
   String? regionOf(String word) {
-    final r = _rank[word.trim()];
+    final r = _rank[Lang.renamed[word.trim()] ?? word.trim()];
     if (r != null) return regionOfRank(r);
     return _conv.contains(word.trim()) ? 'C' : null;
   }

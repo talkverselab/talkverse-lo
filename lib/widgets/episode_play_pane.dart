@@ -1,5 +1,4 @@
-import '../services/tts_service.dart';
-import '../core/lao_scope.dart';
+import '../core/lang.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart' hide Text;
@@ -12,6 +11,7 @@ import '../core/thai_font.dart';
 import '../core/theme.dart';
 import '../screens/dialogue_card_screen.dart';
 import '../services/art_service.dart';
+import '../services/tts_service.dart';
 import '../services/content_sync.dart';
 import '../services/dialogue_service.dart';
 import '../services/learner_prefs.dart';
@@ -23,14 +23,14 @@ import 'lemma_text.dart';
 
 /// 태국어 본문 글꼴(설정의 태국어 폰트 적용) — 다른 위젯도 같은 헬퍼를 쓴다.
 TextStyle thStyle({double fontSize = 16, FontWeight fontWeight = FontWeight.w800, Color color = AppColors.khram, double height = 1.35}) =>
-    TextStyle(fontSize: fontSize, fontWeight: fontWeight, color: color, height: height < 1.55 ? 1.55 : height, fontFamily: ThaiFontPrefs.family, fontFamilyFallback: AppTheme.fontFallback); // 라오 글자는 위아래 부호가 높아 줄 높이 1.55 이상(외부 리뷰 12-13)
+    TextStyle(fontSize: fontSize, fontWeight: fontWeight, color: color, height: height < Lang.minLineHeight ? Lang.minLineHeight : height, fontFamily: ThaiFontPrefs.family, fontFamilyFallback: AppTheme.fontFallback);
 
 const List<BoxShadow> kCutShadow = [BoxShadow(color: Color(0x1A5A3E28), blurRadius: 8, offset: Offset(0, 3), spreadRadius: -1)];
 
 /// 「모든 문장 듣기」 재생 패널 — Grok UXUI 시안 02 「만화책 읽기형」(일본어앱에서 이식, 2026-11-03).
 ///
 /// 장면 컷이 주인공. 아이패드(가로 720 이상): 왼쪽 = 대화 스크립트 목록, 오른쪽 = 큰 장면 컷(말풍선) + 현재 문장 캡션.
-/// 폰: 장면 컷이 위, 스크립트가 아래. 하단 고정 컨트롤 = ▶ 재생 · 진행 슬라이더 · 속도 · 자막 단계(라오/독음/한국어).
+/// 폰: 장면 컷이 위, 스크립트가 아래. 하단 고정 컨트롤 = ▶ 재생 · 진행 슬라이더 · 속도 · 자막 단계(배우는 말/독음/한국어).
 /// 그림: uk 장면 컷(`/art/th/scene`) → 턴 `art` → 핵심 단어 그림 → 장면 카드.
 /// `autoPlay: false` 면 편 화면(읽기 모드)으로도 쓴다 — 같은 레이아웃에서 ▶ 를 누르면 순차 재생.
 class EpisodePlayPane extends StatefulWidget {
@@ -88,7 +88,7 @@ class _EpisodePlayPaneState extends State<EpisodePlayPane> {
     while (mounted && my == _session && _i < d.turns.length) {
       final t = d.turns[_i];
       _scrollTo(_i);
-      if (DialogueAudio.instance.line(d.id, t.num, script: t.th) != null || _ttsText(t).isNotEmpty) {
+      if (DialogueAudio.instance.turnLine(d.id, t) != null || _ttsText(t).isNotEmpty) {
         await speakTurn(d, t, rate: _rate);
       } else {
         await Future.delayed(const Duration(milliseconds: 900)); // 침묵 턴
@@ -139,7 +139,7 @@ class _EpisodePlayPaneState extends State<EpisodePlayPane> {
   /// TTS 용 본문: 괄호 지시·{name} 자리·555(웃음) 제거.
   static String _ttsText(DialogueTurn t) {
     var s = LearnerPrefs.fill(t.th).replaceAll(RegExp(r'[（(][^)）]*[)）]'), '');
-    s = s.replaceAll(RegExp(r'5{3,}'), 'ຮ່າໆ').replaceAll(RegExp(r'[…~]+'), ' ').trim();
+    s = s.replaceAll(RegExp(r'5{3,}'), Lang.laugh).replaceAll(RegExp(r'[…~]+'), ' ').trim();
     return s;
   }
 
@@ -307,8 +307,8 @@ class _Script extends StatelessWidget {
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         LemmaText(turn: t, text: LearnerPrefs.fill(t.th), style: thStyle(fontSize: on ? 17 : 15.5)),
-                        if (showRd && t.rd.isNotEmpty) KoReadingText(LearnerPrefs.fill(t.rd, ko: true), style: const TextStyle(fontSize: 11.5, color: AppColors.thongDeep)),
-                        if (showKo) Text(LearnerPrefs.fill(t.ko, ko: true), style: const TextStyle(fontSize: 12.5, color: AppColors.khramLight, height: 1.35)),
+                        if (showRd && t.rd.isNotEmpty) KoReadingText(LearnerPrefs.fill(t.rd, ko: true), th: t.th, style: const TextStyle(fontSize: 11.5, color: AppColors.thongDeep)),
+                        if (showKo) Text(LearnerPrefs.fill(showText(t.ko), ko: true), style: const TextStyle(fontSize: 12.5, color: AppColors.khramLight, height: 1.35)),
                         if (on && t.note.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text('💡 ${showNote(t.note)}', style: const TextStyle(fontSize: 11, color: AppColors.kluayMaiDeep, height: 1.35))),
                       ]),
                     ),
@@ -397,8 +397,8 @@ class _Caption extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               LemmaText(turn: turn, text: LearnerPrefs.fill(turn.th), style: thStyle(fontSize: wide ? 21 : 18)),
-              if (showRd && turn.rd.isNotEmpty) KoReadingText(LearnerPrefs.fill(turn.rd, ko: true), style: const TextStyle(fontSize: 12.5, color: AppColors.thongDeep)),
-              if (showKo) Padding(padding: const EdgeInsets.only(top: 2), child: Text(LearnerPrefs.fill(turn.ko, ko: true), style: const TextStyle(fontSize: 13.5, color: AppColors.khramLight, height: 1.35))),
+              if (showRd && turn.rd.isNotEmpty) KoReadingText(LearnerPrefs.fill(turn.rd, ko: true), th: turn.th, style: const TextStyle(fontSize: 12.5, color: AppColors.thongDeep)),
+              if (showKo) Padding(padding: const EdgeInsets.only(top: 2), child: Text(LearnerPrefs.fill(showText(turn.ko), ko: true), style: const TextStyle(fontSize: 13.5, color: AppColors.khramLight, height: 1.35))),
               if (turn.lemmas.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: LemmaChips(turn: turn, compact: !wide)),
             ]),
           ),
@@ -472,8 +472,8 @@ class _ControlBar extends StatelessWidget {
     final subs = Row(mainAxisSize: MainAxisSize.min, children: [
       Text(tr('자막'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.khram)),
       const SizedBox(width: 4),
-      chip('ລາວ', true, null, fixed: true),
-      if (kLoReading) chip(tr('독음'), showRd, onRd),
+      chip(Lang.native, true, null, fixed: true),
+      if (Lang.hasReading) chip(tr('독음'), showRd, onRd),
       chip(tr('한국어'), showKo, onKo),
     ]);
     final speed = Row(mainAxisSize: MainAxisSize.min, children: [
@@ -487,7 +487,6 @@ class _ControlBar extends StatelessWidget {
           ? Row(children: [
               playBtn,
               const SizedBox(width: 10),
-              const NoVoiceNote(),
               Expanded(child: slider),
               Text('${index + 1}/$total', style: const TextStyle(fontSize: 11, color: AppColors.thongDeep)),
               const SizedBox(width: 12),
@@ -512,7 +511,7 @@ class SceneCut extends StatelessWidget {
   const SceneCut({super.key, required this.dialogue, required this.turn, this.bubble = false});
 
   Future<_ArtPick?> _pick() async {
-    // 1) 장면 컷(uk /art/lo/scene, 대사를 컷 수로 고르게 나눔) → 2) 턴 art → 3) 단어 그림 → 4) 장면 카드
+    // 1) 장면 컷(uk /art/th/scene, A·B 한 쌍당 1장) → 2) 턴 art → 3) 단어 그림 → 4) 장면 카드
     final scene = await ArtService.instance.sceneCut(dialogue.id, turn.num, total: dialogue.turns.length, large: true);
     if (scene != null) return _ArtPick(scene, null);
     if (turn.art != null) return _ArtPick(turn.art!, null);
@@ -520,7 +519,7 @@ class SceneCut extends StatelessWidget {
       final u = await ArtService.instance.urlFor(w);
       if (u != null) return _ArtPick(u, w);
     }
-    final inText = await ArtService.instance.urlInText(turn.th);
+    final inText = await ArtService.instance.urlInWords([for (final l in turn.lemmas) l.surface]);
     if (inText != null) return _ArtPick(inText.value, inText.key);
     if (dialogue.art != null) return _ArtPick(dialogue.art!, null);
     return null;
@@ -626,8 +625,7 @@ class _SceneCard extends StatelessWidget {
   }
 }
 
-
-/// 이 기기에 라오어 음성이 없을 때의 한 줄 안내 — 소리 없이 넘어가는 것을 고장으로 보지 않게.
+/// 이 기기에 배우는 말의 음성이 없을 때의 한 줄 안내 — 소리 없이 넘어가는 것을 고장으로 보지 않게(외부 리뷰 12-13, lo 이식).
 class NoVoiceNote extends StatelessWidget {
   const NoVoiceNote({super.key});
   @override
@@ -639,7 +637,7 @@ class NoVoiceNote extends StatelessWidget {
           ? const SizedBox.shrink()
           : Padding(
               padding: const EdgeInsets.only(bottom: 4, right: 8),
-              child: Text(tr('이 기기에는 라오어 음성이 없어 소리가 나지 않아요. 글로 읽어 주세요.'),
+              child: Text(Lang.noVoice,
                   style: const TextStyle(fontSize: 11.5, color: AppColors.thongDeep)),
             ),
     );

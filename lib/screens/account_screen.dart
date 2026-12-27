@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -73,7 +74,7 @@ class _AccountScreenState extends State<AccountScreen> {
           builder: (_, _, _) => _card([
             Text(tr('이용권'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.kluayMai)),
             const SizedBox(height: 6),
-            Text(Entitlement.premium ? tr('라오어 이용 중') : tr('이용권이 없어요'),
+            Text(Entitlement.premium ? Lang.inUse : tr('이용권이 없어요'),
                 style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.khram)),
             const SizedBox(height: 10),
             Row(children: [
@@ -149,12 +150,8 @@ class _AccountScreenState extends State<AccountScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tr('계정 삭제')),
-        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(tr('Talkverse 계정과 개인정보를 지우고 모든 기기에서 로그아웃해요. 되돌릴 수 없어요. 이 폰의 학습 기록은 남아요.')),
-          const SizedBox(height: 10),
-          // 외부 리뷰 12-13 — 계정을 지워도 스토어 구독은 그대로다
-          Text(tr('구독은 계정을 지워도 해지되지 않아요. 스토어의 구독 설정에서 따로 해지해 주세요.'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-        ]),
+        // 구독은 계정 삭제로 해지되지 않는다 — 스토어에서 따로(외부 리뷰 12-13)
+        content: Text('${tr('Talkverse 계정과 개인정보를 지우고 모든 기기에서 로그아웃해요. 되돌릴 수 없어요. 이 폰의 학습 기록은 남아요.')}\n\n${tr('구독은 계정을 지워도 해지되지 않아요. 스토어(App Store · Google Play)에서 따로 해지해 주세요.')}'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('취소'))),
           TextButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('삭제'), style: const TextStyle(color: Color(0xFFB00020)))),

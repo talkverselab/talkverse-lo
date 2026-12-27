@@ -15,6 +15,7 @@ import '../core/theme.dart';
 import '../services/dialogue_service.dart';
 import '../services/learner_prefs.dart';
 import '../widgets/episode_play_pane.dart';
+import '../widgets/thai_font_action.dart';
 import 'dialogue_card_screen.dart';
 import '../services/usage.dart';
 
@@ -33,10 +34,10 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
   @override
   void initState() {
     super.initState();
-    DialogueService.instance.revision.addListener(_onRevision); // 서버 원고가 바뀌면(필수 태그 포함) 목록을 다시 그린다
     DialogueService.instance.ensureLoaded().then((_) {
       if (mounted) setState(() => _loading = false);
     });
+    DialogueService.instance.revision.addListener(_onRevision); // 서버 원고가 바뀌면(필수 태그 포함) 목록을 다시 그린다
   }
 
   void _onRevision() {
@@ -60,7 +61,7 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
         backgroundColor: AppColors.cream,
         foregroundColor: AppColors.khram,
         elevation: 0,
-        title: Text(tr('새 회화'), style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 16)),
+        title: Text(tr('회화'), style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 16)),
         actions: [
           if (hasR0)
             Padding(
@@ -218,7 +219,7 @@ class _LevelHeader extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(4, 10, 4, 6),
         child: Row(children: [
-          Text(lv.replaceFirst('R', 'L'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.kluayMaiDeep)), // 내부 R1 → 화면 L1
+          Text(DialogueService.levelLabel(lv), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.kluayMaiDeep)),
           const SizedBox(width: 8),
           Text(tr(DialogueService.levelKo[lv] ?? lv), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.khram)),
           const SizedBox(width: 8),
@@ -255,8 +256,11 @@ class DialogueListScreen extends StatelessWidget {
   final String island;
   const DialogueListScreen({super.key, required this.region, required this.island});
 
+  /// 서버 원고가 늦게 와도 열려 있는 목록이 새것으로 바뀐다(2026-12-25).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ValueListenableBuilder<int>(valueListenable: DialogueService.instance.revision, builder: (context, _, _) => _page(context));
+
+  Widget _page(BuildContext context) {
     final svc = DialogueService.instance;
     final list = svc.list(region: region, island: island);
     return Scaffold(
@@ -345,6 +349,7 @@ class _DialogueScreenState extends State<DialogueScreen> {
               style: const TextStyle(color: AppColors.thongDeep, fontSize: 10, letterSpacing: 1)),
         ]),
         actions: [
+          const ThaiFontAction(),
           if (!_locked) IconButton(
             tooltip: tr('그림 카드(글자 없이)'),
             icon: const Icon(Icons.style_outlined, color: AppColors.kluayMai),
@@ -352,7 +357,9 @@ class _DialogueScreenState extends State<DialogueScreen> {
           ),
         ],
       ),
-      body: _locked
+      body: ValueListenableBuilder<String>(
+        valueListenable: ThaiFontPrefs.id,
+        builder: (context, _, _) => _locked
             ? _LockedEpisode(onBought: () => setState(() {}))
             : _step == 0
             ? EpisodeWordIntro(key: ValueKey('w${d.id}'), dialogue: d, onDone: () => setState(() => _step = 1))
@@ -386,6 +393,7 @@ class _DialogueScreenState extends State<DialogueScreen> {
                   ),
                 ),
               ]),
+      ),
     );
   }
 }
@@ -429,9 +437,12 @@ class _PlayFull extends StatelessWidget {
           foregroundColor: AppColors.khram,
           elevation: 0,
           title: Text('${dialogue.emoji} ${showText(dialogue.title)}', style: const TextStyle(color: AppColors.khram, fontWeight: FontWeight.w800, fontSize: 15)),
-          actions: const [KoReadingToggleAction()],
+          actions: const [KoReadingToggleAction(), ThaiFontAction()],
         ),
-        body: EpisodePlayPane(dialogue: dialogue, initialIndex: at),
+        body: ValueListenableBuilder<String>(
+          valueListenable: ThaiFontPrefs.id,
+          builder: (context, _, _) => EpisodePlayPane(dialogue: dialogue, initialIndex: at),
+        ),
       );
 }
 
@@ -481,7 +492,7 @@ class _Bubble extends StatelessWidget {
                 ]),
                 const SizedBox(height: 4),
                 LemmaText(turn: t, text: LearnerPrefs.fill(t.th), style: thStyle(fontSize: 18, color: me ? AppColors.bubbleAText : AppColors.bubbleBText, height: 1.4)),
-                if (t.rd.isNotEmpty && !silent) KoReadingText(LearnerPrefs.fill(t.rd, ko: true), style: const TextStyle(fontSize: 12, color: AppColors.thongDeep)),
+                if (t.rd.isNotEmpty && !silent) KoReadingText(LearnerPrefs.fill(t.rd, ko: true), th: t.th, style: const TextStyle(fontSize: 12, color: AppColors.thongDeep)),
                 const SizedBox(height: 3),
                 Text(LearnerPrefs.fill(showText(t.ko), ko: true), style: const TextStyle(fontSize: 13, color: AppColors.khramLight, height: 1.35)),
                 if (t.note.isNotEmpty) ...[

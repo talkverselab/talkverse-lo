@@ -1,5 +1,5 @@
+import '../core/lang.dart';
 import 'package:flutter/material.dart' hide Text;
-import '../core/lao_scope.dart';
 import '../core/tr_text.dart';
 
 import '../data/entitlement.dart';
@@ -35,6 +35,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
   @override
   void initState() {
     super.initState();
+    DialogueService.instance.revision.addListener(_onRevision); // 늦게 온 서버 원고
     _svc.ensureLoaded().then((_) {
       if (!mounted) return;
       setState(() {
@@ -43,6 +44,16 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
         _picking = _st.level != null && _st.course == null;
       });
     });
+  }
+
+  void _onRevision() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    DialogueService.instance.revision.removeListener(_onRevision);
+    super.dispose();
   }
 
   Future<void> _setLevel(String lv) async {
@@ -168,7 +179,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
     return [
       Text(tr('단계를 골라요'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.khram)),
       const SizedBox(height: 4),
-      Text(kLoGrammar ? tr('처음이면 1단계부터 권해요. 문법 레벨과는 따로예요.') : tr('처음이면 1단계부터 권해요.'), style: const TextStyle(fontSize: 12.5, color: AppColors.khramLight)),
+      Text(Lang.hasGrammar ? tr('처음이면 1단계부터 권해요. 문법 레벨과는 따로예요.') : tr('처음이면 1단계부터 권해요.'), style: const TextStyle(fontSize: 12.5, color: AppColors.khramLight)),
       const SizedBox(height: 12),
       for (final s in stages)
         for (final lv in [s.key])
@@ -752,7 +763,7 @@ class _CurriculumHomeCardState extends State<CurriculumHomeCard> {
       onTap: () => openPane(context, (_) => const CurriculumScreen()),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const GoldEmblem(text: 'ຮຽນ', size: 40, color: AppColors.kluayMaiDeep),
+          const GoldEmblem(text: Lang.studyWord, size: 40, color: AppColors.kluayMaiDeep),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

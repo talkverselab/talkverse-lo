@@ -88,6 +88,5 @@ flutter:
     - assets/data/dialogues/R3/work/
     - assets/data/wordsets/
     - assets/data/i18n/   # 화면 문구 번역 묶음(tools/i18n/pack_ui.py)
-    - assets/data/content_manifest.json
     - assets/data/script_rev.json
     - assets/audio/

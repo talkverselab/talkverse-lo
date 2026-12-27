@@ -27,8 +27,8 @@ void main() {
       ],
     });
     final a = DialogueAudio.instance;
-    expect([for (final t in d.turns) a.line('x', t.num, script: t.th) != null], [false, true, true]);
-    expect([for (final t in d.turns) a.line('x', t.num, script: d.view(t).th) != null], [false, true, true]);
+    expect([for (final t in d.turns) a.line('x', t.num, scripts: [t.th]) != null], [false, true, true]);
+    expect([for (final t in d.turns) a.line('x', t.num, scripts: [d.view(t).th]) != null], [false, true, true]);
     expect([for (final t in d.turns) d.view(t).th], ['ຂ້ອຍຮັກເຈົ້າ.', 'ຂອບໃຈ, ອາເລັກ!', 'ໄປ!']);
     expect([for (final t in d.turns) d.view(t).ko], ['사랑해.', '고마워, 알렉스!', '가자!']);
   });

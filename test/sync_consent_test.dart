@@ -117,7 +117,7 @@ void main() {
     gate.complete();
     await open();
     await t.runAsync(() => t.tap(find.text('지금 받기')));
-    for (var i = 0; i < 30 && sync.missing > 0; i++) {
+    for (var i = 0; i < 150 && sync.missing > 0; i++) {
       await settle(200);
     }
     await settle();

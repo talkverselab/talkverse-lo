@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -23,9 +24,10 @@ class SyncScreen extends StatefulWidget {
 class _SyncScreenState extends State<SyncScreen> {
   final _sync = ContentSync.instance;
   bool _left = false;
-  bool _started = false;
+  late bool _started = _sync.active; // 설정에서 다시 열었을 때 받는 중이면 진행률부터
   bool _listing = false; // 설정에서 열었을 때 목록을 받는 중
   int _failed = 0;
+  int _run = 0; // 앞선 받기가 늦게 끝나도 지금 받기의 화면을 바꾸지 않게
   late (int, int) _size = _sync.estimate; // 받는 동안 줄어들지 않게 시작할 때 값
 
   bool get _atStart => widget.next != null;
@@ -33,7 +35,11 @@ class _SyncScreenState extends State<SyncScreen> {
   @override
   void initState() {
     super.initState();
-    if (!_atStart) _list();
+    if (_started) {
+      _wait();
+    } else if (!_atStart) {
+      _list();
+    }
   }
 
   @override
@@ -58,8 +64,13 @@ class _SyncScreenState extends State<SyncScreen> {
       _failed = 0;
       _size = _sync.estimate;
     });
+    _wait();
+  }
+
+  void _wait() {
+    final run = ++_run;
     _sync.download().then((_) {
-      if (!mounted || _left) return;
+      if (!mounted || _left || run != _run) return;
       final left = _sync.missing;
       left > 0 ? setState(() => _failed = left) : _go();
     });
@@ -170,7 +181,7 @@ class _SyncScreenState extends State<SyncScreen> {
                 child: ValueListenableBuilder<SyncProgress>(
                   valueListenable: _sync.progress,
                   builder: (context, p, _) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    Text(tr('라오어유니버스'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: AppColors.kluayMaiDeep)),
+                    Text(Lang.appName, textAlign: TextAlign.center, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: AppColors.kluayMaiDeep)),
                     const SizedBox(height: 28),
                     Text(_started && _failed == 0 ? tr('내려받는 중') : tr('학습 자료 내려받기'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.khram)),
                     const SizedBox(height: 14),

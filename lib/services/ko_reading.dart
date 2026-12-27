@@ -1,4 +1,4 @@
-import '../core/lao_scope.dart';
+import '../core/lang.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -54,7 +54,7 @@ class KoReadingToggleAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!kLoReading) return const SizedBox.shrink(); // 독음 자료가 아직 없다
+    if (!Lang.hasReading) return const SizedBox.shrink(); // 독음 자료가 아직 없다
     final base = IconTheme.of(context).color ??
         Theme.of(context).colorScheme.onSurface;
     return ValueListenableBuilder<ReadingStyle>(
@@ -92,8 +92,9 @@ class KoReadingToggleAction extends StatelessWidget {
 
 /// 독음 텍스트 — 전역 설정에 따라 보이거나 숨긴다.
 class KoReadingText extends StatelessWidget {
-  const KoReadingText(this.reading, {super.key, this.style, this.textAlign});
+  const KoReadingText(this.reading, {super.key, this.th, this.style, this.textAlign});
 
+  final String? th; // 태국어앱이 성조를 그릴 때 쓰는 원문 — 라오어는 쓰지 않는다
   final String reading;
   final TextStyle? style;
   final TextAlign? textAlign;

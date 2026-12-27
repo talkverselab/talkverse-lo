@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -84,7 +85,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.khram)),
                   const SizedBox(height: 10),
                   Text(
-                    tr('로그인은 선택입니다. 계정 하나로 라오어유니버스와 Talkverse 언어 앱·한자유니버스, talkverse.uk 를 함께 씁니다.'),
+                    Lang.loginNote,
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 14, color: AppColors.khramLight, height: 1.5),
                   ),
@@ -108,7 +109,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Center(
                     child: TextButton(
                       onPressed: () => setState(() => emailOpen = !emailOpen),
-                      child: Text(tr('이메일로 로그인 (심사·테스트용)'), style: const TextStyle(fontSize: 12.5, color: AppColors.khramLight)),
+                      child: Text(tr('이메일로 로그인'), style: const TextStyle(fontSize: 12.5, color: AppColors.khramLight)),
                     ),
                   ),
                   if (emailOpen) ...[

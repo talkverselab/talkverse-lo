@@ -1,28 +1,32 @@
-import 'screens/ui_lang_select_screen.dart';
-import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'core/embed_env.dart';
 import 'core/l10n.dart';
-import 'core/platform.dart';
 import 'core/thai_font.dart';
 import 'core/theme.dart';
 import 'data/db/app_database.dart';
 import 'data/db/seed_loader.dart';
 import 'data/entitlement.dart';
 import 'data/purchase.dart';
+import 'core/lang.dart';
+import 'core/startup_extra.dart';
 import 'screens/main_screen.dart';
 import 'screens/start_screen.dart';
 import 'screens/sync_screen.dart';
+import 'screens/ui_lang_select_screen.dart';
 import 'services/auth_service.dart';
 import 'services/cliff_service.dart';
-import 'services/content_store.dart';
 import 'services/content_sync.dart';
 import 'services/script_sync.dart';
 import 'services/dev_notes.dart';
 import 'services/ko_reading.dart';
 import 'services/learner_prefs.dart';
+import 'core/display_feature_inset.dart';
 import 'services/update_service.dart';
+import 'services/tts_service.dart';
+import 'services/dialogue_audio.dart';
+import 'services/audio_service.dart';
 import 'widgets/dev_note_overlay.dart';
 import 'services/usage.dart';
 
@@ -35,13 +39,16 @@ export 'core/embed_env.dart' show embedded;
 late final AppDatabase appDb;
 bool _inited = false;
 
-/// 시작 일(서버 원고·그림 목록 등)의 결과 — null 이면 하는 중(시작 화면), 끝나면 내려받기 화면을 띄울지.
+/// 켤 때 할 일(낱말 채우기·서버 원고·그림 목록)의 결과 — null 이면 하는 중(시작 화면), 끝나면 내려받기 화면을 띄울지(2026-12-25).
 final ValueNotifier<bool?> _startup = ValueNotifier(null);
+
+/// 그림 목록을 기다리는 한도(처음 켤 때) — 넘으면 앱을 먼저 연다(그림은 주소로 바로 보이고, 내려받기는 다음에 켤 때 묻는다).
+const artWait = Duration(seconds: 5);
 
 /// 「다른 언어 배우기」 — 통합 앱이 넘긴 콜백(없으면 메뉴를 안 보인다).
 VoidCallback? switchLanguage;
 
-/// 초기화(runApp 제외). 여러 번 불러도 한 번만 한다. 서버를 기다리는 일은 [_startupWork] 가 화면을 그린 뒤에 한다.
+/// 초기화(runApp 제외). 여러 번 불러도 한 번만 한다. 시간이 걸리는 일은 기다리지 않고 뒤에서 한다([_startupWork]).
 Future<void> embedInit({bool standalone = false}) async {
   if (_inited) return;
   _inited = true;
@@ -52,14 +59,19 @@ Future<void> embedInit({bool standalone = false}) async {
   await _safe('독음', KoReadingPrefs.load);
   await _safe('화면 언어', AppLangPrefs.load);
   await _safe('학습자', LearnerPrefs.load);
+  await _safe('글꼴', ThaiFontPrefs.load);
   await _safe('메모', DevNotes.instance.load);
-  await _safe('로그인', AuthService.instance.init); // 저장된 상태만 읽음(새로 고침은 뒤에서)
-  CliffService.instance.ensureLoaded(); // 절벽구간 배지 — 기다리지 않음
+  await _safe('로그인', AuthService.instance.init); // 실패해도 앱은 뜬다(오프라인)
+  CliffService.instance.ensureLoaded().ignore(); // 절벽구간 배지 — 기다리지 않음
   Usage.init(); // 화면 열람 기록(기다리지 않음)
+  UsagePause.add(() => AudioService.instance.stop());
+  UsagePause.add(() => DialogueAudio.instance.stop());
+  UsagePause.add(() => TtsService.instance.stop());
+  startupExtra(); // 이 언어에만 있는 준비
   Purchase.ownStream = standalone; // 통합 앱이면 결제 스트림은 공용 결제가 넘겨준다
   Entitlement.configure(); // 스토어 상품(기다리지 않음) — 가격표 ~/talkverse/PRICING.md
   if (standalone) UpdateService.instance.loadCurrent(); // 앱 버전 표시(단독 앱만)
-  _startupWork().then((sync) => _startup.value = sync); // 기다리지 않는다 — 시작 화면을 먼저 그린다(uk 12-25)
+  _startupWork().then((v) => _startup.value = v, onError: (Object _) => _startup.value = false); // 기다리지 않는다 — 첫 화면이 먼저다
 }
 
 Future<void> _safe(String what, Future<void> Function() f) async {
@@ -70,31 +82,28 @@ Future<void> _safe(String what, Future<void> Function() f) async {
   }
 }
 
-/// 시간이 걸리는 시작 일 — 시작 화면을 그려 둔 채 함께 한다. 하나가 실패해도 앱은 열린다. 돌려주는 값 = 내려받기 화면을 띄울지.
+/// 시간이 걸리는 시작 일을 함께 한다. 하나가 실패하거나 늦어도 앱은 열린다. 돌려주는 값 = 내려받기 화면을 띄울지.
 Future<bool> _startupWork() async {
   // 회화 원고는 켤 때마다 무조건 서버 판을 확인해 받는다 — 그림·음성 내려받기(선택·「나중에」)와 따로(2026-11-18, 일본어앱 114 와 같게).
-  // 느린 망에서는 startupWait 까지만 기다리고 앱을 연다(받기는 뒤에서 이어지고, 끝나면 문구 묶음과 회화 목록을 다시 읽는다).
+  // 느린 망에서는 startupWait 까지만 기다리고 앱을 연다(받기는 뒤에서 이어지고, 끝나면 회화 목록을 다시 읽는다).
   Future<void> script() => ScriptSync.instance.refresh().then((changed) async {
-        if (changed) await UiLang.reload();
+        if (changed) await UiLang.reload(); // 새로 받은 화면 문구·이름표도 이번 실행부터
       }).timeout(ScriptSync.startupWait);
 
-  // 그림(장면 컷·단어 그림)·회화 음성 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작. 목록을 못 받으면 내려받기 화면 없이 연다.
+  // 그림(장면 컷·단어 그림)·회화 음성 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작
+  // 목록만 받는다 — 파일은 내려받기 화면에서 「지금 받기」를 눌러야 받는다. 한 번 물어본 뒤로는 원고와 같은 시간까지만 기다린다.
   var sync = false;
-  // 여기서는 목록만 받는다 — 파일은 내려받기 화면에서 「지금 받기」를 눌러야 받는다. 한 번 물어본 뒤로는 원고와 같은 시간까지만 기다린다.
   Future<void> art() async {
-    final wait = await ContentSync.instance.askedBefore() ? ScriptSync.startupWait : const Duration(seconds: 8);
+    final wait = await ContentSync.instance.askedBefore() ? ScriptSync.startupWait : artWait;
     sync = await ContentSync.instance.init(large: _isTablet(), female: LearnerPrefs.isFemale).timeout(wait);
   }
 
   await Future.wait([
-    _safe('옛 표 비우기', () => SeedLoader(appDb).seedIfNeeded()),
-    _safe('옛 콘텐츠 비우기', ContentStore.instance.init),
+    _safe('자료 표', () => SeedLoader(appDb).seedIfNeeded()),
     _safe('서버 원고', script),
     _safe('그림 목록', art),
   ]);
-  // 콘텐츠만 바뀐 수정은 APK 없이 받는다 — 받으면 화면들이 revision 을 듣고 다시 읽는다.
-  ContentStore.instance.refresh();
-  DevNotes.instance.flushQueue();
+  DevNotes.instance.flushQueue().ignore();
   return sync;
 }
 
@@ -116,18 +125,26 @@ Widget embedApp({VoidCallback? onSwitchLanguage}) {
 }
 
 class ThaiUniverseApp extends StatelessWidget {
-  /// null = 시작 일을 하는 중(시작 화면), true = 내려받기 화면부터, false = 바로.
-  final ValueListenable<bool?> startup;
-  const ThaiUniverseApp({super.key, this.startup = const AlwaysStoppedAnimation(false)});
+  /// 켤 때 할 일의 결과(null = 하는 중). 없으면 바로 다음 화면.
+  final ValueListenable<bool?>? startup;
+  const ThaiUniverseApp({super.key, this.startup});
+
+  // 첫 실행 차례(전 언어 공통 2026-12-08): 내용 내려받기 → 화면 언어 고르기 → 홈
+  static Widget _open(bool sync) => sync && !SyncScreen.passed
+      ? const SyncScreen(next: _FirstLang(child: MainScreen()))
+      : const _FirstLang(child: MainScreen());
 
   @override
   Widget build(BuildContext context) {
     // 표시 언어가 바뀌면 key 가 바뀌어 앱 전체가 새로 그려진다 (홈으로 돌아감).
     return ValueListenableBuilder<String>(
       valueListenable: UiLang.notifier,
-      builder: (context, lang, _) => MaterialApp(
+      builder: (context, lang, _) => ValueListenableBuilder<String>(
+        // 글꼴이 바뀌면 테마만 바뀐다(화면 위치는 그대로)
+        valueListenable: ThaiFontPrefs.id,
+        builder: (context, _, _) => MaterialApp(
           key: ValueKey(lang),
-          title: tr('라오어유니버스'),
+          title: Lang.appName,
           debugShowCheckedModeBanner: false,
           navigatorKey: DevNotes.instance.navigatorKey,
           navigatorObservers: [DevNotes.instance.observer],
@@ -139,19 +156,18 @@ class ThaiUniverseApp extends StatelessWidget {
             final mq = MediaQuery.of(context);
             return MediaQuery(
               data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2)),
-              child: Builder(builder: (c) => avoidDisplayFeatures(c, DevNoteOverlay(child: child ?? const SizedBox.shrink()), bg: AppColors.cream)), // 듀오 옆 상태 표시줄·경첩 비키기(core/platform.dart)
+              // 두 화면 기기(듀오)·옆 상태 표시 여백 — 모든 화면 공통(외부 리뷰 12-13, vi 와 같은 틀)
+              child: DisplayFeatureInset(child: DevNoteOverlay(child: child ?? const SizedBox.shrink())),
             );
           },
-          // 첫 실행 순서 = 내려받기 → 화면 언어 → 홈(12-08 정한 순서, uk 12-25). 내려받기 화면은 기기 언어로 짐작한 말로 보인다(UiLang.init).
-          home: ValueListenableBuilder<bool?>(
-            valueListenable: startup,
-            builder: (_, sync, _) => sync == null
-                ? const StartScreen()
-                : sync && !SyncScreen.passed
-                    ? const SyncScreen(next: _FirstLang(child: MainScreen()))
-                    : const _FirstLang(child: MainScreen()),
-          ), // 언어를 바꿔 다시 그릴 때 내려받기 화면을 또 띄우지 않음(th 와 같게)
+          home: startup == null
+              ? _open(false)
+              : ValueListenableBuilder<bool?>(
+                  valueListenable: startup!,
+                  builder: (_, sync, _) => sync == null ? const StartScreen() : _open(sync),
+                ),
         ),
+      ),
     );
   }
 }

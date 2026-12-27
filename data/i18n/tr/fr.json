@@ -513,6 +513,7 @@
 "모두 받았어요": "Tout est téléchargé",
 "파일 {0}개를 받지 못했어요.": "{0} fichiers n'ont pas pu être téléchargés.",
 "앱 열기": "Ouvrir l'app",
-"그만 받기": "Arrêter le téléchargement"
+"그만 받기": "Arrêter le téléchargement",
+"구독은 계정을 지워도 해지되지 않아요. 스토어(App Store · Google Play)에서 따로 해지해 주세요.": "Supprimer le compte n'annule pas l'abonnement. Résiliez-le séparément dans le store (App Store · Google Play)."
 }
 }

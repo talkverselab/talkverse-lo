@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lao_universe/core/embed_env.dart';
+import 'package:lao_universe/core/lang.dart';
 
 /// 기기 저장 이름 — 통합 앱에서 다른 언어(특히 바탕이 된 태국어앱)와 같은 파일·폴더를 쓰지 않는다.
 void main() {
@@ -21,7 +22,7 @@ void main() {
   test('단독 앱: 옛 th 이름을 한 번 옮긴다', () {
     seed();
     expect(File(adoptLegacy(root.path, 'th_x.json', 'lo_x.json')).readAsStringSync(), 'old');
-    expect(File('${adoptLegacy(root.path, 'th', packageStore)}/script/state.json').readAsStringSync(), 'old');
+    expect(File('${adoptLegacy(root.path, 'th', Lang.code)}/script/state.json').readAsStringSync(), 'old');
     expect(root.listSync().map((e) => e.path.split('/').last).toSet(), {'lo_x.json', 'lo'});
   });
 
@@ -35,7 +36,7 @@ void main() {
     seed();
     embedded = true;
     expect(File(adoptLegacy(root.path, 'th_x.json', 'lo_x.json')).existsSync(), isFalse);
-    expect(Directory(adoptLegacy(root.path, 'th', packageStore)).existsSync(), isFalse);
+    expect(Directory(adoptLegacy(root.path, 'th', Lang.code)).existsSync(), isFalse);
     expect(File('${root.path}/th_x.json').readAsStringSync(), 'old');
     expect(File('${root.path}/th/script/state.json').existsSync(), isTrue);
   });

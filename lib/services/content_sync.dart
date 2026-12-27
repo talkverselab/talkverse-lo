@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -14,7 +15,7 @@ import '../core/embed_env.dart';
 /// - 시작 때 매니페스트 둘(단어 그림 `/art/th/manifest`, 장면 컷 `/art/th/scene/manifest`)을 받아
 ///   기기에 맞는 크기(폰 584·512, 태블릿 1168·512)의 파일 목록을 만들고, 그 목록의 `?v=` 해시로 **그림 버전**을 계산한다.
 /// - 저장된 버전과 다르면(처음 설치 포함) 로딩 화면(`SyncScreen`)에서 바뀐 파일만 내려받는다(같은 `?v=` 는 건너뜀).
-///   「나중에」를 누르면 앱을 먼저 열고 뒤에서 계속 받는다 — 아직 없는 그림은 네트워크로 바로 보인다.
+///   묻기 전에는 받지 않는다. 「나중에」를 누르면 받기를 멈추고 앱을 연다(프로필 설정에서 이어 받음, 2026-12-25) — 아직 없는 그림은 네트워크로 바로 보인다.
 /// - 파일은 앱 지원 폴더 `art/<키>` 에 두고, 색인 `art/index.json`(키 → v) 으로 관리한다.
 /// - 그림을 그리는 쪽은 `artProvider(url)` 로 — 기기에 있으면 파일, 없으면 네트워크.
 /// - 회화·단어 DB 버전은 번들 `assets/data/version.json` 의 `db` 번호(SeedLoader 가 비교).
@@ -29,17 +30,6 @@ class AudioLine {
   const AudioLine(this.key, this.ms, this.text, this.reading, this.rd, this.ko);
 }
 
-/// 녹음 글이 원고 줄과 같은 말인가 — 대사를 고친 뒤 옛 녹음이 나오지 않게(es 의 audioFitsScript, 2026-12-25).
-/// 자리 표시({name} …)는 아무 글이나, 문장부호·빈칸·괄호 속 지문은 보지 않는다. 성조·모음 부호는 본다.
-bool audioFitsScript(String audio, String script) {
-  String norm(String s) => s
-      .toLowerCase()
-      .replaceAll(RegExp(r'[（(][^)）]*[)）]'), '')
-      .replaceAll(RegExp(r'[^\p{L}\p{M}\p{N}ໆ]', unicode: true), '');
-  final parts = script.split(RegExp(r'\{[a-z_]+\}')).map((p) => RegExp.escape(norm(p)));
-  return RegExp('^${parts.join('.*?')}\$').hasMatch(norm(audio));
-}
-
 class SyncProgress {
   final String phase; // idle | manifest | download | done | offline
   final int done, total;
@@ -52,17 +42,17 @@ class ContentSync {
   ContentSync._();
   static final ContentSync instance = ContentSync._();
 
-  static const wordsManifestUrl = 'https://auth.talkverse.uk/art/lo/manifest';
-  static const sceneManifestUrl = 'https://auth.talkverse.uk/art/lo/scene/manifest';
+  static const wordsManifestUrl = 'https://auth.talkverse.uk/art/${Lang.code}/manifest';
+  static const sceneManifestUrl = 'https://auth.talkverse.uk/art/${Lang.code}/scene/manifest';
   /// 회화 음성: `GET …/art/th/audio/manifest` → items[{episode,turn,voice(m·f),key,ms,text,reading,rd,ko}], 파일 = base+key(mp4).
   /// 아직 없거나 실패해도 그림 동기화는 그대로 간다.
-  static const audioManifestUrl = 'https://auth.talkverse.uk/art/lo/audio/manifest';
+  static const audioManifestUrl = 'https://auth.talkverse.uk/art/${Lang.code}/audio/manifest';
   static const _prefAudio = 'art_audio_manifest_v1';
   static const _prefVersion = 'art_version_v1';
   static const _prefLater = 'art_later_v1'; // 「나중에」를 고른 판 — 같은 판이면 켤 때 다시 묻지 않는다(uk 12-25)
   static const _prefScene = 'art_scene_manifest_v1';
   static const _concurrency = 6;
-  static const _ua = 'talkverse-lo/0.2';
+  static const _ua = 'talkverse-${Lang.code}/0.2';
 
   final ValueNotifier<SyncProgress> progress = ValueNotifier(const SyncProgress('idle', 0, 0, false));
   Directory? _dir;
@@ -73,6 +63,7 @@ class ContentSync {
   bool _large = false;
   bool _female = false;
   bool _cancel = false;
+  final Set<String> _all = {}; // 이번 판의 전부(남·여 음성 모두) — 판 번호는 이것으로 만든다(성별을 바꿔도 그대로)
   Map<String, Map<int, Map<String, AudioLine>>> audioIndex = {}; // 편id → {턴 → {m|f → 음성}}
   Map<String, Map<int, String>> sceneIndex = {}; // 편id → {컷 → 키(?v 포함)} — ArtService 가 네트워크 전에 본다
   String get base => _base;
@@ -151,6 +142,7 @@ class ContentSync {
       final (w, s) = await (_get(wordsManifestUrl), _get(sceneManifestUrl)).wait;
       if (w == null || s == null) return false;
       _wanted.clear();
+      _all.clear();
       final wj = json.decode(w) as Map<String, dynamic>;
       _base = (wj['base'] as String? ?? _base).replaceAll(RegExp(r'/$'), '');
       for (final it in (wj['items'] as List? ?? const [])) {
@@ -170,7 +162,7 @@ class ContentSync {
       } catch (e) {
         debugPrint('ContentSync: 음성 매니페스트 없음 $e');
       }
-      final keys = _wanted.entries.map((e) => '${e.key}@${e.value}').toList()..sort();
+      final keys = _all.toList()..sort();
       _wantedVersion = sha1.convert(utf8.encode(keys.join('\n'))).toString().substring(0, 16);
       return true;
     } catch (e) {
@@ -214,6 +206,7 @@ class ContentSync {
         String s(String f) => m[f] is String ? m[f] as String : '';
         idx.putIfAbsent(ep, () => {}).putIfAbsent(turn, () => {})[voice] =
             AudioLine(k, (m['ms'] as num?)?.toInt() ?? 0, s('text'), s('reading'), s('rd'), s('ko'));
+        _all.add(k);
         if (voice == mine) _put(k);
       }
       audioIndex = idx;
@@ -225,6 +218,7 @@ class ContentSync {
   }
 
   void _put(String keyWithV) {
+    _all.add(keyWithV);
     final i = keyWithV.indexOf('?v=');
     final key = i < 0 ? keyWithV : keyWithV.substring(0, i);
     final v = i < 0 ? '0' : keyWithV.substring(i + 3);
@@ -240,6 +234,9 @@ class ContentSync {
     if (stops != _stops) return;
     await (_running ??= _download().whenComplete(() => _running = null));
   }
+
+  /// 지금 받는 중인가(멈추는 중이면 false) — 설정에서 다시 열었을 때 진행률부터 보인다.
+  bool get active => _running != null && !_cancel;
 
   HttpClient? _client; // 받는 동안 한 연결 묶음을 이어 쓴다
 
@@ -336,19 +333,18 @@ class ContentSync {
       req.headers.set(HttpHeaders.userAgentHeader, _ua);
       final res = await req.close().timeout(const Duration(seconds: 12));
       if (res.statusCode != 200) return null;
-      return await res.transform(utf8.decoder).join();
+      return await res.transform(utf8.decoder).join().timeout(const Duration(seconds: 15)); // 본문도 시간 제한(외부 리뷰 12-13)
     } finally {
       client.close(force: true);
     }
   }
 
   /// 앞으로 받을 파일 수·대략 크기(MB, 적어도 1) — 받기 전에 묻는 화면·설정 줄용.
-  /// 음성 32KB = 서버 파일 300개를 잰 평균(12-25, 남성판 32·여성판 30). 그림은 아직 서버에 없어 재지 못한 값.
   (int, int) get estimate {
     final keys = [for (final e in _wanted.entries) if (_index[e.key] != e.value) e.key];
     final cuts = keys.where((k) => k.startsWith('scene/')).length;
     final aud = keys.where((k) => k.startsWith('audio/')).length;
-    final mb = (cuts * (_large ? 120 : 44) + aud * 32 + (keys.length - cuts - aud) * 18) / 1024;
+    final mb = (cuts * (_large ? Lang.kbCutLarge : Lang.kbCut) + aud * (_female ? Lang.kbVoiceF : Lang.kbVoiceM) + (keys.length - cuts - aud) * Lang.kbWord) / 1024;
     return (keys.length, keys.isEmpty ? 0 : mb.round().clamp(1, 9999));
   }
 }

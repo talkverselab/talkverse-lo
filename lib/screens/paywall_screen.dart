@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -102,15 +103,15 @@ class _PaywallScreenState extends State<PaywallScreen> {
               SingleChildScrollView(
                 padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + bottomInset(context)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Padding(padding: const EdgeInsets.only(right: 40), child: Text(tr('라오어유니버스'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.kluayMai))),
+                  Padding(padding: const EdgeInsets.only(right: 40), child: Text(Lang.appName, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.kluayMai))),
                   Text(tr('이용권 선택'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.khram)),
                   const SizedBox(height: 10),
                   // 혜택 = PAYWALL_SPEC §2 유료 목록 그대로
                   _row(Icons.check_circle, tr('토크버스 커리큘럼 2단계 이상')),
-                  _row(Icons.check_circle, tr('회화 2·3단계 전 편')),
+                  for (final x in Lang.paidItems) _row(Icons.check_circle, x),
                   if (kCustomScriptLive) _row(Icons.check_circle, tr('맞춤 회화 만들기')),
                   _row(Icons.check_circle, isIOS ? tr('로그인하면 아이폰·아이패드 어디서나') : tr('로그인하면 휴대폰·태블릿 어디서나')),
-                  _row(Icons.check_circle_outline, tr('L1 회화 절반, L2·L3 회화 네다섯 편씩, 라오 문자는 무료'), muted: true),
+                  _row(Icons.check_circle_outline, Lang.freeItems, muted: true),
                   if (_loadFailed)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 10),
@@ -125,7 +126,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       ]),
                     ),
                   const SizedBox(height: 10),
-                  Text(tr('라오어'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.khramLight)),
+                  Text(Lang.langName, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.khramLight)),
                   const SizedBox(height: 6),
                   for (final p in Purchase.plans.where((x) => !x.bundle && !x.exam)) _planTile(p, busy),
                   if (Purchase.plans.any((x) => x.exam)) ...[

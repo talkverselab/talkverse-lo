@@ -1,3 +1,4 @@
+import '../core/lang.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -30,7 +31,7 @@ class ScriptSync {
         _fetch = fetch,
         _testBaseline = baseline;
 
-  static const root = 'https://auth.talkverse.uk/art/script/lo';
+  static const root = 'https://auth.talkverse.uk/art/script/${Lang.code}';
   static const _kBaseline = 'assets/data/script_rev.json';
   static const startupWait = Duration(seconds: 3); // 6초였음(uk 12-25). 외부 리뷰 12-13 — 느린 망에서 시작 화면이 오래 멈추지 않게(묶인 원고로 먼저 열고 뒤에서 받음)
 
@@ -40,6 +41,7 @@ class ScriptSync {
 
   Directory? _dir;
   Future<void>? _init;
+  bool _ready = false;
   int baseRev = 0;
   Map<String, String> _base = {};
 
@@ -59,7 +61,10 @@ class ScriptSync {
   Iterable<String> get added => _over.keys.where((p) => !_base.containsKey(p));
 
   /// 기기 상태만 읽는다(네트워크 없음). 여러 번 불러도 한 번만 읽고, 읽는 중에 부르면 그것이 끝나기를 기다린다(fil 본보기, uk 12-25 ⑥).
-  Future<void> init() => _init ??= _readState();
+  Future<void> init() async {
+    if (_ready) return; // 다 읽은 뒤에는 바로 돌아온다
+    await (_init ??= _readState().whenComplete(() => _ready = true));
+  }
 
   Future<void> _readState() async {
     try {
@@ -103,7 +108,7 @@ class ScriptSync {
   /// 서버에서 받은 덮어쓴 판이 있는 파일인지.
   bool has(String rel) => _over.containsKey(rel);
 
-  /// 문법 파일처럼 서버 원고와 GitHub 무선 갱신(`ContentStore`) 둘 다 받는 파일 — 서버 원고가 있으면 그것, 없으면 [fallback].
+  /// 서버 원고가 있으면 그것, 없으면 [fallback].
   /// (사용자 지시 2026-11-23 「문법 파트는 DB 업데이트하면서 업뎃되게」)
   Future<String> loadOr(String assetPath, Future<String> Function() fallback) async {
     await init();
@@ -201,7 +206,7 @@ class ScriptSync {
   Future<String?> _get(String url) async {
     final client = _client ??= HttpClient()..connectionTimeout = const Duration(seconds: 8); // 파일마다 새로 연결하지 않는다
     final req = await client.getUrl(Uri.parse(url));
-    req.headers.set(HttpHeaders.userAgentHeader, 'talkverse-lo/0.1');
+    req.headers.set(HttpHeaders.userAgentHeader, 'talkverse-${Lang.code}/0.1');
     final res = await req.close().timeout(const Duration(seconds: 12));
     if (res.statusCode != 200) {
       await res.drain<void>().timeout(const Duration(seconds: 12));
