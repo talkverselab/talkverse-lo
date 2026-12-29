@@ -2,6 +2,7 @@
 - **공통 코드는 여기서 고치지 않는다.** `~/talkverse/th` 에서 고치고 그쪽 `python3 tools/sync_lo.py` 로 옮긴다(목록 `th/tools/shared_lo.txt`). 여기서 고칠 것 = `lib/core/lang.dart`(라오어 값)와 목록 아래쪽의 라오어 전용 파일.
 - **안드로이드 서명 = 라오어 전용 키**(사용자 결정). `android/key.properties` + `android/app/upload-keystore.jks`(커밋 안 됨, Doppler `SIGNKEY_TALKVERSE_LO_*`). SHA-256 25D0D442… → **다음 빌드(9 이상)는 빌드 8 위에 덮어 설치되지 않는다.** 폰에서 지우고 다시 깔아야 하고 폰의 학습 기록이 사라진다 — 빌드를 알릴 때 먼저 말할 것.
 - `content_store.dart`(꺼져 있던 GitHub 갱신)를 뺌. 옛 폴더 지우기는 `startup_extra.dart` 가 한다.
+- **유료 문장 막기(12-29, 다음 빌드부터)**: 「오늘의 컷·이어서 읽기」와 정규과정 문제의 틀린 보기는 열린 편만. 시험 `test/paid_lines_test.dart`, 전체 90개 통과.
 - 시험 88개, iOS·안드로이드 릴리스 빌드 통과(12-27, 올리지 않음). 기기 확인은 아직.
 - 출시는 통합 앱으로 한다(사용자 12-27). 단독 앱에는 스토어 상품을 만들지 않는다.
 
